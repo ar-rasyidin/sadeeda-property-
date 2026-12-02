@@ -44,9 +44,10 @@ h2{font-size:clamp(32px,4.6vw,50px)}p{margin:.5em 0}
 .learn li::before{content:counter(n,decimal-leading-zero);font:500 26px/1 "Cormorant Garamond",serif;color:var(--gold)}
 .learn img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .card{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,36px);max-width:640px;margin:0 auto}
-form{display:grid;gap:14px}label{display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
+form{display:grid;gap:14px}label,.lbl{display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
 input,select{font:16px Manrope,sans-serif;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;border-radius:0;width:100%}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.cal{border:1px solid var(--line);background:#fff;color:#171615;padding:14px;max-width:440px}.ch{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ch select{flex:1;min-height:42px;border:1px solid var(--line);background:#fff;color:#171615;font:600 14px Manrope,sans-serif;padding:0 8px}.cn{flex:none;width:42px;height:42px;border:1px solid var(--line);background:none;color:#171615;font-size:22px;line-height:1;cursor:pointer}.cn:disabled{opacity:.3;cursor:not-allowed}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cw{font-size:11px;font-weight:700;text-align:center;color:#6d675e;padding:4px 0}.cd{aspect-ratio:1;min-height:38px;border:1px solid transparent;background:none;color:#171615;font:600 14px Manrope,sans-serif;cursor:pointer}.cd:hover{border-color:var(--gold)}.cd:disabled{color:#cfc8bb;cursor:not-allowed}.cd.on{background:var(--gold);border-color:var(--gold);color:#0e0e0d}.cs{font-size:13px;color:#6d675e;margin:10px 0 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chip{flex:none;min-width:70px;min-height:70px;border:1px solid var(--line);background:#fff;font:600 12px Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;padding:6px;color:var(--ink)}
 .chip big{font:500 26px/1 "Cormorant Garamond",serif}.chip.on{background:var(--gold);border-color:var(--gold)}.slot{min-width:auto;min-height:46px;padding:0 16px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute)}.consent input{width:20px;min-height:20px;margin-top:2px}
@@ -141,7 +142,7 @@ footer{background:var(--onyx);color:#a7a197;font-size:13px;text-align:center}
     <label><span data-en="Full name">Nama penuh</span><input required id="n" autocomplete="name"></label>
     <div class="row2"><label><span data-en="WhatsApp number">No. WhatsApp</span><input required id="p" inputmode="tel" placeholder="+60 / +65 / +62 / +673"></label>
     <label><span data-en="Country">Negara</span><select id="c"><option>Malaysia</option><option data-en="Singapore">Singapura</option><option>Indonesia</option><option>Brunei</option></select></label></div>
-    <label><span data-en="Date">Tarikh</span><div class="chips" id="days"></div></label>
+    <div class="lbl"><span data-en="Date">Tarikh</span><div id="days"></div></div>
     <label><span data-en="Time">Waktu</span><div class="chips" id="slots"></div></label>
     <div class="row2"><label><span data-en="Session">Sesi</span><select id="m"><option data-en="In person at the HQ Gallery">Bersemuka di Galeri HQ</option><option data-en="Online (Zoom)">Atas talian (Zoom)</option></select></label>
     <label><span data-en="Interest">Minat</span><select id="k"><option data-en="Not sure yet">Belum pasti</option><option data-en="Premium — walk to the Haram">Premium — berjalan kaki ke Haram</option><option data-en="Mid — urban community">Sederhana — komuniti bandar</option><option data-en="Entry — first home">Mampu Milik — rumah pertama</option><option data-en="Waqf &amp; legacy">Wakaf & legasi</option></select></label></div>
@@ -170,10 +171,34 @@ footer{background:var(--onyx);color:#a7a197;font-size:13px;text-align:center}
 {
 const $=s=>document.querySelector(s);let dS=null,tS=null;
 const DN=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],SL=['10:00','11:30','15:00','17:00','21:00'];
-function days(){const n=new Date();let h='';for(let i=1;i<=10;i++){const d=new Date(n);d.setDate(n.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- h+=`<button type="button" class="chip${k===dS?' on':''}" data-d="${k}">${TX[LG].dn[d.getDay()]}<big>${d.getDate()}</big>${d.toLocaleString(TX[LG].loc,{month:'short'})}</button>`}$('#days').innerHTML=h;
+/* Sadeeda calendar: full month view, any month from tomorrow to 31 Dec next year (hotel-style). */
+function SadeedaCal(root,o){
+ const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const t=new Date();const min=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);const max=new Date(t.getFullYear()+1,11,31);
+ let y=min.getFullYear(),m=min.getMonth();
+ const WD={ms:['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'],en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
+ const LB={ms:{p:'Bulan sebelum',n:'Bulan seterusnya',mo:'Bulan',yr:'Tahun',sel:'Dipilih: ',none:'Pilih tarikh di kalendar.'},en:{p:'Previous month',n:'Next month',mo:'Month',yr:'Year',sel:'Selected: ',none:'Choose a date on the calendar.'}};
+ function render(){
+  const L=o.lang()==='en'?'en':'ms',loc=L==='ms'?'ms-MY':'en-GB',l=LB[L];
+  if(new Date(y,m,1)<new Date(min.getFullYear(),min.getMonth(),1)){y=min.getFullYear();m=min.getMonth()}
+  if(new Date(y,m,1)>new Date(max.getFullYear(),max.getMonth(),1)){y=max.getFullYear();m=max.getMonth()}
+  let mo='';for(let i=0;i<12;i++){const ok=!(y===min.getFullYear()&&i<min.getMonth())&&!(y===max.getFullYear()&&i>max.getMonth());mo+=`<option value="${i}"${i===m?' selected':''}${ok?'':' disabled'}>${new Date(2026,i,1).toLocaleString(loc,{month:'long'})}</option>`}
+  let yr='';for(let k=min.getFullYear();k<=max.getFullYear();k++)yr+=`<option${k===y?' selected':''}>${k}</option>`;
+  const first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  let g=WD[L].map(w=>`<span class="cw">${w}</span>`).join('');for(let i=0;i<off;i++)g+='<span></span>';
+  for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),k=key(dt),dis=dt<min||dt>max;g+=`<button type="button" class="cd${k===o.value()?' on':''}${dt.getDay()===5?' fri':''}" data-d="${k}"${dis?' disabled':''}>${d}</button>`}
+  const atMin=y===min.getFullYear()&&m===min.getMonth(),atMax=y===max.getFullYear()&&m===max.getMonth();
+  const v=o.value();
+  root.innerHTML=`<div class="cal"><div class="ch"><button type="button" class="cn" data-mv="-1" aria-label="${l.p}"${atMin?' disabled':''}>‹</button><select aria-label="${l.mo}" data-k="m">${mo}</select><select aria-label="${l.yr}" data-k="y">${yr}</select><button type="button" class="cn" data-mv="1" aria-label="${l.n}"${atMax?' disabled':''}>›</button></div><div class="cg">${g}</div><p class="cs">${v?l.sel+new Date(v+'T00:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):l.none}</p></div>`;
+ }
+ root.addEventListener('click',e=>{const mv=e.target.closest('[data-mv]');if(mv){m+=+mv.dataset.mv;if(m<0){m=11;y--}if(m>11){m=0;y++}render();return}
+  const b=e.target.closest('[data-d]');if(b&&!b.disabled){o.pick(b.dataset.d);render()}});
+ root.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;if(s.dataset.k==='m')m=+s.value;else y=+s.value;render()});
+ render();return{render};
+}
+let CAL=null;
+function days(){if(!CAL)CAL=SadeedaCal($('#days'),{lang:()=>LG,value:()=>dS,pick:d=>{dS=d;tS=null;days()}});else CAL.render();
  const fri=dS&&new Date(dS+'T00:00').getDay()===5;$('#slots').innerHTML=SL.map(s=>`<button type="button" class="chip slot${s===tS?' on':''}" data-s="${s}" ${!dS||(fri&&s==='11:30')?'disabled style="opacity:.35"':''}>${s}</button>`).join('')}
-$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dS=b.dataset.d;tS=null;days()}});
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){tS=b.dataset.s;days()}});
 let LG='ms';
 const TX={ms:{pick:'Sila pilih tarikh dan waktu.',send:'Menghantar…',got:'Tempahan diterima',see:'Jumpa anda, ',call:'Konsultan Sadeeda akan menghubungi anda melalui WhatsApp untuk pengesahan dan lokasi galeri.',wa:'Sahkan segera melalui WhatsApp',more:'Sementara menunggu, lihat projek',loc:'ms-MY',dn:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']},

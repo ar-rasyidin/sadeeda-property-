@@ -161,6 +161,7 @@ input,select,textarea{font:16px Manrope,sans-serif;min-height:48px;border:1px so
 .dark input,.dark select{background:#1d1b19;color:#efebe3}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row2{grid-template-columns:1fr}}
 .book{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:34px}@media(max-width:900px){.book{grid-template-columns:1fr}}
+.cal{border:1px solid var(--line);background:#fff;color:#171615;padding:14px;max-width:440px}.ch{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ch select{flex:1;min-height:42px;border:1px solid var(--line);background:#fff;color:#171615;font:600 14px Manrope,sans-serif;padding:0 8px}.cn{flex:none;width:42px;height:42px;border:1px solid var(--line);background:none;color:#171615;font-size:22px;line-height:1;cursor:pointer}.cn:disabled{opacity:.3;cursor:not-allowed}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cw{font-size:11px;font-weight:700;text-align:center;color:#6d675e;padding:4px 0}.cd{aspect-ratio:1;min-height:38px;border:1px solid transparent;background:none;color:#171615;font:600 14px Manrope,sans-serif;cursor:pointer}.cd:hover{border-color:var(--gold)}.cd:disabled{color:#cfc8bb;cursor:not-allowed}.cd.on{background:var(--gold);border-color:var(--gold);color:#0e0e0d}.cs{font-size:13px;color:#6d675e;margin:10px 0 0}
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .day{flex:none;scroll-snap-align:start;width:76px;min-height:84px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;font:600 12px Manrope,sans-serif;display:grid;place-items:center;padding:6px}
 .day big{font:500 30px/1 "Cormorant Garamond",serif}.day.on,.slot.on{background:var(--gold);color:#0e0e0d;border-color:var(--gold)}
@@ -392,7 +393,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
  <h2><span lang="ms">Duduk semeja dengan konsultan kami.</span><span lang="en">Sit down with our consultant.</span></h2>
  <p class="lead"><span lang="ms">60 minit bersemuka: pelan lantai, semakan kelayakan, anggaran kos penuh dan pelan niat anda — diami, wakaf atau legasi.</span><span lang="en">60 minutes in person: floor plans, eligibility, full cost estimate and your intention plan — live, endow or bequeath.</span></p>
  <div class="book">
-  <div><p style="font-weight:600;margin-bottom:10px"><span lang="ms">1. Pilih tarikh</span><span lang="en">1. Choose a date</span></p><div class="days" id="days"></div>
+  <div><p style="font-weight:600;margin-bottom:10px"><span lang="ms">1. Pilih tarikh</span><span lang="en">1. Choose a date</span></p><div id="days"></div>
    <p style="font-weight:600;margin:22px 0 10px"><span lang="ms">2. Pilih waktu</span><span lang="en">2. Choose a time</span></p><div class="slots" id="slots"></div>
    <p class="note" style="margin-top:14px"><span lang="ms">Alamat galeri akan dimasukkan. Sesi atas talian tersedia untuk pelanggan Singapura, Indonesia, Brunei & luar Lembah Klang.</span><span lang="en">Gallery address to be added. Online sessions available for clients in Singapore, Indonesia, Brunei & outside the Klang Valley.</span></p></div>
   <div><form class="frm" id="bookF"><p style="font-weight:600;margin:0"><span lang="ms">3. Butiran anda</span><span lang="en">3. Your details</span></p>
@@ -752,10 +753,34 @@ function renderStatic(){
 /* booking */
 const SL=['10:00','11:30','15:00','17:00','21:00'];let dS=null,tS=null;
 const DN={ms:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
-function renderDays(){const n=new Date();let h='';for(let i=1;i<=14;i++){const d=new Date(n);d.setDate(n.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- h+=`<button type="button" class="day${k===dS?' on':''}" data-d="${k}">${DN[L][d.getDay()]}<big>${d.getDate()}</big>${d.toLocaleString(L==='ms'?'ms-MY':'en-GB',{month:'short'})}</button>`}$('#days').innerHTML=h;renderSlots()}
+/* Sadeeda calendar: full month view, any month from tomorrow to 31 Dec next year (hotel-style). */
+function SadeedaCal(root,o){
+ const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const t=new Date();const min=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);const max=new Date(t.getFullYear()+1,11,31);
+ let y=min.getFullYear(),m=min.getMonth();
+ const WD={ms:['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'],en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
+ const LB={ms:{p:'Bulan sebelum',n:'Bulan seterusnya',mo:'Bulan',yr:'Tahun',sel:'Dipilih: ',none:'Pilih tarikh di kalendar.'},en:{p:'Previous month',n:'Next month',mo:'Month',yr:'Year',sel:'Selected: ',none:'Choose a date on the calendar.'}};
+ function render(){
+  const L=o.lang()==='en'?'en':'ms',loc=L==='ms'?'ms-MY':'en-GB',l=LB[L];
+  if(new Date(y,m,1)<new Date(min.getFullYear(),min.getMonth(),1)){y=min.getFullYear();m=min.getMonth()}
+  if(new Date(y,m,1)>new Date(max.getFullYear(),max.getMonth(),1)){y=max.getFullYear();m=max.getMonth()}
+  let mo='';for(let i=0;i<12;i++){const ok=!(y===min.getFullYear()&&i<min.getMonth())&&!(y===max.getFullYear()&&i>max.getMonth());mo+=`<option value="${i}"${i===m?' selected':''}${ok?'':' disabled'}>${new Date(2026,i,1).toLocaleString(loc,{month:'long'})}</option>`}
+  let yr='';for(let k=min.getFullYear();k<=max.getFullYear();k++)yr+=`<option${k===y?' selected':''}>${k}</option>`;
+  const first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  let g=WD[L].map(w=>`<span class="cw">${w}</span>`).join('');for(let i=0;i<off;i++)g+='<span></span>';
+  for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),k=key(dt),dis=dt<min||dt>max;g+=`<button type="button" class="cd${k===o.value()?' on':''}${dt.getDay()===5?' fri':''}" data-d="${k}"${dis?' disabled':''}>${d}</button>`}
+  const atMin=y===min.getFullYear()&&m===min.getMonth(),atMax=y===max.getFullYear()&&m===max.getMonth();
+  const v=o.value();
+  root.innerHTML=`<div class="cal"><div class="ch"><button type="button" class="cn" data-mv="-1" aria-label="${l.p}"${atMin?' disabled':''}>‹</button><select aria-label="${l.mo}" data-k="m">${mo}</select><select aria-label="${l.yr}" data-k="y">${yr}</select><button type="button" class="cn" data-mv="1" aria-label="${l.n}"${atMax?' disabled':''}>›</button></div><div class="cg">${g}</div><p class="cs">${v?l.sel+new Date(v+'T00:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):l.none}</p></div>`;
+ }
+ root.addEventListener('click',e=>{const mv=e.target.closest('[data-mv]');if(mv){m+=+mv.dataset.mv;if(m<0){m=11;y--}if(m>11){m=0;y++}render();return}
+  const b=e.target.closest('[data-d]');if(b&&!b.disabled){o.pick(b.dataset.d);render()}});
+ root.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;if(s.dataset.k==='m')m=+s.value;else y=+s.value;render()});
+ render();return{render};
+}
+let CAL=null;
+function renderDays(){if(!CAL)CAL=SadeedaCal($('#days'),{lang:()=>L,value:()=>dS,pick:d=>{dS=d;tS=null;renderSlots()}});else CAL.render();renderSlots()}
 function renderSlots(){const fri=dS&&new Date(dS+'T00:00').getDay()===5;$('#slots').innerHTML=SL.map(s=>`<button type="button" class="slot${s===tS?' on':''}" data-s="${s}" ${!dS||(fri&&s==='11:30')?'disabled':''}>${s}</button>`).join('')}
-$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dS=b.dataset.d;tS=null;renderDays()}});
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){tS=b.dataset.s;renderSlots()}});
 $('#bookF').addEventListener('submit',e=>{e.preventDefault();if(!dS||!tS){$('#bErr').textContent=L==='ms'?'Sila pilih tarikh dan waktu dahulu.':'Please choose a date and time first.';return}
  const d=new Date(dS+'T00:00').toLocaleDateString(L==='ms'?'ms-MY':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const ref='SDP-'+dS.replace(/-/g,'').slice(2)+'-'+tS.replace(':','');
