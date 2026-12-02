@@ -53,6 +53,7 @@ input,select{font:16px Manrope,sans-serif;min-height:50px;border:1px solid var(-
 .done{display:none;text-align:center}.done.show{display:block}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mute)}
 footer{background:var(--onyx);color:#a7a197;font-size:13px;text-align:center}
+.lg{display:flex;border:1px solid rgba(255,255,255,.7)}.lg button{background:none;border:0;color:#fff;font:600 12px Manrope,sans-serif;min-height:36px;padding:0 12px;cursor:pointer}.lg button.on{background:var(--gold);color:#0e0e0d}
 .bar{position:fixed;inset:auto 0 0;z-index:20;display:none;padding:10px;background:rgba(14,14,13,.92)}.bar .btn{width:100%}
 @media(max-width:760px){.bar.show{display:block}body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){.hero img{animation:none}}
@@ -61,61 +62,61 @@ footer{background:var(--onyx);color:#a7a197;font-size:13px;text-align:center}
 <body>
 <section class="hero">
  <img src="../img/tawaf.jpg" alt="Tawaf di Masjidil Haram pada waktu malam">
- <div class="top"><a class="wm" href="../"><b>sadeeda<i></i></b><span>PROPERTY</span></a></div>
+ <div class="top" style="display:flex;justify-content:space-between;align-items:center"><a class="wm" href="../"><b>sadeeda<i></i></b><span>PROPERTY</span></a><div class="lg" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" class="on">BM</button><button type="button" data-l="en">EN</button></div></div>
  <div class="hin">
-  <span class="eb" style="color:var(--gold2)">The Haramain Gateway · Malaysia · Singapura · Indonesia · Brunei</span>
-  <h1>Bayangkan subuh anda bermula beberapa langkah dari Baitullah.</h1>
-  <p>Sejak Januari 2026, Muslim dari luar Arab Saudi boleh memiliki hartanah di Makkah & Madinah. Duduk 60 minit bersama kami di Galeri Sadeeda — dan pulang dengan pelan yang jelas.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="#tempah">Tempah sesi galeri — percuma</a><a class="btn line" href="../#projek">Lihat projek</a></div>
-  <p class="trust">Pemaju tersenarai di Tadawul & milik PIF · Permohonan melalui portal kerajaan Saudi Properties · Tanpa obligasi membeli</p>
+  <span class="eb" style="color:var(--gold2)" data-en="The Haramain Gateway · Malaysia · Singapore · Indonesia · Brunei">The Haramain Gateway · Malaysia · Singapura · Indonesia · Brunei</span>
+  <h1 data-en="Imagine your Fajr beginning a few steps from the House of Allah.">Bayangkan subuh anda bermula beberapa langkah dari Baitullah.</h1>
+  <p data-en="Since January 2026, Muslims from outside Saudi Arabia can own property in Makkah &amp; Madinah. Spend 60 minutes with us at the Sadeeda Gallery — and leave with a clear plan.">Sejak Januari 2026, Muslim dari luar Arab Saudi boleh memiliki hartanah di Makkah & Madinah. Duduk 60 minit bersama kami di Galeri Sadeeda — dan pulang dengan pelan yang jelas.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="#tempah" data-en="Book a gallery session — free">Tempah sesi galeri — percuma</a><a class="btn line" href="../#projek" data-en="View projects">Lihat projek</a></div>
+  <p class="trust" data-en="Developers listed on Tadawul &amp; owned by PIF · Applications via the Saudi government portal Saudi Properties · No obligation to buy">Pemaju tersenarai di Tadawul & milik PIF · Permohonan melalui portal kerajaan Saudi Properties · Tanpa obligasi membeli</p>
  </div>
 </section>
 
 <section class="band"><div class="wrap">
- <span class="eb">Kenapa sekarang</span>
- <h2>Pintu ini baru dibuka. Yang awal, memilih.</h2>
+ <span class="eb" data-en="Why now">Kenapa sekarang</span>
+ <h2 data-en="This door has only just opened. Those who come early, choose.">Pintu ini baru dibuka. Yang awal, memilih.</h2>
  <div class="facts">
-  <div><b>2026</b><span>Undang-undang baharu membenarkan Muslim bukan warganegara Saudi memiliki hartanah dalam zon diluluskan di Makkah & Madinah.</span></div>
-  <div><b>304</b><span>unit Fasa 1 Meshraf Almajdiah, Madinah — habis dijual, semuanya kepada pembeli bukan Saudi.</span></div>
-  <div><b>550 m</b><span>jarak Dyar Al Haram ke Masjidil Haram — antara kediaman besar paling hampir dengan Kaabah.</span></div>
+  <div><b>2026</b><span data-en="A new law allows non-Saudi Muslims to own property in approved zones of Makkah &amp; Madinah.">Undang-undang baharu membenarkan Muslim bukan warganegara Saudi memiliki hartanah dalam zon diluluskan di Makkah & Madinah.</span></div>
+  <div><b>304</b><span data-en="Phase 1 units at Meshraf Almajdiah, Madinah — sold out, all to non-Saudi buyers.">unit Fasa 1 Meshraf Almajdiah, Madinah — habis dijual, semuanya kepada pembeli bukan Saudi.</span></div>
+  <div><b>550 m</b><span data-en="from Dyar Al Haram to the Grand Mosque — among the closest large residences to the Kaaba.">jarak Dyar Al Haram ke Masjidil Haram — antara kediaman besar paling hampir dengan Kaabah.</span></div>
  </div>
 </div></section>
 
 <section class="band deep"><div class="wrap">
- <p class="q">Satu solat di Masjidil Haram bernilai seratus ribu. Berapa banyak solat yang menanti di sebalik sebuah rumah di sana?</p>
- <p style="color:#c9c3b8;max-width:60ch;margin-top:18px">Saidina Uthman RA mewakafkan sebuah telaga di Madinah. Empat belas abad kemudian, hasilnya masih memberi makan anak yatim dan membina tempat tinggal jemaah. Hari ini, buat pertama kali, pintu yang sama terbuka untuk kita.</p>
+ <p class="q" data-en="One prayer in Masjid al-Haram is worth a hundred thousand. How many prayers await behind a home there?">Satu solat di Masjidil Haram bernilai seratus ribu. Berapa banyak solat yang menanti di sebalik sebuah rumah di sana?</p>
+ <p style="color:#c9c3b8;max-width:60ch;margin-top:18px" data-en="Uthman ibn Affan RA endowed a well in Madinah. Fourteen centuries later, its income still feeds orphans and houses pilgrims. Today, for the first time, the same door is open to us.">Saidina Uthman RA mewakafkan sebuah telaga di Madinah. Empat belas abad kemudian, hasilnya masih memberi makan anak yatim dan membina tempat tinggal jemaah. Hari ini, buat pertama kali, pintu yang sama terbuka untuk kita.</p>
  <div class="ar">رَبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي عِندَ بَيْتِكَ الْمُحَرَّمِ</div>
- <p style="color:#a7a197;font-size:13px">"Ya Tuhan kami, sesungguhnya aku menempatkan sebahagian zuriatku … di sisi rumah-Mu yang dihormati." — Ibrāhīm 14:37</p>
+ <p style="color:#a7a197;font-size:13px" data-en="&quot;Our Lord, I have settled some of my descendants … near Your Sacred House.&quot; — Ibrāhīm 14:37">"Ya Tuhan kami, sesungguhnya aku menempatkan sebahagian zuriatku … di sisi rumah-Mu yang dihormati." — Ibrāhīm 14:37</p>
 </div></section>
 
 <section class="band"><div class="wrap learn">
- <div><span class="eb">Sesi eksklusif 60 minit</span><h2>Apa yang anda bawa pulang.</h2>
+ <div><span class="eb" data-en="Exclusive 60-minute session">Sesi eksklusif 60 minit</span><h2 data-en="What you take home.">Apa yang anda bawa pulang.</h2>
   <ol>
-   <li><span>Siapa layak, dokumen yang perlu, dan langkah dari negara anda hingga hakmilik.</span></li>
-   <li><span>Projek yang sepadan dengan bajet — Premium, Sederhana atau Mampu Milik.</span></li>
-   <li><span>Anggaran kos penuh dalam mata wang anda, termasuk yuran & pelan bayaran.</span></li>
-   <li><span>Cara menjadikan rumah itu wakaf, hibah atau legasi zuriat.</span></li>
-   <li><span>Gambar, pelan lantai & butiran projek terus daripada pemaju.</span></li>
+   <li><span data-en="Who qualifies, the documents needed, and the steps from your country to title deed.">Siapa layak, dokumen yang perlu, dan langkah dari negara anda hingga hakmilik.</span></li>
+   <li><span data-en="Projects that match your budget — Premium, Mid or Entry.">Projek yang sepadan dengan bajet — Premium, Sederhana atau Mampu Milik.</span></li>
+   <li><span data-en="A full cost estimate in your currency, including fees &amp; payment plans.">Anggaran kos penuh dalam mata wang anda, termasuk yuran & pelan bayaran.</span></li>
+   <li><span data-en="How to make the home a waqf, a hibah or a family legacy.">Cara menjadikan rumah itu wakaf, hibah atau legasi zuriat.</span></li>
+   <li><span data-en="Images, floor plans &amp; project details straight from the developers.">Gambar, pelan lantai & butiran projek terus daripada pemaju.</span></li>
   </ol>
-  <p style="color:var(--mute);margin-top:14px">Bersemuka di Galeri HQ atau atas talian (Zoom) untuk Singapura, Indonesia & Brunei.</p></div>
+  <p style="color:var(--mute);margin-top:14px" data-en="In person at the HQ Gallery, or online (Zoom) for Singapore, Indonesia &amp; Brunei.">Bersemuka di Galeri HQ atau atas talian (Zoom) untuk Singapura, Indonesia & Brunei.</p></div>
  <img src="../img/green-dome.jpg" alt="Kubah Hijau Masjid Nabawi" loading="lazy">
 </div></section>
 
 <section class="band" id="tempah" style="background:var(--stone)"><div class="wrap">
  <div class="card">
   <div id="formWrap">
-   <span class="eb">Tempah sesi galeri</span><h2 style="font-size:clamp(30px,4vw,42px)">Pilih masa anda. Kami sediakan selebihnya.</h2>
+   <span class="eb" data-en="Book a gallery session">Tempah sesi galeri</span><h2 style="font-size:clamp(30px,4vw,42px)" data-en="Choose your time. We prepare the rest.">Pilih masa anda. Kami sediakan selebihnya.</h2>
    <form id="f" style="margin-top:20px">
     <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <label>Nama penuh<input required id="n" autocomplete="name"></label>
-    <div class="row2"><label>No. WhatsApp<input required id="p" inputmode="tel" placeholder="+60 / +65 / +62 / +673"></label>
-    <label>Negara<select id="c"><option>Malaysia</option><option>Singapura</option><option>Indonesia</option><option>Brunei</option></select></label></div>
-    <label>Tarikh<div class="chips" id="days"></div></label>
-    <label>Waktu<div class="chips" id="slots"></div></label>
-    <div class="row2"><label>Sesi<select id="m"><option>Bersemuka di Galeri HQ</option><option>Atas talian (Zoom)</option></select></label>
-    <label>Minat<select id="k"><option>Belum pasti</option><option>Premium — berjalan kaki ke Haram</option><option>Sederhana — komuniti bandar</option><option>Mampu Milik — rumah pertama</option><option>Wakaf & legasi</option></select></label></div>
-    <label class="consent"><input type="checkbox" id="ok" required><span>Saya bersetuju dihubungi oleh Sadeeda Property melalui WhatsApp/telefon berkenaan sesi ini, dan data saya diurus mengikut akta perlindungan data peribadi yang berkuat kuasa.</span></label>
-    <button class="btn" type="submit">Sahkan tempahan saya</button>
+    <label><span data-en="Full name">Nama penuh</span><input required id="n" autocomplete="name"></label>
+    <div class="row2"><label><span data-en="WhatsApp number">No. WhatsApp</span><input required id="p" inputmode="tel" placeholder="+60 / +65 / +62 / +673"></label>
+    <label><span data-en="Country">Negara</span><select id="c"><option>Malaysia</option><option data-en="Singapore">Singapura</option><option>Indonesia</option><option>Brunei</option></select></label></div>
+    <label><span data-en="Date">Tarikh</span><div class="chips" id="days"></div></label>
+    <label><span data-en="Time">Waktu</span><div class="chips" id="slots"></div></label>
+    <div class="row2"><label><span data-en="Session">Sesi</span><select id="m"><option data-en="In person at the HQ Gallery">Bersemuka di Galeri HQ</option><option data-en="Online (Zoom)">Atas talian (Zoom)</option></select></label>
+    <label><span data-en="Interest">Minat</span><select id="k"><option data-en="Not sure yet">Belum pasti</option><option data-en="Premium — walk to the Haram">Premium — berjalan kaki ke Haram</option><option data-en="Mid — urban community">Sederhana — komuniti bandar</option><option data-en="Entry — first home">Mampu Milik — rumah pertama</option><option data-en="Waqf &amp; legacy">Wakaf & legasi</option></select></label></div>
+    <label class="consent"><input type="checkbox" id="ok" required><span data-en="I agree to be contacted by Sadeeda Property via WhatsApp/phone about this session, and for my data to be handled under the applicable personal data protection law.">Saya bersetuju dihubungi oleh Sadeeda Property melalui WhatsApp/telefon berkenaan sesi ini, dan data saya diurus mengikut akta perlindungan data peribadi yang berkuat kuasa.</span></label>
+    <button class="btn" type="submit" data-en="Confirm my booking">Sahkan tempahan saya</button>
     <p id="err" style="color:#9b2c2c;font-size:14px" role="alert"></p>
    </form>
   </div>
@@ -124,41 +125,48 @@ footer{background:var(--onyx);color:#a7a197;font-size:13px;text-align:center}
 </div></section>
 
 <section class="band"><div class="wrap" style="max-width:760px">
- <span class="eb">Soalan ringkas</span><h2>Sebelum anda datang.</h2>
- <details><summary>Adakah sesi ini percuma?</summary><p>Ya. Tiada bayaran dan tiada obligasi untuk membeli.</p></details>
- <details><summary>Bolehkah saya memiliki tanpa tinggal di Arab Saudi?</summary><p>Ya, bagi individu Muslim dalam zon yang diluluskan. Identiti digital Saudi dipohon melalui kedutaan Saudi di negara anda — kami bimbing langkah demi langkah.</p></details>
- <details><summary>Adakah pulangan sewa dijamin?</summary><p>Tidak. Kami menerangkan fakta, risiko dan pilihan secara telus supaya anda membuat keputusan dengan tenang.</p></details>
- <p style="margin-top:26px"><a class="btn line" href="../">Lihat website penuh Sadeeda</a></p>
+ <span class="eb" data-en="Quick questions">Soalan ringkas</span><h2 data-en="Before you come.">Sebelum anda datang.</h2>
+ <details><summary data-en="Is the session free?">Adakah sesi ini percuma?</summary><p data-en="Yes. No fee and no obligation to buy.">Ya. Tiada bayaran dan tiada obligasi untuk membeli.</p></details>
+ <details><summary data-en="Can I own without living in Saudi Arabia?">Bolehkah saya memiliki tanpa tinggal di Arab Saudi?</summary><p data-en="Yes, for Muslim individuals in approved zones. The Saudi digital ID is applied for through the Saudi embassy in your country — we guide you step by step.">Ya, bagi individu Muslim dalam zon yang diluluskan. Identiti digital Saudi dipohon melalui kedutaan Saudi di negara anda — kami bimbing langkah demi langkah.</p></details>
+ <details><summary data-en="Are rental returns guaranteed?">Adakah pulangan sewa dijamin?</summary><p data-en="No. We explain the facts, risks and options transparently so you can decide with peace of mind.">Tidak. Kami menerangkan fakta, risiko dan pilihan secara telus supaya anda membuat keputusan dengan tenang.</p></details>
+ <p style="margin-top:26px"><a class="btn line" href="../" data-en="See the full Sadeeda website">Lihat website penuh Sadeeda</a></p>
 </div></section>
 
 <footer class="band" style="padding-block:36px">© 2026 Sadeeda Property · The Haramain Gateway<br><span style="font-size:12px">Foto: Wikimedia Commons (Basheer Olakara, CC BY 2.0; TheHadiRahim, CC0). Prototaip — fakta daripada sumber awam; Sadeeda belum dilantik oleh mana-mana pemaju.</span></footer>
-<div class="bar" id="bar"><a class="btn" href="#tempah">Tempah sesi galeri — percuma</a></div>
+<div class="bar" id="bar"><a class="btn" href="#tempah" data-en="Book a gallery session — free">Tempah sesi galeri — percuma</a></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);let dS=null,tS=null;
 const DN=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],SL=['10:00','11:30','15:00','17:00','21:00'];
 function days(){const n=new Date();let h='';for(let i=1;i<=10;i++){const d=new Date(n);d.setDate(n.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- h+=`<button type="button" class="chip${k===dS?' on':''}" data-d="${k}">${DN[d.getDay()]}<big>${d.getDate()}</big>${d.toLocaleString('ms-MY',{month:'short'})}</button>`}$('#days').innerHTML=h;
+ h+=`<button type="button" class="chip${k===dS?' on':''}" data-d="${k}">${TX[LG].dn[d.getDay()]}<big>${d.getDate()}</big>${d.toLocaleString(TX[LG].loc,{month:'short'})}</button>`}$('#days').innerHTML=h;
  const fri=dS&&new Date(dS+'T00:00').getDay()===5;$('#slots').innerHTML=SL.map(s=>`<button type="button" class="chip slot${s===tS?' on':''}" data-s="${s}" ${!dS||(fri&&s==='11:30')?'disabled style="opacity:.35"':''}>${s}</button>`).join('')}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dS=b.dataset.d;tS=null;days()}});
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){tS=b.dataset.s;days()}});
+let LG='ms';
+const TX={ms:{pick:'Sila pilih tarikh dan waktu.',send:'Menghantar…',got:'Tempahan diterima',see:'Jumpa anda, ',call:'Konsultan Sadeeda akan menghubungi anda melalui WhatsApp untuk pengesahan dan lokasi galeri.',wa:'Sahkan segera melalui WhatsApp',more:'Sementara menunggu, lihat projek',loc:'ms-MY',dn:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']},
+ en:{pick:'Please choose a date and time.',send:'Sending…',got:'Booking received',see:'See you soon, ',call:'A Sadeeda consultant will contact you on WhatsApp to confirm and share the gallery location.',wa:'Confirm now on WhatsApp',more:'While you wait, view the projects',loc:'en-GB',dn:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}};
+function setLg(l){LG=l;document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ms===undefined)el.dataset.ms=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.ms});
+ document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));document.title=l==='en'?'Book a Gallery Session · Sadeeda Property':'Tempah Sesi Galeri · Sadeeda Property';try{localStorage.setItem('sadeedaLg',l)}catch(_){}days()}
+document.querySelector('.lg').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLg(b.dataset.l)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#f').addEventListener('submit',async e=>{e.preventDefault();if(e.target.website.value)return;
- if(!dS||!tS){$('#err').textContent='Sila pilih tarikh dan waktu.';return}$('#err').textContent='';
- const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Menghantar…';
- const d={jenis:'landing',nama:$('#n').value,whatsapp:$('#p').value,negara:$('#c').value,tarikh_sesi:dS,waktu_sesi:tS,mod:$('#m').value,kategori:$('#k').value};
+ if(!dS||!tS){$('#err').textContent=TX[LG].pick;return}$('#err').textContent='';
+ const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=TX[LG].send;
+ const d={bahasa:LG,jenis:'landing',nama:$('#n').value,whatsapp:$('#p').value,negara:$('#c').value,tarikh_sesi:dS,waktu_sesi:tS,mod:$('#m').value,kategori:$('#k').value};
  const r=window.sadeedaSend?await sadeedaSend(d):{ok:false};
- const when=new Date(dS+'T00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const when=new Date(dS+'T00:00').toLocaleDateString(TX[LG].loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('#formWrap').style.display='none';
- $('#done').innerHTML=`<span class="eb">Tempahan diterima${r.id?' · '+esc(r.id):''}</span><h2 style="font-size:clamp(30px,4vw,42px)">Jumpa anda, ${esc(d.nama)}.</h2>
-  <p style="font-size:18px">${esc(when)}, ${esc(tS)}<br>${esc(d.mod)}</p>
-  <p style="color:var(--mute)">Konsultan Sadeeda akan menghubungi anda melalui WhatsApp untuk pengesahan dan lokasi galeri.</p>
-  ${r.wa?`<p><a class="btn" href="${esc(r.wa)}">Sahkan segera melalui WhatsApp</a></p>`:''}
-  <p><a class="btn line" href="../#projek">Sementara menunggu, lihat projek</a></p>`;
+ $('#done').innerHTML=`<span class="eb">${TX[LG].got}${r.id?' · '+esc(r.id):''}</span><h2 style="font-size:clamp(30px,4vw,42px)">${TX[LG].see}${esc(d.nama)}.</h2>
+  <p style="font-size:18px">${esc(when)}, ${esc(tS)}<br>${esc($('#m').selectedOptions[0].textContent)}</p>
+  <p style="color:var(--mute)">${TX[LG].call}</p>
+  ${r.wa?`<p><a class="btn" href="${esc(r.wa)}">${TX[LG].wa}</a></p>`:''}
+  <p><a class="btn line" href="../#projek">${TX[LG].more}</a></p>`;
  $('#done').classList.add('show');$('#tempah').scrollIntoView();try{localStorage.setItem('sadeedaLanding',JSON.stringify({d:dS,t:tS}))}catch(_){}});
 const bar=$('#bar');addEventListener('scroll',()=>{const f=$('#tempah').getBoundingClientRect();bar.classList.toggle('show',scrollY>innerHeight*.6&&(f.top>innerHeight||f.bottom<0))},{passive:true});
-days();
+let l0=new URLSearchParams(location.search).get('lang');try{l0=l0||localStorage.getItem('sadeedaLg')}catch(_){}
+setLg(l0==='en'?'en':'ms');
 }
 </script>
 </body>
