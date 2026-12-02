@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ms" data-lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sadeeda Property</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;600&family=Manrope,sans-serif:wght@400;500;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet luxury — the Haramain Gateway, a developer-grade site in the Emaar mould with Sotheby's restraint.
+   IDEA: Emaar homepage order: film-like photo hero + search panel → new launches slider → explore-all list → communities → destination tiles → stats → press → contact.
+   PICTURE: real photographs of Makkah & Madinah full-bleed; developer imagery where hosts allow, real area photos otherwise.
+   COLOUR and TYPE: onyx, ivory, stone and one champagne gold; Cormorant Garamond display, Manrope,sans-serif text, Poppins wordmark, Amiri ayat.
+   LAYOUT: full-bleed bands, 1280px content, generous air; stacks to one column under 760px with a floating action bar. */
+:root{color-scheme:light;--onyx:#0e0e0d;--ink:#171615;--ivory:#f8f6f1;--stone:#ece7dd;--line:#ddd5c6;--mute:#6d675e;--gold:#b8975a;--gold2:#d8c095;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+[data-lang=ms] [lang=en],[data-lang=en] [lang=ms]{display:none!important}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:clamp(24px,2.4vw,30px)}
+p{margin:.55em 0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.eyebrow{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:14px;display:block}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.dark{background:var(--onyx);color:#efebe3;--mute:#a7a197;--line:#2b2925;--card:#171614}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:#0e0e0d;font:600 14px Manrope,sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}.btn.line:hover{color:var(--gold);border-color:var(--gold)}
+.lk{font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* wordmark */
+.wm{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;line-height:1}
+.wm b{position:relative;font:600 27px/1 Poppins,sans-serif;letter-spacing:-.035em}
+.wm b i{position:absolute;right:-.3em;bottom:.12em;width:.19em;height:.19em;background:var(--gold);transform:rotate(45deg)}
+.wm span{font:300 8.6px/1 Poppins,sans-serif;letter-spacing:.62em;margin-top:3px;padding-left:.62em}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+header.solid{background:rgba(248,246,241,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+.hd{display:flex;align-items:center;gap:26px;padding:16px max(5vw,18px);max-width:1440px;margin:0 auto}
+nav.main{display:flex;gap:26px;font-size:14px;font-weight:500}nav.main a{text-decoration:none;opacity:.9}nav.main a:hover{color:var(--gold)}
+.util{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid currentColor;opacity:.9}.lang button{background:none;border:0;color:inherit;font:600 12px Manrope,sans-serif;padding:7px 10px;cursor:pointer;min-height:34px}.lang button.on{background:var(--gold);color:#0e0e0d}
+.hd .btn{min-height:40px;padding:0 18px}
+@media(max-width:1020px){nav.main,.hd .btn{display:none}}
+/* hero */
+.hero{position:relative;height:min(100vh,940px);min-height:640px;color:#fff;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s ease-out}.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.08) 38%,rgba(0,0,0,.72) 100%)}
+.hin{position:absolute;inset:auto 0 0;z-index:2;padding:0 max(5vw,18px) 34px;max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:12ch;font-weight:500}
+.hero .lead{color:#e9e4da;font-size:clamp(16px,1.5vw,19px);max-width:52ch}
+.hnav{white-space:nowrap;display:flex;align-items:center;gap:14px;font-size:13px;color:#e9e4da;margin:18px 0 22px}
+.hnav button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;width:40px;height:40px;cursor:pointer;font-size:16px}
+.hnav .bar{flex:0 0 120px;height:1px;background:rgba(255,255,255,.35);position:relative}.hnav .bar i{position:absolute;inset:0 auto 0 0;width:0;background:#fff}
+.hnav .bar.run i{animation:bar 7s linear forwards}@keyframes bar{to{width:100%}}
+.filter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:1px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)}
+.filter label{display:grid;gap:2px;padding:12px 16px;background:rgba(14,14,13,.55);font-size:11.5px;color:#cfc8bb}
+.filter select{background:transparent;border:0;color:#fff;font:600 15px Manrope,sans-serif;padding:4px 0;min-height:30px;appearance:none;cursor:pointer}
+.filter select option{color:#111}
+.filter .acts{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 14px;background:rgba(14,14,13,.55)}
+.filter .acts button.r{background:none;border:0;color:#cfc8bb;font:500 12px Manrope,sans-serif;cursor:pointer;text-decoration:underline}
+@media(max-width:1020px){.filter{grid-template-columns:1fr 1fr}.filter .acts{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+@media(max-width:760px){.hero{height:auto;min-height:100svh}.hin{position:relative;padding-top:120px}.filter label:nth-child(5){display:none}.hnav #hcap{display:none}}
+/* ticker */
+.tick{background:var(--onyx);color:var(--gold2);overflow:hidden;border-bottom:1px solid #2b2925}
+.tick div{display:flex;gap:56px;width:max-content;padding:15px 0;animation:mq 70s linear infinite;font:22px Amiri,serif}@keyframes mq{to{transform:translateX(-50%)}}
+/* launches */
+.lhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.ctr{font:500 15px Manrope,sans-serif;color:var(--mute);display:flex;align-items:center;gap:12px}
+.ctr button{width:46px;height:46px;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;color:var(--ink)}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}
+.launch{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.6fr 1fr;background:var(--card);border:1px solid var(--line)}
+.launch .im{position:relative;min-height:440px;overflow:hidden;background:#222}.launch .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.launch:hover .im img{transform:scale(1.04)}
+.launch .tx{padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;gap:10px}
+.launch h3{font-size:clamp(32px,3.4vw,46px)}
+.spec{font-size:14px;color:var(--mute)}.from{margin-top:auto;font-size:13px;color:var(--mute)}.from b{display:block;font:500 30px/1.1 "Cormorant Garamond",serif;color:var(--ink);white-space:nowrap}
+.pair{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:860px){.launch{grid-template-columns:1fr}.launch .im{min-height:260px}}
+.src{position:absolute;left:12px;bottom:10px;z-index:2;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:3px 8px}
+.chip{position:absolute;left:12px;top:12px;z-index:2;font:600 12px Manrope,sans-serif;background:var(--ivory);color:var(--ink);padding:5px 10px}
+/* explore list */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 22px}
+.tab{min-height:42px;padding:0 18px;border:1px solid var(--line);background:none;font:600 13px Manrope,sans-serif;cursor:pointer;color:var(--ink)}.tab.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute);margin-bottom:12px}
+.row{display:grid;grid-template-columns:280px 1fr auto;gap:28px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.row .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}.row .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row h3{font-size:28px;margin:4px 0}.row .dv{font-size:13px;color:var(--gold);font-weight:600}
+.row .meta{font-size:14px;color:var(--mute)}.row .pr{text-align:right;font-size:13px;color:var(--mute)}.row .pr b{display:block;font:500 22px "Cormorant Garamond",serif;color:var(--ink)}
+.flag{display:inline-block;font-size:12px;background:#f3e7cf;color:#6b4d14;padding:3px 8px;margin-top:6px}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:12px}.row .pr{text-align:left}}
+/* communities */
+.comm{display:grid;gap:18px;margin-top:64px}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;height:clamp(240px,34vw,460px)}.strip div{position:relative;overflow:hidden}.strip img{width:100%;height:100%;object-fit:cover}
+.ctext{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.zones span{font-size:12.5px;border:1px solid var(--line);padding:5px 10px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip div:first-child{grid-column:1/-1}.strip{height:auto}.strip div{aspect-ratio:4/3}.ctext{grid-template-columns:1fr;gap:6px}}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;color:#fff;text-align:left;border:0;padding:0;background:#111}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.75))}
+.tile span{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;font:italic 500 28px/1.1 "Cormorant Garamond",serif}.tile small{display:block;font:500 13px Manrope,sans-serif;font-style:normal;color:#ddd;margin-top:6px}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.stats b{display:block;font:500 clamp(46px,5.4vw,76px)/1 "Cormorant Garamond",serif;color:var(--gold2);white-space:nowrap}.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+/* values */
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 34px;margin-top:44px}
+.val{border-top:1px solid var(--ink);padding-top:18px}.val .ar{font:22px/1.9 Amiri,serif;direction:rtl;color:var(--gold);margin:6px 0}.val small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.vals{grid-template-columns:1fr 1fr}}@media(max-width:600px){.vals{grid-template-columns:1fr}}
+.feature{display:grid;grid-template-columns:1fr 1fr;margin-top:80px;background:var(--onyx);color:#efebe3}
+.feature .im{position:relative;min-height:440px}.feature .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature .tx{padding:clamp(28px,4vw,64px)}
+@media(max-width:860px){.feature{grid-template-columns:1fr}.feature .im{min-height:280px}}
+.niat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.niat div{background:var(--ivory);padding:26px}.niat b{display:block;font:500 28px "Cormorant Garamond",serif}
+@media(max-width:760px){.niat{grid-template-columns:1fr}}
+/* process */
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.steps{counter-reset:s;margin-top:26px}.step{display:grid;grid-template-columns:58px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 30px/1 "Cormorant Garamond",serif;color:var(--gold)}.step b{font-size:16px}.step p{color:var(--mute);margin:.25em 0 0;font-size:15px}
+.zbox{border:1px solid var(--line);padding:26px;align-self:start}.zbox ul{columns:2;padding-left:18px;font-size:14px;margin:8px 0 18px}
+.note{font-size:13px;color:var(--mute)}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.jn{background:var(--ivory);padding:24px}.jn em{font:italic 500 18px "Cormorant Garamond",serif;color:var(--gold)}.jn b{display:block;font:500 26px/1.1 "Cormorant Garamond",serif;margin:6px 0}.jn p{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:900px){.journey{grid-template-columns:1fr 1fr}}@media(max-width:520px){.journey{grid-template-columns:1fr}}
+/* talk & booking */
+.talk{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin-top:34px}@media(max-width:900px){.talk{grid-template-columns:1fr}}
+.player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.player .lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff}
+.frm{border:1px solid var(--line);padding:24px;background:var(--card)}
+form{display:grid;gap:14px}form label{font-size:12.5px;color:var(--mute);display:grid;gap:5px}
+input,select,textarea{font:16px Manrope,sans-serif;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%;border-radius:0}
+.dark input,.dark select{background:#1d1b19;color:#efebe3}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:34px}@media(max-width:900px){.book{grid-template-columns:1fr}}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;width:76px;min-height:84px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;font:600 12px Manrope,sans-serif;display:grid;place-items:center;padding:6px}
+.day big{font:500 30px/1 "Cormorant Garamond",serif}.day.on,.slot.on{background:var(--gold);color:#0e0e0d;border-color:var(--gold)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slot{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:inherit;font:600 14px Manrope,sans-serif;cursor:pointer}.slot:disabled{opacity:.3;cursor:not-allowed}
+.ok{display:none;border:1px solid var(--gold);padding:26px}.ok.show{display:block}
+/* press, faq, contact, footer */
+.press a{display:grid;grid-template-columns:130px 150px 1fr 24px;gap:20px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}
+.press time{font-size:13px;color:var(--mute)}.press em{font-style:normal;font-size:12px;color:var(--gold);font-weight:600}.press b{font:500 22px/1.25 "Cormorant Garamond",serif}
+@media(max-width:760px){.press a{grid-template-columns:1fr;gap:2px}.press a span:last-child{display:none}}
+.pods{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
+.pod{flex:0 0 min(320px,82vw);scroll-snap-align:start;border:1px solid var(--line);padding:22px}.pod em{font:italic 500 18px "Cormorant Garamond",serif;color:var(--gold)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:16px}details p{color:var(--mute)}
+.contact{text-align:center}.contact h2{max-width:20ch;margin:0 auto}
+footer{background:var(--onyx);color:#a7a197;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:34px}@media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--gold2)}
+.news{display:flex}.news input{background:#1d1b19;color:#fff;border-color:#2b2925}.news .btn{min-height:48px}
+.cred{font-size:12px;color:#7d776d;margin-top:20px}.cred a{display:inline;text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,10,9,.72);display:grid;place-items:center;padding:14px}.modal[hidden]{display:none}
+.mbox{background:var(--ivory);width:100%;max-width:1120px;max-height:94vh;overflow:auto;position:relative}
+.mx{position:fixed;top:16px;right:16px;z-index:61;width:48px;height:48px;border:0;background:var(--onyx);color:#fff;font-size:22px;cursor:pointer}
+.gwrap{position:relative;background:#111}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;margin:0;aspect-ratio:16/9;scroll-snap-align:start;position:relative}.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px}
+.gnav{position:absolute;inset:auto 12px 12px auto;display:flex;gap:6px;align-items:center;color:#fff;font-size:13px}.gnav button{width:42px;height:42px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:18px}
+.mb{padding:clamp(22px,3.4vw,44px)}.mb h2{font-size:clamp(32px,4vw,50px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0}.facts div{background:var(--card);padding:16px}.facts small{display:block;font-size:12px;color:var(--mute)}.facts b{font:500 19px/1.3 "Cormorant Garamond",serif}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.ut{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 18px}.ut th,.ut td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.ut td:last-child,.ut th:last-child{text-align:right;white-space:nowrap}
+.hl{padding-left:18px;color:var(--ink)}.srcs a{margin-right:14px;font-size:13px}
+.fab{display:none}
+@media(max-width:760px){.fab{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 12px 12px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.3)}.fab a{min-height:50px;display:grid;place-items:center;font:600 14px Manrope,sans-serif;text-decoration:none;background:var(--onyx);color:#fff}.fab a+a{background:var(--gold);color:#0e0e0d}body{padding-bottom:70px}}
+.proto{background:var(--gold);color:#0e0e0d;font-size:12px;text-align:center;padding:6px 12px;font-weight:600}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.slide img,.tick div,.hnav .bar i{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="hd">
+ <a class="wm" href="#top" aria-label="Sadeeda Property"><b>sadeeda<i></i></b><span>PROPERTY</span></a>
+ <nav class="main"><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a></nav>
+ <div class="util"><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
+ <a class="btn" href="#galeri"><span lang="ms">Tempah Sesi</span><span lang="en">Book a Session</span></a></div>
+</div></header>
+
+<section class="hero" id="top">
+ <div class="slide on"><img data-img="makkah-night" alt="Makkah pada waktu malam"></div>
+ <div class="slide"><img data-img="green-dome" alt="Kubah Hijau, Masjid Nabawi"></div>
+ <div class="slide"><img data-img="tawaf" alt="Tawaf di Masjidil Haram"></div>
+ <div class="hin">
+  <span class="eyebrow" style="color:var(--gold2)">Sadeeda Property · The Haramain Gateway</span>
+  <h1><span lang="ms">Gerbang anda ke Tanah Haram.</span><span lang="en">Your gateway to the Holy Cities.</span></h1>
+  <p class="lead"><span lang="ms">Dari Malaysia ke Makkah & Madinah — kami membuka pintu untuk anda mengenali, meneroka dan memiliki hartanah berhampiran dua Masjid Suci.</span><span lang="en">From Malaysia to Makkah & Madinah — we open the door for you to discover, explore and own property near the Two Holy Mosques.</span></p>
+  <div class="hnav"><button type="button" id="prev" aria-label="Sebelum">‹</button><span id="hcount">01 / 03</span><div class="bar" id="bar"><i></i></div><span id="hcap">Makkah Al-Mukarramah</span><button type="button" id="next" aria-label="Seterusnya">›</button></div>
+  <form class="filter" id="filter">
+   <label><span lang="ms">Kota</span><span lang="en">City</span><select id="fCity"><option value="all">Makkah & Madinah</option><option>Makkah</option><option>Madinah</option></select></label>
+   <label><span lang="ms">Kategori</span><span lang="en">Category</span><select id="fTier"><option value="all">Semua kategori</option><option value="p">Premium</option><option value="m">Sederhana</option><option value="a">Mampu Milik</option></select></label>
+   <label>Status<select id="fStat"><option value="all">Semua status</option><option value="sale">Dalam jualan</option><option value="soon">Akan dilancar</option></select></label>
+   <label><span lang="ms">Jenis</span><span lang="en">Type</span><select id="fType"><option value="all">Semua jenis</option><option value="hotel">Kediaman hotel / berjenama</option><option value="apt">Apartmen & menara</option><option value="villa">Komuniti & vila</option></select></label>
+   <label><span lang="ms">Jarak ke Haram</span><span lang="en">Distance to Haram</span><select id="fDist"><option value="all">Semua jarak</option><option value="1">Berjalan kaki</option><option value="2">5–15 minit</option><option value="3">15–25 minit</option></select></label>
+   <div class="acts"><button class="btn" type="submit"><span lang="ms">Tunjuk hasil</span><span lang="en">Show results</span></button><button class="r" type="reset"><span lang="ms">Set semula</span><span lang="en">Reset all</span></button></div>
+  </form>
+ </div>
+</section>
+<div class="proto"><span lang="ms">Prototaip untuk semakan dalaman — fakta projek daripada sumber awam; Sadeeda Property belum dilantik oleh mana-mana pemaju.</span><span lang="en">Prototype for internal review — project facts from public sources; Sadeeda Property is not yet appointed by any developer.</span></div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="pelancaran"><div class="wrap">
+ <div class="lhead"><div><span class="eyebrow"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></span><h2><span lang="ms">Peluang terkini di Tanah Haram.</span><span lang="en">The latest openings in the Holy Cities.</span></h2></div>
+ <div class="ctr"><button type="button" id="lp" aria-label="Sebelum">‹</button><span id="lc">01 / 05</span><button type="button" id="ln" aria-label="Seterusnya">›</button></div></div>
+ <div class="slider" id="slider"></div>
+</div></section>
+
+<section class="band" id="projek" style="background:var(--stone)"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Teroka semua projek</span><span lang="en">Explore all projects</span></span>
+ <h2><span lang="ms">Pemaju terpilih, tiga kategori.</span><span lang="en">Selected developers, three categories.</span></h2>
+ <div class="tabs" id="tabs" style="margin-top:24px"></div>
+ <p class="count" id="count"></p>
+ <div id="list"></div>
+ <p class="note" style="margin-top:20px"><span lang="ms">Gambar projek dipaparkan daripada laman pemaju apabila tersedia; jika tidak, foto sebenar kawasan berhampiran ditunjukkan. Harga "dari" ialah petunjuk dan disahkan oleh pemaju.</span><span lang="en">Project images load from developer sites where available; otherwise a real photo of the area is shown. "From" prices are indicative and confirmed by developers.</span></p>
+</div></section>
+
+<section class="band" id="kawasan"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Dua kota, satu kerinduan</span><span lang="en">Two cities, one longing</span></span>
+ <h2><span lang="ms">Di mana anda boleh memiliki.</span><span lang="en">Where you can own.</span></h2>
+ <div class="comm reveal">
+  <div class="strip"><div><img data-img="makkah-night" alt="Makkah"></div><div><img data-img="jabal-omar" alt="Menara Jabal Omar"></div><div><img data-img="haram-exterior" alt="Masjidil Haram"></div></div>
+  <div class="ctext"><div><span class="eyebrow">Makkah Al-Mukarramah</span><h3 style="font-size:clamp(34px,3.6vw,48px)"><span lang="ms">Kota tempat solat bernilai seratus ribu.</span><span lang="en">The city where a prayer is worth a hundred thousand.</span></h3></div>
+  <div><p class="lead"><span lang="ms">Dari menara bersebelahan Haram hingga komuniti keluarga di dalam sempadan Tanah Haram, sepuluh kawasan dibuka untuk pemilikan Muslim bukan warganegara.</span><span lang="en">From towers beside the Haram to family communities within the sacred boundary, ten areas are open to non-Saudi Muslim ownership.</span></p>
+  <div class="zones"><span>Abraj Makkah</span><span>Jabal Omar</span><span>Masar</span><span>King Salman Gate</span><span>Thakher Makkah</span><span>Al Manar</span><span>Burj Ajyad</span><span>Tilal Village</span><span>Sumou Suburb</span><span>Makkah Zone 1 & 2</span></div>
+  <a class="lk" href="#projek" data-city="Makkah"><span lang="ms">Teroka projek Makkah</span><span lang="en">Explore Makkah projects</span> →</a></div></div>
+ </div>
+ <div class="comm reveal">
+  <div class="strip"><div><img data-img="green-dome" alt="Masjid Nabawi"></div><div><img data-img="nabawi-umbrellas" alt="Payung Masjid Nabawi"></div><div><img data-img="quba" alt="Masjid Quba"></div></div>
+  <div class="ctext"><div><span class="eyebrow">Madinah Al-Munawwarah</span><h3 style="font-size:clamp(34px,3.6vw,48px)"><span lang="ms">Kota yang didoakan dua kali ganda keberkatan.</span><span lang="en">The city prayed for with twice the blessing.</span></h3></div>
+  <div><p class="lead"><span lang="ms">Rua Al Madinah di sisi Masjid Nabawi, Knowledge Economic City yang bersambung ke landasan Haramain, dan kejiranan baharu seperti Mishraf.</span><span lang="en">Rua Al Madinah beside the Prophet's Mosque, Knowledge Economic City linked to the Haramain rail, and new neighbourhoods such as Mishraf.</span></p>
+  <div class="zones"><span>Rua Al Madinah</span><span>Knowledge Economic City</span><span>Dar Al Hijrah</span><span>Downtown Madinah</span><span>Mishraf</span><span>Diyar Al Maqar</span><span>Al Ghurrah</span><span>Al Mahwa</span><span>Madinah Zone 1 & 2</span></div>
+  <a class="lk" href="#projek" data-city="Madinah"><span lang="ms">Teroka projek Madinah</span><span lang="en">Explore Madinah projects</span> →</a></div></div>
+ </div>
+ <div class="tiles reveal">
+  <button class="tile" data-tier="p"><img data-img="jabal-omar" alt=""><span>Premium<small lang="ms">Berjalan kaki ke Haram</small><small lang="en">Walk to the Haram</small></span></button>
+  <button class="tile" data-tier="m"><img data-img="nabawi-worshippers" alt=""><span><span lang="ms">Sederhana</span><span lang="en">Mid</span><small lang="ms">Komuniti bandar bersepadu</small><small lang="en">Integrated urban communities</small></span></button>
+  <button class="tile" data-tier="a"><img data-img="aziziyah-night" alt=""><span><span lang="ms">Mampu Milik</span><span lang="en">Entry</span><small lang="ms">Rumah pertama di Tanah Suci</small><small lang="en">A first home in the Holy Land</small></span></button>
+  <a class="tile" href="#kenapa"><img data-img="nabawi-umbrellas" alt=""><span><span lang="ms">Wakaf & Legasi</span><span lang="en">Waqf & Legacy</span><small lang="ms">Harta yang terus memberi</small><small lang="en">Wealth that keeps giving</small></span></a>
+ </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+ <div class="stats reveal">
+  <div><b data-n="19">0</b><span lang="ms">kawasan diluluskan untuk pemilikan Muslim bukan warganegara</span><span lang="en">areas approved for non-Saudi Muslim ownership</span></div>
+  <div><b data-n="550" data-s=" m">0</b><span lang="ms">Dyar Al Haram ke Masjidil Haram</span><span lang="en">from Dyar Al Haram to the Grand Mosque</span></div>
+  <div><b data-n="304">0</b><span lang="ms">unit Fasa 1 Meshraf Almajdiah habis dijual kepada pembeli bukan Saudi</span><span lang="en">Meshraf Almajdiah Phase 1 units sold out to non-Saudi buyers</span></div>
+  <div><b data-n="547" data-p="SAR " data-s="j">0</b><span lang="ms">tempahan pembeli bukan warganegara di Al Alyaa, Madinah</span><span lang="en">non-Saudi reservations at Al Alyaa, Madinah (million)</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="kenapa"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Lebih daripada hartanah</span><span lang="en">More than real estate</span></span>
+ <h2><span lang="ms">Kenapa memiliki sesuatu di Tanah Haram.</span><span lang="en">Why hold something in the Holy Land.</span></h2>
+ <p class="lead"><span lang="ms">Harta yang paling bernilai bukan yang paling mahal — tetapi yang paling lama memberi pahala.</span><span lang="en">The most valuable asset is not the most expensive, but the one that rewards the longest.</span></p>
+ <div class="vals" id="vals"></div>
+ <div class="feature reveal">
+  <div class="im"><img data-img="nabawi-worshippers" alt="Jemaah di Masjid Nabawi"></div>
+  <div class="tx"><span class="eyebrow"><span lang="ms">Wakaf yang hidup 1,400 tahun</span><span lang="en">A waqf alive for 1,400 years</span></span>
+   <h3 style="font-size:clamp(30px,3.2vw,44px)"><span lang="ms">Telaga Rumah → kebun kurma → hotel di sisi Masjid Nabawi.</span><span lang="en">The Well of Rumah → a date orchard → a hotel beside the Prophet's Mosque.</span></h3>
+   <p style="color:#c9c3b8"><span lang="ms">Saidina Uthman bin Affan RA membeli Telaga Rumah di Madinah (dalam riwayat, sekitar 20,000 dirham) lalu mewakafkannya. Hari ini hasil kebun kurmanya dibahagi dua — separuh untuk anak yatim dan fakir, separuh disimpan dalam akaun wakaf atas namanya di bawah seliaan kementerian wakaf. Dana itu telah membeli tanah dan membina hotel berhampiran Masjid Nabawi.</span><span lang="en">Uthman ibn Affan RA bought the Well of Rumah in Madinah (reportedly about 20,000 dirhams) and endowed it. Today its orchard income is split — half for orphans and the poor, half saved in a waqf account in his name overseen by the endowments ministry. Those funds bought land and built a hotel near the Prophet's Mosque.</span></p>
+   <p style="color:var(--gold2);font:italic 500 24px 'Cormorant Garamond',serif"><span lang="ms">Satu keputusan. Empat belas abad pahala.</span><span lang="en">One decision. Fourteen centuries of reward.</span></p></div>
+ </div>
+ <div class="niat reveal">
+  <div><b><span lang="ms">Diami</span><span lang="en">Live</span></b><span lang="ms">Rumah keluarga untuk umrah berulang, Ramadan & musim haji.</span><span lang="en">A family base for repeat umrah, Ramadan and Hajj.</span></div>
+  <div><b><span lang="ms">Wakafkan</span><span lang="en">Endow</span></b><span lang="ms">Unit atau hasil sewanya untuk jemaah, pelajar & fakir — tertakluk peraturan wakaf Saudi.</span><span lang="en">A unit or its rent for pilgrims, students & the poor — subject to Saudi waqf rules.</span></div>
+  <div><b><span lang="ms">Wariskan</span><span lang="en">Bequeath</span></b><span lang="ms">Aset legasi yang dirancang dengan hibah & faraid, tidak menjadi harta beku.</span><span lang="en">A legacy asset planned with hibah & faraid, never frozen estate.</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="proses" style="background:var(--stone)"><div class="wrap two">
+ <div><span class="eyebrow"><span lang="ms">Proses ditetapkan Kerajaan Arab Saudi</span><span lang="en">The process set by Saudi Arabia</span></span>
+  <h2><span lang="ms">Tujuh langkah untuk memiliki dari Malaysia.</span><span lang="en">Seven steps to own from Malaysia.</span></h2>
+  <div class="steps" id="steps"></div></div>
+ <aside class="zbox reveal"><h3><span lang="ms">Siapa layak?</span><span lang="en">Who qualifies?</span></h3>
+  <p class="note" style="font-size:15px"><span lang="ms">Undang-undang Pemilikan Hartanah Bukan Warganegara Saudi berkuat kuasa Januari 2026. Di Makkah & Madinah, pemilikan individu terhad kepada Muslim, dalam zon yang diluluskan. Di luar zon, pemegang Premium Residency boleh mendapat hak guna (usufruct) sehingga 99 tahun.</span><span lang="en">Saudi Arabia's Non-Saudi Real Estate Ownership Law took effect in January 2026. In Makkah & Madinah, individual ownership is limited to Muslims, in approved zones. Outside them, Premium Residency holders may obtain usufruct for up to 99 years.</span></p>
+  <p class="note"><span lang="ms">Semua permohonan melalui portal kerajaan Saudi Properties:</span><span lang="en">All applications go through the government portal Saudi Properties:</span> <a href="https://saudiproperties.rega.gov.sa">saudiproperties.rega.gov.sa</a></p>
+ </aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Perjalanan bersama Sadeeda</span><span lang="en">Your journey with Sadeeda</span></span>
+ <h2><span lang="ms">Dari rasa rindu, kepada kunci di tangan.</span><span lang="en">From longing, to the key in your hand.</span></h2>
+ <div class="journey" id="journey"></div>
+</div></section>
+
+<section class="band dark" id="talk"><div class="wrap">
+ <span class="eyebrow">Sadeeda Talk · <span lang="ms">taklimat 45 minit</span><span lang="en">45-minute briefing</span></span>
+ <h2><span lang="ms">Fahami dahulu, kemudian barulah miliki.</span><span lang="en">Understand first, then own.</span></h2>
+ <div class="talk">
+  <div class="player"><img data-img="tawaf" alt=""><div class="lock" id="lock"><div><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="none" stroke="#d8c095"/><path d="M26 20v24l20-12z" fill="#d8c095"/></svg><p><span lang="ms">Daftar untuk membuka rakaman Sadeeda Talk</span><span lang="en">Register to unlock the Sadeeda Talk recording</span></p></div></div></div>
+  <div class="frm"><form id="talkF">
+   <label><span lang="ms">Nama penuh</span><span lang="en">Full name</span><input required id="tName" autocomplete="name"></label>
+   <div class="row2"><label>WhatsApp<input required id="tPhone" inputmode="tel" placeholder="+60 1X-XXX XXXX"></label>
+   <label><span lang="ms">Negara</span><span lang="en">Country</span><select><option>Malaysia</option><option>Brunei</option><option>Singapura</option><option>Indonesia</option><option>Lain-lain</option></select></label></div>
+   <button class="btn" type="submit"><span lang="ms">Tonton sekarang</span><span lang="en">Watch now</span></button>
+   <p class="note"><span lang="ms">Tayangan berjadual: Selasa & Sabtu, 9.00 malam (MYT).</span><span lang="en">Scheduled screenings: Tue & Sat, 9.00pm (MYT).</span></p>
+  </form></div>
+ </div>
+</div></section>
+
+<section class="band" id="galeri"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Sesi eksklusif · Galeri HQ Sadeeda Property</span><span lang="en">Exclusive session · Sadeeda Property HQ Gallery</span></span>
+ <h2><span lang="ms">Duduk semeja dengan konsultan kami.</span><span lang="en">Sit down with our consultant.</span></h2>
+ <p class="lead"><span lang="ms">60 minit bersemuka: pelan lantai, semakan kelayakan, anggaran kos penuh dan pelan niat anda — diami, wakaf atau legasi.</span><span lang="en">60 minutes in person: floor plans, eligibility, full cost estimate and your intention plan — live, endow or bequeath.</span></p>
+ <div class="book">
+  <div><p style="font-weight:600;margin-bottom:10px"><span lang="ms">1. Pilih tarikh</span><span lang="en">1. Choose a date</span></p><div class="days" id="days"></div>
+   <p style="font-weight:600;margin:22px 0 10px"><span lang="ms">2. Pilih waktu</span><span lang="en">2. Choose a time</span></p><div class="slots" id="slots"></div>
+   <p class="note" style="margin-top:14px"><span lang="ms">Alamat galeri akan dimasukkan. Sesi atas talian tersedia untuk Brunei & luar Lembah Klang.</span><span lang="en">Gallery address to be added. Online sessions available for Brunei & outstation clients.</span></p></div>
+  <div><form class="frm" id="bookF"><p style="font-weight:600;margin:0"><span lang="ms">3. Butiran anda</span><span lang="en">3. Your details</span></p>
+   <div class="row2"><label><span lang="ms">Nama</span><span lang="en">Name</span><input required id="bName" autocomplete="name"></label><label>WhatsApp<input required id="bPhone" inputmode="tel"></label></div>
+   <div class="row2"><label><span lang="ms">Kategori minat</span><span lang="en">Interested tier</span><select id="bTier"><option>Premium</option><option>Sederhana</option><option>Mampu Milik</option><option>Belum pasti</option></select></label>
+   <label><span lang="ms">Bajet (SAR)</span><span lang="en">Budget (SAR)</span><select id="bBud"><option>&lt; 800k</option><option>800k – 1.5j</option><option>1.5j – 3j</option><option>&gt; 3j</option></select></label></div>
+   <div class="row2"><label><span lang="ms">Niat</span><span lang="en">Intention</span><select id="bNiat"><option>Diami & ibadah</option><option>Wakaf & infak</option><option>Legasi & pelaburan</option></select></label>
+   <label><span lang="ms">Mod</span><span lang="en">Mode</span><select id="bMode"><option>Bersemuka di Galeri HQ</option><option>Atas talian (Zoom)</option></select></label></div>
+   <button class="btn" type="submit"><span lang="ms">Sahkan temujanji</span><span lang="en">Confirm appointment</span></button><p class="note" id="bErr" role="alert"></p>
+  </form><div class="ok" id="ok" aria-live="polite"></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--stone)"><div class="wrap">
+ <div class="lhead"><div><span class="eyebrow"><span lang="ms">Berita & pandangan</span><span lang="en">News & insight</span></span><h2><span lang="ms">Apa yang sedang berubah di Haramain.</span><span lang="en">What is changing in the Haramain.</span></h2></div></div>
+ <div class="press" id="press"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+ <span class="eyebrow">Podcast Akademi Ar-Rasyidin · <span lang="ms">Siri Pemaju Haramain</span><span lang="en">Haramain Developer Series</span></span>
+ <h2><span lang="ms">Dengar terus daripada mereka yang membina di Tanah Haram.</span><span lang="en">Hear from those building in the Holy Land.</span></h2>
+ <div class="pods" id="pods"></div><p class="note"><span lang="ms">Cadangan episod — jemputan kepada wakil pemaju sedang diatur.</span><span lang="en">Proposed episodes — developer invitations in progress.</span></p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div><span class="eyebrow"><span lang="ms">Soalan lazim</span><span lang="en">FAQ</span></span><h2><span lang="ms">Sebelum anda bertanya.</span><span lang="en">Before you ask.</span></h2><div id="faq" style="margin-top:20px"></div></div>
+ <div class="zbox" style="background:var(--onyx);color:#efebe3;border:0"><span class="eyebrow"><span lang="ms">Sertai gerbang ini</span><span lang="en">Join the gateway</span></span>
+  <h3 style="font-size:36px"><span lang="ms">Jadi Konsultan Haramain Sadeeda.</span><span lang="en">Become a Sadeeda Haramain Consultant.</span></h3>
+  <p style="color:#c9c3b8"><span lang="ms">Kami melatih konsultan untuk menerangkan proses, projek dan nilai wakaf dengan tepat — untuk agen hartanah, perunding takaful dan pendakwah ekonomi.</span><span lang="en">We train consultants to explain process, projects and waqf value accurately — for property agents, takaful advisers and economic da'wah leaders.</span></p>
+  <a class="btn" href="#talk"><span lang="ms">Daftar Business Talk</span><span lang="en">Join the Business Talk</span></a></div>
+</div></section>
+
+<section class="band contact" style="background:var(--stone)"><div class="wrap">
+ <span class="eyebrow">The Haramain Gateway</span>
+ <h2><span lang="ms">Mulakan perjalanan anda ke Tanah Haram.</span><span lang="en">Begin your journey to the Holy Cities.</span></h2>
+ <p class="lead" style="margin:14px auto 24px"><span lang="ms">Satu perbualan sudah cukup untuk membuka pintu.</span><span lang="en">One conversation is enough to open the door.</span></p>
+ <div class="pair" style="justify-content:center"><a class="btn" href="#galeri"><span lang="ms">Tempah sesi galeri</span><span lang="en">Book a gallery session</span></a><a class="btn line" href="#talk">Sadeeda Talk</a></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div class="cols">
+  <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">gerbang anda untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">your gateway to discover, explore and own property in Makkah & Madinah.</span></p></div>
+  <div><h4><span lang="ms">Teroka</span><span lang="en">Explore</span></h4><a href="#pelancaran"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></a><a href="#projek"><span lang="ms">Semua projek</span><span lang="en">All projects</span></a><a href="#kawasan">Makkah & Madinah</a><a href="#proses"><span lang="ms">Proses pemilikan</span><span lang="en">Ownership process</span></a></div>
+  <div><h4><span lang="ms">Hubungi</span><span lang="en">Connect</span></h4><a href="#galeri"><span lang="ms">Tempah sesi</span><span lang="en">Book a session</span></a><a href="#talk">Sadeeda Talk</a><span>WhatsApp: <span lang="ms">akan dimasukkan</span><span lang="en">to be added</span></span></div>
+  <div><h4><span lang="ms">Berita Haramain ke e-mel anda</span><span lang="en">Haramain updates by email</span></h4><form class="news" id="news"><input type="email" required placeholder="e-mel@anda.com" aria-label="E-mel"><button class="btn" type="submit">→</button></form><p class="note" id="newsOk"></p></div>
+ </div>
+ <p class="cred" style="margin-top:34px"><span lang="ms">Penafian: Prototaip. Bukan nasihat undang-undang, kewangan atau fatwa. Nama & imej projek milik pemaju masing-masing. Pulangan sewa dan kenaikan nilai tidak dijamin.</span><span lang="en">Disclaimer: Prototype. Not legal, financial or religious-ruling advice. Project names & imagery belong to their developers. Rental returns and capital growth are not guaranteed.</span></p>
+ <p class="cred" id="cred"></p>
+ <p class="cred">© 2026 Sadeeda Property</p>
+</div></footer>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" id="mbox"></div></div>
+<div class="fab"><a href="#projek"><span lang="ms">Cari hartanah</span><span lang="en">Find property</span></a><a href="#galeri"><span lang="ms">Daftar minat</span><span lang="en">Register interest</span></a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='ms';const T=o=>typeof o==='string'?o:(o[L]||o.ms);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG={"aziziyah-night": "img/aziziyah-night.jpg", "green-dome": "img/green-dome.jpg", "haram-exterior": "img/haram-exterior.jpg", "jabal-omar": "img/jabal-omar.jpg", "makkah-night": "img/makkah-night.jpg", "nabawi-umbrellas": "img/nabawi-umbrellas.jpg", "nabawi-worshippers": "img/nabawi-worshippers.jpg", "quba": "img/quba.jpg", "tawaf": "img/tawaf.jpg"};
+const CRED={
+ "makkah-night": {
+  "artist": "عباد ديرانية",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mecca_at_night.jpg"
+ },
+ "green-dome": {
+  "artist": "TheHadiRahim",
+  "lic": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg"
+ },
+ "tawaf": {
+  "artist": "Basheer Olakara",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Masjid_al-Haram,_Tawaf_20092012_1130PM_(8008466944).jpg"
+ },
+ "jabal-omar": {
+  "artist": "King Eliot",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jabl_e_Omar_Conrad_Makkah.jpg"
+ },
+ "haram-exterior": {
+  "artist": "King Eliot",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Masjid_al_Haram_Exterior.jpg"
+ },
+ "nabawi-umbrellas": {
+  "artist": "Ahmed Sadoon",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Umbrellas_at_Prophet%27s_Mosque_in_Medina.jpg"
+ },
+ "nabawi-worshippers": {
+  "artist": "Unknown authorUnknown author",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Worshippers_at_the_Prophet%27s_Mosque_in_Medina_(2022).jpg"
+ },
+ "quba": {
+  "artist": "Kaliper1",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Quba_Mosque_Full_Picture_(2024).jpg"
+ },
+ "aziziyah-night": {
+  "artist": "GusJuned",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aziziyah_-_panoramio.jpg"
+ }
+};
+$$('[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);
+/* real image: developer original first, real area photo as fallback */
+const pic=(p,cls)=>{const fb=IMG[p.fb];const src=(p.g&&p.g[0])||fb;return `<img src="${esc(src)}" data-fb="${esc(fb)}" alt="${esc(p.name)}" loading="lazy" onerror="if(this.src!==this.dataset.fb){this.src=this.dataset.fb;var s=this.parentNode.querySelector('.src');if(s){s.dataset.k='a';s.textContent=document.documentElement.lang==='en'?'Area photo':'Foto kawasan';}}">`};
+const srcLbl=p=>`<span class="src" data-k="${p.g&&p.g.length?'d':'a'}"></span>`;
+
+const B='https://images.bayut.sa/thumbnails/',R='https://storage.googleapis.com/marcom-roshn-sa-cms-prod/',JO='https://jabalomar.com.sa/wp-content/uploads/',FR='https://fairmontresidencesruaalmadinah.com/wp-content/';
+const P=[
+{t:'p',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'jabal-omar',dv:'Jabal Omar Development Co.',tr:'Tadawul 4250',name:'Jabal Omar — Hotel Residences',zone:'Jabal Omar',
+ dist:{ms:'Bersebelahan Masjidil Haram',en:'Adjacent to the Grand Mosque'},sc:{ms:'400 unit hotel-kediaman dijual 2026; Fasa 7 di hadapan Haram',en:'400 hotel-residential units for sale in 2026; Phase 7 on the Haram frontage'},
+ pr:{ms:'2 bilik 113 m² ≈ USD 2.05j',en:'2-bed 113 m² ≈ USD 2.05m'},prn:{ms:'contoh senarai pihak ketiga',en:'third-party listing example'},
+ g:[JO+'2024/04/land.jpg',JO+'2023/12/Hilton-Convention.jpg',JO+'2023/11/1-1024x683.jpg',JO+'2023/11/2-1024x683.jpg',JO+'2023/11/4-1024x683.jpg'],
+ f:{s:{ms:'Fasa 1–3 siap; Fasa 4 95%; Fasa 7 10% (perancangan)',en:'Phases 1–3 complete; Phase 4 95%; Phase 7 10% (planning)'},l:{ms:'Jualan 400 unit diumum 28 Jun 2026',en:'400-unit sale announced 28 Jun 2026'},h:{ms:'Unit sedia (Fasa 1–3)',en:'Ready units (Phases 1–3)'}},
+ hl:[{ms:'45 menara, 11 jenama hotel antarabangsa, ~82,000 m² ruang komersial',en:'45 towers, 11 international hotel brands, ~82,000 m² of retail'},{ms:'Contoh: Jumeirah Residences Makkah — 88 kediaman dalam 4 menara',en:'e.g. Jumeirah Residences Makkah — 88 residences in 4 towers'},{ms:'Pejabat jualan: Jeddah, +966 12 601 7180',en:'Sales office: Jeddah, +966 12 601 7180'}],
+ src:[['jabalomar.com.sa','https://jabalomar.com.sa/en/residential/'],['Zawya','https://www.zawya.com/projects/construction/jabal-omar-plans-hotel-unit-sales-after-saudi-eases-foreign-property-ownership-rules-p4ubrbp3']]},
+{t:'p',c:'Madinah',st:'soon',ty:'hotel',d:1,fb:'green-dome',dv:'Rua Al Madinah Holding (PIF)',tr:'PIF',name:'Fairmont Residences Rua Al Madinah',zone:'Rua Al Madinah',
+ dist:{ms:'Bersebelahan Masjid Nabawi, sebahagian unit menghadap Masjid',en:'Directly adjacent to the Prophet\'s Mosque, partial mosque views'},sc:{ms:'120 kediaman berjenama Fairmont — pertama seumpamanya di Madinah',en:'120 Fairmont branded residences — the first of their kind in Madinah'},
+ pr:{ms:'Daftar minat — harga belum diumum',en:'Register interest — pricing not yet released'},
+ g:[FR+'themes/fairmont-residences/assets/images/hero-desktop.webp',FR+'themes/fairmont-residences/assets/images/residences-aerial.webp',FR+'themes/fairmont-residences/assets/images/residence-interior.webp',FR+'uploads/2026/09/residences-street-1.webp'],
+ f:{s:{ms:'Off-plan',en:'Off-plan'},l:{ms:'Jualan dijangka mulai akhir 2026',en:'Sales expected from late 2026'},h:{ms:'Belum diumum',en:'Not announced'}},
+ hl:[{ms:'Servis hotel Fairmont & perkhidmatan penghuni',en:'Fairmont hospitality & resident services'},{ms:'Akses Accor Ownership Benefits — kadar istimewa di 5,600 hotel',en:'Accor Ownership Benefits — preferential rates at 5,600 hotels'}],
+ src:[['fairmontresidencesruaalmadinah.com','https://fairmontresidencesruaalmadinah.com/'],['AGBI','https://www.agbi.com/real-estate/2025/11/medina-off-plan-apartment-sales-to-begin-next-year/']]},
+{t:'p',c:'Makkah',st:'sale',ty:'apt',d:1,fb:'haram-exterior',dv:'Arabian Dyar',tr:'Dana Al Rajhi Capital',name:'Dyar Al Haram',zone:'Masar',
+ dist:{ms:'550 m ke Masjidil Haram',en:'550 m to the Grand Mosque'},sc:{ms:'~4,000 unit sedia dimiliki; Fasa 2: 1,000 unit dalam 3 menara (daripada 13)',en:'~4,000 ready-to-own units; Phase 2: 1,000 units in 3 of 13 towers'},
+ pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
+ f:{s:{ms:'Fasa 1 habis dijual; Fasa 2 dalam jualan',en:'Phase 1 sold; Phase 2 on sale'},l:{ms:'Fasa 2 dilancar 18 Nov 2025 (Cityscape Global)',en:'Phase 2 launched 18 Nov 2025 (Cityscape Global)'},h:{ms:'> 400 unit diserahkan menjelang 2026',en:'400+ units delivered by 2026'}},
+ hl:[{ms:'Apartmen servis, penthouse & unit keluarga',en:'Serviced apartments, penthouses & family units'},{ms:'Pembangunan SAR 10 bilion',en:'SAR 10bn development'}],
+ src:[['Zawya','https://www.zawya.com/en/press-release/companies-news/arabian-dyar-unveils-dyar-al-haram-phase-2-qew5e1cd'],['The National','https://www.thenationalnews.com/business/property/2025/11/18/saudi-developer-arabian-dyar-seeks-foreign-buyers-for-next-phase-of-26bn-makkah-project']]},
+{t:'p',c:'Makkah',st:'soon',ty:'hotel',d:1,fb:'makkah-night',dv:'Umm Al Qura Development & Construction',tr:'Tersenarai Tadawul',name:'Kempinski Residences Makkah',zone:'Masar Haram',
+ dist:{ms:'Kawasan Masar Haram, berhampiran Masjidil Haram',en:'Masar Haram area, near the Grand Mosque'},sc:{ms:'302 kediaman servis berjenama Kempinski, pelbagai saiz',en:'302 Kempinski serviced residences, various sizes'},
+ pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
+ f:{s:{ms:'Diumumkan',en:'Announced'},l:{ms:'Perjanjian Kempinski ditandatangani 29 Apr 2026',en:'Kempinski agreement signed 29 Apr 2026'},h:{ms:'Belum diumum',en:'Not announced'}},
+ hl:[{ms:'Lounge eksekutif, Boulevard Café, pusat kesejahteraan, concierge & valet',en:'Executive lounges, Boulevard Café, wellness centre, concierge & valet'},{ms:'Disambung ke hotel Kempinski & galeri runcit',en:'Connected to a Kempinski hotel & retail gallery'}],
+ src:[['Kempinski','https://www.kempinski.com/en/press-room/kempinski-residences-at-masar-makkah-to-provide-unmatched-hospitality']]},
+{t:'p',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'tawaf',dv:'Thakher Development Co.',tr:'Lesen jualan Wafi',name:'Thakher Makkah',zone:'Thakher Makkah',
+ dist:{ms:'± 1 km (projek pangsapuri mewah); Novotel Residences ~10 minit memandu',en:'± 1 km (luxury apartments); Novotel Residences ~10 min drive'},sc:{ms:'Pembangunan SAR 26 bilion, ~100 plot; Novotel Residences Makkah sudah beroperasi',en:'SAR 26bn, ~100 plots; Novotel Residences Makkah already operating'},
+ pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
+ f:{s:{ms:'Sebahagian siap & beroperasi',en:'Partly complete & operating'},l:{ms:'Lesen off-plan Wafi diperoleh',en:'Wafi off-plan licence obtained'},h:{ms:'Unit Novotel Residences telah diserahkan',en:'Novotel Residences units handed over'}},
+ ut:[['Studio','41 m²','—'],['1 bilik / 1 bed','57–70 m²','—'],['2 bilik / 2 bed','93–107 m²','—']],
+ hl:[{ms:'Saiz unit ialah saiz Novotel Residences Makkah (Accor)',en:'Unit sizes are those of Novotel Residences Makkah (Accor)'}],
+ src:[['Arab News','https://arabnews.com/node/2161921/amp'],['Accor','https://all.accor.com/hotel/B5H4/index.en.shtml']]},
+{t:'m',c:'Madinah',st:'sale',ty:'villa',d:2,fb:'quba',dv:'Knowledge Economic City (KEC)',tr:'Tadawul 4310',name:'Al Alyaa',zone:'Knowledge Economic City',
+ dist:{ms:'10 minit ke Masjid Nabawi; 8 minit ke stesen Haramain',en:'10 min to the Prophet\'s Mosque; 8 min to Haramain rail'},sc:{ms:'1,490 unit kediaman, hotel Hyatt Centric, 480 pangsapuri Hyatt House, sekolah antarabangsa',en:'1,490 homes, Hyatt Centric hotel, 480 Hyatt House apartments, international school'},
+ pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
+ f:{s:{ms:'Dalam pembinaan & jualan',en:'Under construction & on sale'},l:{ms:'Jualan berterusan; tempahan bukan Saudi > SAR 547j (Jul 2026)',en:'Sales ongoing; non-Saudi reservations > SAR 547m (Jul 2026)'},h:{ms:'Hakmilik selepas serahan',en:'Title after handover'}},
+ hl:[{ms:'470 unit berlesen masih tersedia; 838 unit baki keseluruhan (Jul 2026)',en:'470 licensed units available; 838 remaining overall (Jul 2026)'},{ms:'Banyak unit menghadap Bukit Uhud',en:'Many homes face Mount Uhud'},{ms:'~70,000 m² taman & laluan pejalan kaki',en:'~70,000 m² of parks & walkways'}],
+ src:[['Eye of Riyadh','https://www.eyeofriyadh.com/news/details/kec-s-al-alyaa-project-contracted-sales-exceed-sar-520-mln'],['TradeArabia','https://tradearabia.com/News/467570/'],['Zawya','https://www.zawya.com/en/press-release/companies-news/knowledge-economic-city-welcomes-eligible-international-buyers-to-own-property-in-one-of-islams-holiest-cities-k8s3x3x6']]},
+{t:'m',c:'Madinah',st:'soon',ty:'apt',d:2,fb:'nabawi-worshippers',dv:'Al Rashid Properties',tr:'Bersama KEC',name:'Multaqa Residences',zone:'Knowledge Economic City',
+ dist:{ms:'Pelan induk KEC, dalam sempadan Haram Madinah',en:'KEC masterplan, within Madinah\'s Haram boundary'},sc:{ms:'Projek bercampur premium atas 149,520 m²; jangkaan hasil ~SAR 5 bilion',en:'Premium mixed-use on 149,520 m²; ~SAR 5bn expected revenue'},
+ pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
+ f:{s:{ms:'Perjanjian pembangunan ditandatangani',en:'Development agreement signed'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
+ src:[['Mubasher','https://english.mubasher.info/news/4643652/Knowledge-Economic-City-rolls-out-SAR-1-3bn-development-agreement/']]},
+{t:'m',c:'Makkah',st:'soon',ty:'apt',d:2,fb:'makkah-night',dv:'OSUS Real Estate',tr:'Bersama Al Rajhi Capital',name:'Osus Abraj Bawabat Alrahmaniyah',zone:'Masar — Zon 3',
+ dist:{ms:'Paling hampir kompleks komersial Masar',en:'Closest to Masar\'s commercial complex'},sc:{ms:'3 menara, ~690 unit kediaman; pelaburan ~SAR 1 bilion',en:'3 towers, ~690 homes; ~SAR 1bn investment'},
+ pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
+ f:{s:{ms:'Tanah dibeli (Jun 2026)',en:'Land acquired (Jun 2026)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
+ src:[['Argaam','https://www.argaam.com/en/article/articledetail/id/1914172']]},
+{t:'m',c:'Makkah',st:'soon',ty:'apt',d:2,fb:'haram-exterior',dv:'Al Khomasiah Group',tr:'Bersama BLME Capital',name:'Al Khomasiah Residential Towers',zone:'Masar — Zon 3',
+ dist:{ms:'Koridor Masar, barat Masjidil Haram',en:'Masar corridor, west of the Grand Mosque'},sc:{ms:'2 menara kediaman; pelaburan > SAR 1 bilion',en:'2 residential towers; > SAR 1bn investment'},
+ pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
+ f:{s:{ms:'Tanah ditempah (Nov 2025)',en:'Land reserved (Nov 2025)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
+ src:[['Umm Al Qura','https://www.ummalqura.com.sa/en/umm-al-qura-for-development-construction-signs-land-reservation-agreement']]},
+{t:'m',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'makkah-night',dv:{ms:'Masar Destination (pemasar eksklusif)',en:'Masar Destination (exclusive marketer)'},tr:'REGA verified',name:'Masar Corner',zone:'Masar',
+ dist:{ms:'Dalam Masar, laluan terus ke Masjidil Haram',en:'Inside Masar, direct routes to the Grand Mosque'},sc:{ms:'Apartmen servis gaya hotel & ruang runcit; unit sedia',en:'Hotel-style serviced apartments & retail; ready units'},
+ pr:{ms:'Dari SAR 1,870,000',en:'From SAR 1,870,000'},
+ g:[B+'9823782-800x600.jpeg',B+'9823783-800x600.jpeg',B+'9823784-800x600.jpeg',B+'9823785-800x600.jpeg'],
+ f:{s:{ms:'Sedia (siap)',en:'Ready'},l:{ms:'Iklan berlesen FAL Jul 2026',en:'FAL-licensed listing Jul 2026'},h:{ms:'Serahan segera',en:'Immediate'}},
+ hl:[{ms:'Contoh unit 1 bilik disenaraikan SAR 2,540,000',en:'Sample 1-bed unit listed at SAR 2,540,000'}],
+ src:[['Bayut','https://www.bayut.sa/en/property/details-88043119.html']]},
+{t:'a',c:'Makkah',st:'sale',ty:'villa',d:3,fb:'aziziyah-night',dv:'ROSHN Group (PIF)',tr:'PIF',name:'ALMANAR',zone:'Al Manar',
+ dist:{ms:'Dalam sempadan Tanah Haram; 20 minit memandu ke Masjidil Haram',en:'Inside the Haram boundary; 20 min drive to the Grand Mosque'},sc:{ms:'Fasa 1: 2,704 rumah — vila, dupleks & rumah teres; komuniti 21 juta m²',en:'Phase 1: 2,704 homes — villas, duplexes & townhouses; 21m m² community'},
+ pr:{ms:'Dari SAR 1,168,000',en:'From SAR 1,168,000'},
+ g:[R+'almanar_ph1_img_bfc99875d0/almanar_ph1_img_bfc99875d0.png',R+'ALMANAR_View_01_NCC_f2c9727829/ALMANAR_View_01_NCC_f2c9727829.jpg',R+'ALMANAR_View_02_Mosque_46131877b8/ALMANAR_View_02_Mosque_46131877b8.jpg',R+'ALMANAR_View_03_Terrace_cfdaa9ceef/ALMANAR_View_03_Terrace_cfdaa9ceef.jpg',R+'ALMANAR_View_05_Playground_e07db90ecd/ALMANAR_View_05_Playground_e07db90ecd.jpg',R+'ALMANAR_C10_4d953fbdd8/ALMANAR_C10_4d953fbdd8.jpg',R+'ALMANAR_VD_1_cc1e4f83cc/ALMANAR_VD_1_cc1e4f83cc.jpg',R+'ALMANAR_TH_1_8029397e89/ALMANAR_TH_1_8029397e89.jpg',R+'alamanar_overall_masterplan_a9d96b6aad/alamanar_overall_masterplan_a9d96b6aad.jpg'],
+ f:{s:{ms:'Jualan dilancar; pembinaan sejak Dis 2024',en:'Sales launched; groundbreaking Dec 2024'},l:{ms:'Jualan Fasa 1 dibuka 18 Feb 2025',en:'Phase 1 sales opened 18 Feb 2025'},h:{ms:'Belum diumum',en:'Not announced'}},
+ ut:[['Vila C10 · 5 bilik','407 m²','—'],['Vila VL4 · 4 bilik','319 m²','—'],['Vila VD1 · 3 bilik','233 m²','—'],['Dupleks DP3 · 4 bilik','258 m²','—'],['Dupleks DT1 · 3 bilik','191 m²','—'],['Teres TH1 · 3 bilik','191 m²','—']],
+ hl:[{ms:'Pusat jualan: Prince Mohammed bin Salman Expwy, Makkah · 920022288',en:'Sales centre: Prince Mohammed bin Salman Expwy, Makkah · 920022288'}],
+ src:[['ROSHN','https://roshn.sa/communities/almanar/almanar-first-phase'],['ROSHN (harga)','https://roshn.sa/almanar-campaign-disabled-tbc']]},
+{t:'a',c:'Madinah',st:'sale',ty:'villa',d:3,fb:'quba',dv:'Dar Al Majed (Almajdiah)',tr:'Tadawul 4326',name:'Meshraf Almajdiah',zone:'Mishraf (Al Hadra)',
+ dist:{ms:'Daerah Al Hadra, Madinah',en:'Al Hadra district, Madinah'},sc:{ms:'Fasa 1: 304 unit habis dijual kepada pembeli bukan Saudi; Zon 1: 66 vila + 230 apartmen; Zon 2: 1,159 unit',en:'Phase 1: 304 units sold out to non-Saudi buyers; Zone 1: 66 villas + 230 apts; Zone 2: 1,159 units'},
+ pr:{ms:'≈ SAR 761k seunit',en:'≈ SAR 761k per unit'},prn:{ms:'purata Fasa 1, dikira',en:'Phase 1 average, computed'},g:[],
+ f:{s:{ms:'Fasa 1 habis dijual (SAR 231.5j)',en:'Phase 1 sold out (SAR 231.5m)'},l:{ms:'Zon 2 ditandatangani 15 Nov 2026',en:'Zone 2 signed 15 Nov 2026'},h:{ms:'Zon 1: 24 bulan; Zon 2: 30 bulan',en:'Zone 1: 24 months; Zone 2: 30 months'}},
+ src:[['Saudi Gazette','https://saudigazette.com.sa/article/664969/business/almajdiah-successfully-closes-phase-1-sales-for-meshraf-almajdiah-project-exceeding-sar-231-million'],['TradeArabia','https://tradearabia.com/News/489838/Al-Majdiah-in-deal-to-develop-1-159-residential-units-in-Madinah']]},
+{t:'a',c:'Makkah',st:'soon',ty:'villa',d:3,fb:'aziziyah-night',dv:'Sumou Holding / Sumou Real Estate',tr:'Tadawul',name:'Sumou Suburb',zone:'Sumou Suburb',
+ dist:{ms:'Pinggir barat Makkah',en:'Western suburb of Makkah'},sc:{ms:'Dana SAR 4 bilion untuk pembangunan; kediaman keluarga & vila',en:'SAR 4bn build-out fund; family homes & villas'},
+ pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
+ f:{s:{ms:'MoU dana ditandatangani (Mac 2025)',en:'Fund MoU signed (Mar 2025)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
+ src:[['Argaam','https://www.argaam.com/en/bf/sumou/article/id/1798371/albalad-alameen-sumou-holding-ink-2-mous']]},
+{t:'a',c:'Madinah',st:'sale',ty:'apt',d:3,fb:'quba',flag:1,dv:'SAK Real Estate',tr:'Off-plan',name:'Mashref Al Madinah',zone:'Mudhainib',
+ dist:{ms:'20 minit ke Masjid Nabawi, 10 minit ke Masjid Quba',en:'20 min to the Prophet\'s Mosque, 10 min to Quba Mosque'},sc:{ms:'72 apartmen, kejiranan keluarga di tenggara Madinah',en:'72 apartments in a family district, south-east Madinah'},
+ pr:{ms:'Dari SAR 443,000',en:'From SAR 443,000'},
+ g:[B+'9949082-800x600.jpeg',B+'9949083-800x600.jpeg',B+'9949084-800x600.jpeg',B+'9949085-800x600.jpeg',B+'9949086-800x600.jpeg',B+'9949087-800x600.jpeg',B+'9949088-800x600.jpeg'],
+ f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran SAR 443k',en:'Launch price SAR 443k'},h:{ms:'Disember 2026',en:'December 2026'}},
+ ut:[['2 bilik · Bangunan 1','95–105 m²','SAR 487k–548k'],['2 bilik · Bangunan 8','93–129 m²','SAR 443k–581k'],['3 bilik · Bangunan 2–4','150–160 m²','SAR 603k–659k']],
+ src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/madina/mudhainib/mashrif-al-madinah/']]},
+{t:'a',c:'Makkah',st:'sale',ty:'apt',d:3,fb:'aziziyah-night',flag:1,dv:'Mazen Al Suwaih Real Estate',tr:'Off-plan',name:'Al Yaqoot 108',zone:'Batha Quraysh',
+ dist:{ms:'Batha Quraysh — beberapa minit memandu ke Masjidil Haram',en:'Batha Quraysh — a few minutes\' drive to the Grand Mosque'},sc:{ms:'Apartmen 2–3 bilik, gim persendirian, menghadap taman pejalan kaki',en:'2–3 bed apartments, private gym, overlooking a walking park'},
+ pr:{ms:'Dari SAR 420,000',en:'From SAR 420,000'},
+ g:[B+'10371377-800x600.jpeg',B+'10371384-800x600.jpeg',B+'10371385-800x600.jpeg',B+'10371386-800x600.jpeg',B+'10371387-800x600.jpeg',B+'10371388-800x600.jpeg',B+'10376425-800x600.jpeg'],
+ f:{s:{ms:'Dalam pembinaan · 30% siap',en:'Under construction · 30% complete'},l:{ms:'Harga pelancaran SAR 420k',en:'Launch price SAR 420k'},h:{ms:'Suku ke-3 2027',en:'Q3 2027'}},
+ ut:[['2 bilik · Model-4','100 m²','SAR 420k'],['3 bilik · Model-1','104 m²','SAR 450k'],['3 bilik · Model-2','105 m²','SAR 430k'],['3 bilik · Model-3','103 m²','SAR 450k']],
+ src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/makkah/batha-quraysh/al-yaqoot-108/']]},
+{t:'a',c:'Makkah',st:'sale',ty:'apt',d:3,fb:'aziziyah-night',flag:1,dv:'Madain Real Estate',tr:'Off-plan',name:'Halam 105',zone:'Batha Quraysh',
+ dist:{ms:'Kejiranan Batha Quraysh, Makkah',en:'Batha Quraysh, Makkah'},sc:{ms:'20 apartmen 2–4 bilik termasuk 2 unit bumbung; rumah pintar, parkir berbumbung',en:'20 apartments, 2–4 bed incl. 2 rooftop units; smart home, covered parking'},
+ pr:{ms:'Dari SAR 318,000',en:'From SAR 318,000'},
+ g:[B+'8037799-800x600.jpeg',B+'8037800-800x600.jpeg',B+'8037802-800x600.jpeg',B+'8037803-800x600.jpeg',B+'9145919-800x600.jpeg',B+'10159022-800x600.jpeg'],
+ f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran SAR 318k',en:'Launch price SAR 318k'},h:{ms:'Belum dinyatakan',en:'Not stated'}},
+ ut:[['Tingkat 1','98–146 m²','SAR 392k–584k'],['Tingkat 2–4','79–127 m²','SAR 318k–508k'],['Bumbung','231–264 m²','SAR 924k–1.05j']],
+ src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/makkah/batha-quraysh/-halam-105/']]}];
+
+const TN={p:{ms:'Premium',en:'Premium'},m:{ms:'Sederhana',en:'Mid'},a:{ms:'Mampu Milik',en:'Entry'}};
+const LAUNCH=[1,0,10,13,14];
+let F={c:'all',t:'all',st:'all',ty:'all',d:'all'};
+
+function srcText(){$$('.src').forEach(s=>s.textContent=s.dataset.k==='d'?(L==='ms'?'Imej pemaju':'Developer image'):(L==='ms'?'Foto kawasan':'Area photo'))}
+function renderLaunch(){
+ $('#slider').innerHTML=LAUNCH.map(i=>{const p=P[i];return `<article class="launch"><div class="im">${pic(p)}<span class="chip">${esc(T(TN[p.t]))} · ${esc(p.c)}</span>${srcLbl(p)}</div>
+ <div class="tx"><span class="eyebrow" style="margin:0">${esc(T(p.dv))}</span><h3>${esc(p.name)}</h3><p class="spec">${esc(T(p.zone))} &nbsp;/&nbsp; ${esc(T(p.dist))}</p><p>${esc(T(p.sc))}</p>
+ <div class="from">${p.prn?esc(T(p.prn)):(L==='ms'?'Harga':'Price')}<b>${esc(T(p.pr))}</b></div>
+ <div class="pair"><button class="btn line" type="button" data-open="${i}">${L==='ms'?'Lihat butiran & galeri':'Details & gallery'}</button><a class="btn" href="#galeri" data-reg="${p.t}">${L==='ms'?'Daftar minat':'Register interest'}</a></div></div></article>`}).join('');srcText()}
+function renderList(){
+ $('#tabs').innerHTML=[['all',{ms:'Semua',en:'All'}],['p',TN.p],['m',TN.m],['a',TN.a]].map(([k,v])=>`<button class="tab${F.t===k?' on':''}" data-tab="${k}">${esc(T(v))}</button>`).join('')+[['all',{ms:'Dua kota',en:'Both cities'}],['Makkah','Makkah'],['Madinah','Madinah']].map(([k,v])=>`<button class="tab${F.c===k?' on':''}" data-ct="${k}" style="margin-left:${k==='all'?'14px':'0'}">${esc(T(v))}</button>`).join('');
+ const list=P.filter(p=>(F.t==='all'||p.t===F.t)&&(F.c==='all'||p.c===F.c)&&(F.st==='all'||p.st===F.st)&&(F.ty==='all'||p.ty===F.ty)&&(F.d==='all'||String(p.d)===F.d));
+ $('#count').textContent=(L==='ms'?'Menunjukkan ':'Showing ')+list.length+(L==='ms'?' projek':' projects');
+ $('#list').innerHTML=list.map(p=>`<div class="row"><div class="im" data-open="${P.indexOf(p)}" style="cursor:pointer">${pic(p)}${srcLbl(p)}</div>
+ <div><span class="dv">${esc(T(p.dv))} · ${esc(T(TN[p.t]))} · ${esc(p.c)}</span><h3>${esc(p.name)}</h3><div class="meta">${esc(T(p.zone))} — ${esc(T(p.dist))}<br>${esc(T(p.sc))}</div>${p.flag?`<span class="flag">${L==='ms'?'Kelayakan zon untuk pembeli asing perlu disahkan':'Zone eligibility for foreign buyers to be verified'}</span>`:''}</div>
+ <div class="pr">${p.prn?esc(T(p.prn)):esc(p.tr)}<b>${esc(T(p.pr))}</b><button class="lk" type="button" data-open="${P.indexOf(p)}" style="background:none;border:0;border-bottom:1px solid var(--gold);cursor:pointer;font:600 14px Manrope,sans-serif;color:inherit;padding:0 0 2px">${L==='ms'?'Butiran & galeri':'Details & gallery'} →</button></div></div>`).join('')||`<p class="note">${L==='ms'?'Tiada projek untuk tapisan ini.':'No projects for this filter.'}</p>`;srcText()}
+function slideTo(i){const n=$$('#slider .launch').length;li=(i+n)%n;$('#slider').scrollTo({left:$('#slider').clientWidth*li+24*li,behavior:'smooth'});$('#lc').textContent=String(li+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
+let li=0;$('#lp').onclick=()=>slideTo(li-1);$('#ln').onclick=()=>slideTo(li+1);
+$('#slider').addEventListener('scroll',()=>{const w=$('#slider').clientWidth+24;const i=Math.round($('#slider').scrollLeft/w);if(i!==li){li=i;$('#lc').textContent=String(li+1).padStart(2,'0')+' / '+String(LAUNCH.length).padStart(2,'0')}},{passive:true});
+
+
+/* project detail modal */
+const FL={st:{ms:'Status & kemajuan',en:'Status & progress'},la:{ms:'Pelancaran',en:'Launch'},ha:{ms:'Serahan',en:'Handover'},pr:{ms:'Harga',en:'Price'}};
+window.sdGal=()=>{const g=$('#gal');if(!g)return;const n=g.querySelectorAll('figure').length;$('#gcount').textContent=n?('1 / '+n):'';
+ if(!n){g.innerHTML=`<figure><img src="${esc(IMG[cur.fb])}" alt=""><figcaption>${L==='ms'?'Foto kawasan — gambar pemaju dipaparkan apabila tersedia':'Area photo — developer images shown when available'}</figcaption></figure>`}};
+let cur=null,lastF=null;
+function openP(i){const p=P[i];cur=p;lastF=document.activeElement;
+ const imgs=(p.g||[]).map((u,k)=>`<figure><img src="${esc(u)}" alt="${esc(p.name)} ${k+1}" loading="${k?'lazy':'eager'}" onerror="this.closest('figure').remove();sdGal()"><figcaption>${L==='ms'?'Imej pemaju':'Developer image'} · ${k+1}</figcaption></figure>`).join('');
+ const f=p.f||{};
+ $('#mbox').innerHTML=`<button class="mx" type="button" id="mx" aria-label="Tutup">×</button>
+ <div class="gwrap"><div class="gal" id="gal">${imgs}</div><div class="gnav"><button type="button" data-g="-1" aria-label="Sebelum">‹</button><span id="gcount"></span><button type="button" data-g="1" aria-label="Seterusnya">›</button></div></div>
+ <div class="mb"><span class="eyebrow">${esc(T(p.dv))} · ${esc(T(TN[p.t]))} · ${esc(p.c)}</span><h2 id="mTitle">${esc(p.name)}</h2>
+ <p class="lead">${esc(T(p.zone))} — ${esc(T(p.dist))}. ${esc(T(p.sc))}</p>${p.flag?`<span class="flag">${L==='ms'?'Kelayakan zon untuk pembeli asing perlu disahkan':'Zone eligibility for foreign buyers to be verified'}</span>`:''}
+ <div class="facts"><div><small>${T(FL.st)}</small><b>${esc(T(f.s||'—'))}</b></div><div><small>${T(FL.la)}</small><b>${esc(T(f.l||'—'))}</b></div><div><small>${T(FL.ha)}</small><b>${esc(T(f.h||'—'))}</b></div><div><small>${T(FL.pr)}${p.prn?' · '+esc(T(p.prn)):''}</small><b>${esc(T(p.pr))}</b></div></div>
+ ${p.ut?`<h3>${L==='ms'?'Jenis unit':'Unit types'}</h3><table class="ut"><thead><tr><th>${L==='ms'?'Jenis':'Type'}</th><th>${L==='ms'?'Keluasan':'Area'}</th><th>${L==='ms'?'Harga':'Price'}</th></tr></thead><tbody>${p.ut.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join('')}</tbody></table>`:''}
+ ${p.hl?`<h3>${L==='ms'?'Sorotan':'Highlights'}</h3><ul class="hl">${p.hl.map(h=>`<li>${esc(T(h))}</li>`).join('')}</ul>`:''}
+ <p class="note srcs">${L==='ms'?'Sumber':'Sources'}: ${(p.src||[]).map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')} · ${esc(p.tr)}</p>
+ <div class="pair"><a class="btn" href="#galeri" data-reg="${p.t}" data-close>${L==='ms'?'Daftar minat & tempah sesi':'Register & book a session'}</a><a class="btn line" href="#talk" data-close>Sadeeda Talk</a></div></div>`;
+ $('#modal').hidden=false;document.body.style.overflow='hidden';sdGal();$('#mx').focus();
+ $('#gal').addEventListener('scroll',()=>{const g=$('#gal'),n=g.querySelectorAll('figure').length;if(n)$('#gcount').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+n},{passive:true})}
+function closeP(){$('#modal').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('#mx')||e.target.closest('[data-close]'))closeP();const g=e.target.closest('[data-g]');if(g){const el=$('#gal');el.scrollBy({left:el.clientWidth*+g.dataset.g,behavior:'smooth'})}});
+addEventListener('keydown',e=>{if($('#modal').hidden)return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const el=$('#gal');el.scrollBy({left:el.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}});
+/* hero slideshow */
+const CAP=['Makkah Al-Mukarramah','Madinah Al-Munawwarah','Masjidil Haram'];let hi=0,ht;
+function hero(i){const s=$$('.slide');hi=(i+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===hi));$('#hcount').textContent='0'+(hi+1)+' / 0'+s.length;$('#hcap').textContent=CAP[hi];
+ const b=$('#bar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');clearTimeout(ht);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setTimeout(()=>hero(hi+1),7000)}
+$('#prev').onclick=()=>hero(hi-1);$('#next').onclick=()=>hero(hi+1);
+
+/* filter */
+$('#filter').addEventListener('submit',e=>{e.preventDefault();F={c:$('#fCity').value,t:$('#fTier').value,st:$('#fStat').value,ty:$('#fType').value,d:$('#fDist').value};renderList();$('#projek').scrollIntoView()});
+$('#filter').addEventListener('reset',()=>{F={c:'all',t:'all',st:'all',ty:'all',d:'all'};setTimeout(renderList)});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-tab]');if(a){F.t=a.dataset.tab;renderList()}
+ const c=e.target.closest('[data-ct]');if(c){F.c=c.dataset.ct;renderList()}
+ const t=e.target.closest('[data-tier]');if(t){F={c:'all',t:t.dataset.tier,st:'all',ty:'all',d:'all'};renderList();$('#projek').scrollIntoView()}
+ const ci=e.target.closest('[data-city]');if(ci){F={c:ci.dataset.city,t:'all',st:'all',ty:'all',d:'all'};renderList()}
+ const r=e.target.closest('[data-reg]');if(r)$('#bTier').selectedIndex={p:0,m:1,a:2}[r.dataset.reg];
+ const op=e.target.closest('[data-open]');if(op&&!op.closest('#modal'))openP(+op.dataset.open);
+ const lb=e.target.closest('.lang button');if(lb)setLang(lb.dataset.l);
+});
+
+/* content */
+const V=[
+{h:{ms:'Rumah pertama untuk manusia',en:'The first House for mankind'},ar:'إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا',t:{ms:'"Sesungguhnya rumah pertama yang dibina untuk manusia ialah yang di Bakkah (Makkah), yang diberkati." Memiliki tempat di sisinya bermakna hidup dekat dengan sumber keberkatan.',en:'"Indeed the first House established for mankind is the one at Bakkah, blessed." To own near it is to live close to the source of barakah.'},s:'Āli ʿImrān 3:96'},
+{h:{ms:'Ganjaran solat berlipat ganda',en:'Multiplied reward of prayer'},t:{ms:'Solat di Masjid Nabawi lebih baik daripada 1,000 solat di masjid lain, dan di Masjidil Haram lebih baik daripada 100,000 solat. Rumah berdekatan bermakna lebih banyak saf, lebih kerap.',en:'Prayer in the Prophet\'s Mosque exceeds 1,000 prayers elsewhere; in the Grand Mosque, 100,000. A nearby home means more rows, more often.'},s:'HR Ahmad & Ibn Majah'},
+{h:{ms:'Doa keberkatan untuk Madinah',en:'A prayer of barakah for Madinah'},t:{ms:'Nabi SAW berdoa: "Ya Allah, jadikanlah di Madinah dua kali ganda keberkatan yang Engkau jadikan di Makkah."',en:'The Prophet ﷺ prayed: "O Allah, place in Madinah twice the blessing You placed in Makkah."'},s:'HR Bukhari & Muslim'},
+{h:{ms:'Wakaf: tahan asalnya, alirkan hasilnya',en:'Waqf: hold the root, release the fruit'},t:{ms:'Kepada Saidina Umar RA tentang tanahnya di Khaibar: "Jika engkau mahu, tahanlah asalnya dan sedekahkanlah hasilnya." Inilah asas wakaf hartanah.',en:'To Umar RA about his land at Khaybar: "If you wish, hold its root and give its yield in charity." The foundation of property waqf.'},s:'HR Bukhari & Muslim'},
+{h:{ms:'Infak yang tumbuh 700 kali',en:'Spending that grows 700-fold'},ar:'كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ',t:{ms:'Perumpamaan orang yang menginfakkan harta di jalan Allah seperti sebiji benih yang menumbuhkan tujuh tangkai, setiap tangkai seratus biji.',en:'Those who spend in Allah\'s way are like a seed that sprouts seven ears, each bearing a hundred grains.'},s:'Al-Baqarah 2:261'},
+{h:{ms:'Legasi untuk zuriat',en:'A legacy for your children'},ar:'رَبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي عِندَ بَيْتِكَ الْمُحَرَّمِ',t:{ms:'Doa Nabi Ibrahim AS ketika menempatkan zuriatnya di sisi Baitullah. Sebuah rumah di sana boleh menjadi titik pulang keluarga anda untuk generasi.',en:'Ibrahim\'s prayer as he settled his offspring beside the Sacred House. A home there can be your family\'s point of return for generations.'},s:'Ibrāhīm 14:37'}];
+const S=[
+{b:{ms:'Semak kelayakan',en:'Check eligibility'},p:{ms:'Individu Muslim; hartanah dalam zon diluluskan di Makkah atau Madinah.',en:'A Muslim individual; property in an approved zone of Makkah or Madinah.'}},
+{b:{ms:'Identiti digital Saudi',en:'Saudi digital identity'},p:{ms:'Bukan pemastautin memohon melalui perwakilan Saudi di luar negara (Kedutaan Saudi di Kuala Lumpur / Bandar Seri Begawan).',en:'Non-residents apply through a Saudi mission abroad (Kuala Lumpur / Bandar Seri Begawan).'}},
+{b:{ms:'Akaun bank & nombor telefon Saudi',en:'Saudi bank account & mobile'},p:{ms:'Akaun atas nama sendiri dan nombor Saudi yang dikaitkan dengan identiti digital.',en:'An account in your own name and a Saudi number linked to your digital identity.'}},
+{b:{ms:'Pilih unit & tempah',en:'Choose & reserve'},p:{ms:'Projek off-plan mesti berlesen Wafi. Konsultan Sadeeda membantu perbandingan & jadual bayaran.',en:'Off-plan projects must hold a Wafi licence. Your Sadeeda consultant compares options & payment plans.'}},
+{b:{ms:'Mohon di Saudi Properties',en:'Apply on Saudi Properties'},p:{ms:'Portal kerajaan REGA — satu-satunya saluran permohonan pemilikan bukan warganegara.',en:'REGA\'s government portal — the sole channel for non-Saudi ownership applications.'}},
+{b:{ms:'Bayaran & yuran',en:'Payment & fees'},p:{ms:'Kaedah elektronik diluluskan SAMA. Ambil kira yuran transaksi bukan warganegara (dilaporkan 2%–5% mengikut kategori) dan Cukai Transaksi Hartanah (RETT).',en:'SAMA-approved electronic payment. Budget for the non-Saudi transaction fee (reported 2%–5% by category) and Real Estate Transaction Tax (RETT).'}},
+{b:{ms:'Hakmilik & serahan',en:'Title & handover'},p:{ms:'Didaftar dalam Daftar Hartanah Kebangsaan. Sadeeda menyelaras pengurusan sewa atau struktur wakaf anda.',en:'Recorded in the national Real Estate Registry. Sadeeda coordinates rental management or your waqf structure.'}}];
+const J=[[{ms:'Kenal',en:'Discover'},{ms:'Iklan FB & Podcast Akademi Ar-Rasyidin bersama wakil pemaju.',en:'FB ads & the Akademi Ar-Rasyidin podcast with developers.'}],[{ms:'Faham',en:'Understand'},{ms:'Tonton Sadeeda Talk — undang-undang, projek & nilai pahala.',en:'Watch Sadeeda Talk — law, projects & spiritual value.'}],[{ms:'Berminat',en:'Interested'},{ms:'Pilih tarikh & waktu sesi galeri.',en:'Pick a gallery date & time.'}],[{ms:'Sesi Eksklusif',en:'Exclusive Session'},{ms:'Bersemuka di Galeri HQ: pelan, kos penuh & pelan niat.',en:'In person at the HQ Gallery: plans, full cost & intention.'}],[{ms:'Dokumen',en:'Documents'},{ms:'Bimbingan ID digital, akaun Saudi & semakan zon.',en:'Guidance on digital ID, Saudi account & zone check.'}],[{ms:'Ziarah Tapak',en:'Site Ziyarah'},{ms:'Umrah + lawatan tapak & galeri jualan pemaju.',en:'Umrah + site & sales gallery visit.'}],[{ms:'Tempah & Milik',en:'Reserve & Own'},{ms:'Tempahan, perjanjian & permohonan Saudi Properties.',en:'Reservation, SPA & Saudi Properties application.'}],[{ms:'Selepas Jualan',en:'After-care'},{ms:'Pengurusan sewa, hibah/faraid & struktur wakaf.',en:'Rental management, hibah/faraid & waqf structuring.'}]];
+const PR=[['22.01.2026',{ms:'Undang-undang',en:'Law'},{ms:'Undang-undang Pemilikan Hartanah Bukan Warganegara Saudi berkuat kuasa — Muslim boleh memiliki di Makkah & Madinah',en:'Non-Saudi Real Estate Ownership Law takes effect — Muslims may own in Makkah & Madinah'}],['24.06.2026',{ms:'Portal',en:'Portal'},{ms:'REGA mula menerima permohonan pemilikan asing melalui portal Saudi Properties',en:'REGA opens foreign ownership applications on the Saudi Properties portal'}],['28.06.2026',{ms:'Pemaju',en:'Developers'},{ms:'Jabal Omar merancang menjual 400 unit hotel-kediaman selepas projek dimasukkan dalam zon diluluskan',en:'Jabal Omar plans to sell 400 hotel-residential units after its project enters the approved zones'}],['23.07.2026',{ms:'Pasaran',en:'Market'},{ms:'KEC: tempahan pembeli bukan Saudi di Al Alyaa melebihi SAR 547 juta',en:'KEC: non-Saudi reservations at Al Alyaa exceed SAR 547 million'}],['2026',{ms:'Pasaran',en:'Market'},{ms:'Almajdiah habis menjual Fasa 1 Meshraf Almajdiah — 304 unit kepada pembeli bukan Saudi',en:'Almajdiah sells out Meshraf Almajdiah Phase 1 — 304 units to non-Saudi buyers'}]];
+const POD=[{ms:'Undang-undang baharu: apa yang berubah untuk Muslim Malaysia',en:'The new law: what changed for Malaysian Muslims'},{ms:'Tinggal 550 m dari Kaabah — bersama wakil pemaju Masar',en:'Living 550 m from the Kaaba — with a Masar developer'},{ms:'Madinah: doa keberkatan & komuniti KEC',en:'Madinah: the prayer of barakah & the KEC communities'},{ms:'Wakaf hartanah di Tanah Haram — dari Telaga Rumah ke hari ini',en:'Property waqf in the Holy Land — from the Well of Rumah to today'},{ms:'Rumah pertama di Tanah Suci di bawah SAR 1 juta',en:'A first home in the Holy Land under SAR 1m'}];
+const FAQ=[[{ms:'Bolehkah rakyat Malaysia membeli tanpa tinggal di Saudi?',en:'Can Malaysians buy without living in Saudi?'},{ms:'Ya. Muslim, pemastautin atau tidak, boleh memiliki dalam zon diluluskan. Bukan pemastautin perlu identiti digital daripada perwakilan Saudi terlebih dahulu.',en:'Yes. Muslims, resident or not, may own in approved zones. Non-residents first obtain a digital identity from a Saudi mission.'}],[{ms:'Bagaimana dengan pembeli bukan Muslim?',en:'What about non-Muslim buyers?'},{ms:'Pemilikan individu di Makkah & Madinah terhad kepada Muslim sahaja.',en:'Individual ownership in Makkah & Madinah is limited to Muslims.'}],[{ms:'Bolehkah saya mewakafkan unit itu?',en:'Can I make the unit a waqf?'},{ms:'Niat wakaf boleh dirancang dari awal (contohnya wakaf hasil sewa). Struktur sebenar tertakluk peraturan pihak berkuasa wakaf Saudi.',en:'A waqf intention can be planned from day one (e.g. endowing rental income). The exact structure follows Saudi waqf rules.'}],[{ms:'Adakah pulangan sewa dijamin?',en:'Are rental returns guaranteed?'},{ms:'Tidak. Permintaan jemaah sepanjang tahun kuat, tetapi pulangan dan nilai tidak dijamin.',en:'No. Year-round pilgrim demand is strong, but returns and values are not guaranteed.'}],[{ms:'Apa peranan Sadeeda Property?',en:'What is Sadeeda Property\'s role?'},{ms:'Kami gerbang anda — memperkenalkan peluang, membimbing proses dan menghubungkan anda dengan pemaju. MOU dengan pemaju terpilih sedang diusahakan dan status akan dikemas kini di sini.',en:'We are your gateway — introducing opportunities, guiding the process and connecting you with developers. MOUs with selected developers are in progress; status will be updated here.'}]];
+function renderStatic(){
+ $('#vals').innerHTML=V.map(v=>`<div class="val"><h3>${esc(T(v.h))}</h3>${v.ar?`<div class="ar">${v.ar}</div>`:''}<p>${esc(T(v.t))}</p><small>${esc(v.s)}</small></div>`).join('');
+ $('#steps').innerHTML=S.map(s=>`<div class="step"><div><b>${esc(T(s.b))}</b><p>${esc(T(s.p))}</p></div></div>`).join('');
+ $('#journey').innerHTML=J.map((j,i)=>`<div class="jn"><em>${['i','ii','iii','iv','v','vi','vii','viii'][i]}.</em><b>${esc(T(j[0]))}</b><p>${esc(T(j[1]))}</p></div>`).join('');
+ $('#press').innerHTML=PR.map(p=>`<a href="#proses"><time>${p[0]}</time><em>${esc(T(p[1]))}</em><b>${esc(T(p[2]))}</b><span>→</span></a>`).join('');
+ $('#pods').innerHTML=POD.map((p,i)=>`<div class="pod"><em>Episod ${i+1}</em><h3 style="margin-top:8px">${esc(T(p))}</h3></div>`).join('');
+ $('#faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(T(f[0]))}</summary><p>${esc(T(f[1]))}</p></details>`).join('');
+ $('#tick').innerHTML=Array(2).fill(['إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا','لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ','نِعْمَ الْمَالُ الصَّالِحُ لِلْمَرْءِ الصَّالِحِ','رَبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي عِندَ بَيْتِكَ الْمُحَرَّمِ'].map(a=>`<span>${a}</span><span>◆</span>`).join('')).join('');
+ $('#cred').innerHTML=(L==='ms'?'Kredit foto (Wikimedia Commons): ':'Photo credits (Wikimedia Commons): ')+Object.values(CRED).map(c=>`<a href="${esc(c.page)}">${esc(c.artist||'—')}</a> (${esc(c.lic)})`).join(', ')+'.';
+}
+/* booking */
+const SL=['10:00','11:30','15:00','17:00','21:00'];let dS=null,tS=null;
+const DN={ms:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+function renderDays(){const n=new Date();let h='';for(let i=1;i<=14;i++){const d=new Date(n);d.setDate(n.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ h+=`<button type="button" class="day${k===dS?' on':''}" data-d="${k}">${DN[L][d.getDay()]}<big>${d.getDate()}</big>${d.toLocaleString(L==='ms'?'ms-MY':'en-GB',{month:'short'})}</button>`}$('#days').innerHTML=h;renderSlots()}
+function renderSlots(){const fri=dS&&new Date(dS+'T00:00').getDay()===5;$('#slots').innerHTML=SL.map(s=>`<button type="button" class="slot${s===tS?' on':''}" data-s="${s}" ${!dS||(fri&&s==='11:30')?'disabled':''}>${s}</button>`).join('')}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dS=b.dataset.d;tS=null;renderDays()}});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){tS=b.dataset.s;renderSlots()}});
+$('#bookF').addEventListener('submit',e=>{e.preventDefault();if(!dS||!tS){$('#bErr').textContent=L==='ms'?'Sila pilih tarikh dan waktu dahulu.':'Please choose a date and time first.';return}
+ const d=new Date(dS+'T00:00').toLocaleDateString(L==='ms'?'ms-MY':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const ref='SDP-'+dS.replace(/-/g,'').slice(2)+'-'+tS.replace(':','');
+ $('#bErr').textContent='';$('#bookF').style.display='none';
+ $('#ok').innerHTML=`<span class="eyebrow">${L==='ms'?'Temujanji diterima':'Appointment received'} · ${esc(ref)}</span><h3>${esc($('#bName').value)}</h3><p>${esc(d)}, ${esc(tS)} — ${esc($('#bMode').value)}</p><p class="note">${esc($('#bTier').value)} · ${esc($('#bNiat').value)} · ${esc($('#bBud').value)}</p><p>${L==='ms'?'Konsultan Sadeeda akan mengesahkan melalui WhatsApp. (Prototaip: belum disambung ke sistem.)':'A Sadeeda consultant will confirm via WhatsApp. (Prototype: not connected yet.)'}</p><button class="btn line" type="button" id="again">${L==='ms'?'Ubah temujanji':'Change booking'}</button>`;
+ $('#ok').classList.add('show');try{localStorage.setItem('sadeedaBook',ref)}catch(_){}});
+$('#ok').addEventListener('click',e=>{if(e.target.closest('#again')){$('#ok').classList.remove('show');$('#bookF').style.display=''}});
+$('#talkF').addEventListener('submit',e=>{e.preventDefault();$('#lock').innerHTML=`<div><p style="font:italic 500 30px 'Cormorant Garamond',serif;color:#d8c095">${L==='ms'?'Selamat datang, ':'Welcome, '}${esc($('#tName').value)}</p><p>${L==='ms'?'Rakaman Sadeeda Talk akan dimainkan di sini.':'The Sadeeda Talk recording will play here.'}</p><a class="btn" href="#galeri">${L==='ms'?'Saya berminat — tempah sesi galeri':'I\'m interested — book a session'}</a></div>`;$('#bName').value=$('#tName').value;$('#bPhone').value=$('#tPhone').value});
+$('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsOk').textContent=L==='ms'?'Terima kasih — anda dalam senarai (prototaip).':'Thank you — you are on the list (prototype).';e.target.reset()});
+/* header, lang, reveal */
+const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
+function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderLaunch();renderList();renderStatic();renderDays()}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');
+ x.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,p=b.dataset.p||'',s=b.dataset.s||'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);b.textContent=p+Math.round(n*(1-Math.pow(1-k,3))).toLocaleString()+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(x.target)}),{threshold:.15});
+setLang('ms');hero(0);$$('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
