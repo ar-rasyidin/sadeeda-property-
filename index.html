@@ -39,16 +39,25 @@ p{margin:.55em 0}a{color:inherit}img{display:block;max-width:100%}
 header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 header.solid{background:rgba(248,246,241,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
 .hd{display:flex;align-items:center;gap:26px;padding:16px max(5vw,18px);max-width:1440px;margin:0 auto}
-nav.main{display:flex;gap:20px;font-size:14px;font-weight:500;white-space:nowrap}nav.main a{text-decoration:none;opacity:.9}nav.main a:hover{color:var(--gold)}
+
 .util{margin-left:auto;display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid currentColor;opacity:.9}.lang button{background:none;border:0;color:inherit;font:600 12px Manrope,sans-serif;padding:7px 10px;cursor:pointer;min-height:34px}.lang button.on{background:var(--gold);color:#0e0e0d}
 .hd .btn{min-height:40px;padding:0 18px}
+.mbtn{background:none;border:0;cursor:pointer;width:44px;height:44px;display:grid;align-content:center;gap:6px;padding:0 8px;color:inherit}.mbtn i{display:block;height:1.5px;background:currentColor}.mbtn i:nth-child(2){width:70%}
+.hd .wm{margin-right:auto}
+@media(max-width:600px){.hd .btn{display:none}}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.5)}
+.drawer{position:fixed;inset:0 auto 0 0;z-index:51;width:min(360px,86vw);background:var(--onyx);color:#efebe3;padding:22px 28px;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+.drawer.open{transform:none}.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.dx{background:none;border:1px solid #444;color:#fff;width:44px;height:44px;font-size:22px;cursor:pointer}
+.dnav{display:flex;flex-direction:column}.dnav a{text-decoration:none;font:500 26px/1.2 "Cormorant Garamond",serif;padding:12px 0;border-bottom:1px solid #2b2925}.dnav a:hover{color:var(--gold2)}
+.dnote{margin-top:auto;padding-top:28px;font-size:13px;color:#a7a197}
+.curseg{display:inline-flex;border:1px solid var(--line);background:var(--card);vertical-align:middle}.curseg button{background:none;border:0;border-right:1px solid var(--line);font:600 12px Manrope,sans-serif;min-height:34px;min-width:44px;padding:0 10px;cursor:pointer;color:var(--ink)}.curseg button:last-child{border-right:0}.curseg button.on{background:var(--ink);color:var(--ivory)}
+.curbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .cur select{background:transparent;color:inherit;border:1px solid currentColor;font:600 12px Manrope,sans-serif;min-height:34px;padding:0 6px;border-radius:0;width:auto;opacity:.9;cursor:pointer}.cur option{color:#111}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .orig{display:block;font:500 12px Manrope,sans-serif;color:var(--mute);margin-top:3px}
-.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.c4 button{background:var(--ivory);border:0;text-align:left;padding:24px;cursor:pointer;color:inherit;font:inherit}.c4 button:hover,.c4 button.on{background:var(--card);box-shadow:inset 0 -3px 0 var(--gold)}.c4 b{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}.c4 span{font-size:14px;color:var(--mute)}.c4 em{display:block;font-style:normal;font-weight:600;color:var(--gold);margin-top:10px;font-size:13px}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.c4 button{background:var(--ivory);border:0;text-align:left;padding:24px;cursor:default;color:inherit;font:inherit}.c4 b{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}.c4 span{font-size:14px;color:var(--mute)}.c4 em{display:block;font-style:normal;font-weight:600;color:var(--gold);margin-top:10px;font-size:13px}
 @media(max-width:860px){.c4{grid-template-columns:1fr 1fr}}
-.mbtn{display:none;background:none;border:1px solid currentColor;color:inherit;font:600 13px Manrope,sans-serif;min-height:36px;padding:0 12px;cursor:pointer}
-@media(max-width:1180px){.hd .btn{display:none}.mbtn{display:inline-block}nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--onyx);padding:8px max(5vw,18px) 16px}nav.main a{color:#fff;padding:14px 0;border-bottom:1px solid #2b2925;font-size:16px}nav.main.open{display:flex}}
 .mvv{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}@media(max-width:900px){.mvv{grid-template-columns:1fr;gap:24px}}
 .visi{font:italic 500 clamp(28px,3.4vw,42px)/1.2 "Cormorant Garamond",serif;border-left:2px solid var(--gold);padding-left:22px;margin:16px 0}
 .misi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}@media(max-width:600px){.misi{grid-template-columns:1fr}}
@@ -58,7 +67,7 @@ nav.main{display:flex;gap:20px;font-size:14px;font-weight:500;white-space:nowrap
 .fam{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.fam span{border:1px solid var(--line);padding:10px 16px;font:600 13px Poppins,sans-serif;letter-spacing:-.01em}.fam span i{font-style:normal;color:var(--gold)}
 .testi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}@media(max-width:860px){.testi{grid-template-columns:1fr}}
 .testi div{border:1px dashed var(--line);padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;color:var(--mute)}.testi q{font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--line)}
-@media(max-width:1180px){.hd{position:relative}}
+
 /* hero */
 .hero{position:relative;height:min(100vh,940px);min-height:640px;color:#fff;overflow:hidden;background:#000}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.slide.on{opacity:1}
@@ -191,11 +200,18 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 </head>
 <body>
 <header id="hdr"><div class="hd">
- <a class="wm" href="#top" aria-label="Sadeeda Property"><b>sadeeda<i></i></b><span>PROPERTY</span></a>
- <nav class="main" id="mainnav"><a href="#profil"><span lang="ms">Profil</span><span lang="en">About</span></a><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a></nav>
- <div class="util"><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mainnav">☰ <span lang="ms">Menu</span><span lang="en">Menu</span></button><label class="cur"><span class="vh">Mata wang</span><select id="cur" aria-label="Mata wang / Currency"><option value="MYR">RM · MYR</option><option value="SGD">S$ · SGD</option><option value="IDR">Rp · IDR</option><option value="BND">B$ · BND</option><option value="SAR">SAR</option></select></label><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
+ <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><i></i><i></i><i></i></button><a class="wm" href="#top" aria-label="Sadeeda Property"><b>sadeeda<i></i></b><span>PROPERTY</span></a>
+ 
+ <div class="util"><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
  <a class="btn" href="#galeri"><span lang="ms">Tempah Sesi</span><span lang="en">Book a Session</span></a></div>
 </div></header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+ <div class="dtop"><span class="wm" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></span><button type="button" class="dx" id="dx" aria-label="Tutup">×</button></div>
+ <nav class="dnav"><a href="#profil"><span lang="ms">Profil</span><span lang="en">About</span></a><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a><a href="#ambassador"><span lang="ms">Jadi Ambassador</span><span lang="en">Become an Ambassador</span></a></nav>
+ <a class="btn" href="#galeri" style="margin-top:24px"><span lang="ms">Tempah Sesi Galeri</span><span lang="en">Book a Gallery Session</span></a>
+ <p class="dnote">The Haramain Gateway<br><span lang="ms">Pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia.</span><span lang="en">The gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia.</span></p>
+</aside>
 
 <section class="hero" id="top">
  <div class="slide on"><img data-img="makkah-night" alt="Makkah pada waktu malam"></div>
@@ -222,7 +238,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 <section class="band" id="negara" style="padding-bottom:0"><div class="wrap">
  <span class="eyebrow"><span lang="ms">Satu gerbang, empat negara</span><span lang="en">One gateway, four nations</span></span>
  <h2><span lang="ms">Pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia.</span><span lang="en">The gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia.</span></h2>
- <p class="lead"><span lang="ms">Pilih negara anda — semua harga di laman ini terus ditukar ke mata wang anda mengikut kadar terkini.</span><span lang="en">Choose your country — every price on this site converts instantly to your currency at the latest rate.</span></p>
+ <p class="lead"><span lang="ms">Satu pasukan, satu proses yang sama — dengan sesi bersemuka di Galeri HQ atau atas talian untuk setiap negara.</span><span lang="en">One team, one process — with in-person sessions at the HQ Gallery or online for every country.</span></p>
  <div class="c4" id="c4">
   <button type="button" data-cur="MYR"><b>Malaysia</b><span lang="ms">Galeri HQ Sadeeda · sesi bersemuka & atas talian. Identiti digital melalui Kedutaan Saudi, Kuala Lumpur.</span><span lang="en">Sadeeda HQ Gallery · in-person & online sessions. Digital ID via the Saudi Embassy, Kuala Lumpur.</span><em>RM · MYR</em></button>
   <button type="button" data-cur="BND"><b>Brunei</b><span lang="ms">Sesi atas talian & lawatan ke Galeri HQ. Identiti digital melalui Kedutaan Saudi, Bandar Seri Begawan.</span><span lang="en">Online sessions & HQ Gallery visits. Digital ID via the Saudi Embassy, Bandar Seri Begawan.</span><em>B$ · BND</em></button>
@@ -230,12 +246,11 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
   <button type="button" data-cur="IDR"><b>Indonesia</b><span lang="ms">Sesi atas talian; ramai jemaah singgah ke Malaysia. Identiti digital melalui Kedutaan Saudi, Jakarta.</span><span lang="en">Online sessions; many pilgrims transit via Malaysia. Digital ID via the Saudi Embassy, Jakarta.</span><em>Rp · IDR</em></button>
   
  </div>
- <p class="note fxnote" style="margin-top:14px"></p>
 </div></section>
 
 <section class="band" id="pelancaran"><div class="wrap">
  <div class="lhead"><div><span class="eyebrow"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></span><h2><span lang="ms">Peluang terkini di Tanah Haram.</span><span lang="en">The latest openings in the Holy Cities.</span></h2></div>
- <div class="ctr"><button type="button" id="lp" aria-label="Sebelum">‹</button><span id="lc">01 / 05</span><button type="button" id="ln" aria-label="Seterusnya">›</button></div></div>
+ <div class="ctr"><span class="cursel"></span><button type="button" id="lp" aria-label="Sebelum">‹</button><span id="lc">01 / 05</span><button type="button" id="ln" aria-label="Seterusnya">›</button></div></div>
  <div class="slider" id="slider"></div>
 </div></section>
 
@@ -243,7 +258,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
  <span class="eyebrow"><span lang="ms">Teroka semua projek</span><span lang="en">Explore all projects</span></span>
  <h2><span lang="ms">Pemaju terpilih, tiga kategori.</span><span lang="en">Selected developers, three categories.</span></h2>
  <div class="tabs" id="tabs" style="margin-top:24px"></div>
- <p class="count" id="count"></p><p class="note fxnote" style="margin-top:-6px"></p>
+ <div class="curbar" style="justify-content:space-between;margin-bottom:12px"><p class="count" id="count" style="margin:0"></p><span class="curbar"><span lang="ms">Harga dalam</span><span lang="en">Prices in</span> <span class="cursel"></span></span></div><p class="note fxnote" style="margin-top:0"></p>
  <div id="list"></div>
  <p class="note" style="margin-top:20px"><span lang="ms">Gambar projek dipaparkan daripada laman pemaju apabila tersedia; jika tidak, foto sebenar kawasan berhampiran ditunjukkan. Harga "dari" ialah petunjuk dan disahkan oleh pemaju.</span><span lang="en">Project images load from developer sites where available; otherwise a real photo of the area is shown. "From" prices are indicative and confirmed by developers.</span></p>
 </div></section>
@@ -441,7 +456,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 
 <footer class="band"><div class="wrap">
  <div class="cols">
-  <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">the gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia to discover, explore and own property in Makkah & Madinah.</span></p><p class="note fxnote" style="color:#8b9891"></p></div>
+  <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">the gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia to discover, explore and own property in Makkah & Madinah.</span></p></div>
   <div><h4><span lang="ms">Teroka</span><span lang="en">Explore</span></h4><a href="#profil"><span lang="ms">Profil, visi & misi</span><span lang="en">About, vision & mission</span></a><a href="#pelancaran"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></a><a href="#projek"><span lang="ms">Semua projek</span><span lang="en">All projects</span></a><a href="#kawasan">Makkah & Madinah</a><a href="#proses"><span lang="ms">Proses pemilikan</span><span lang="en">Ownership process</span></a></div>
   <div><h4><span lang="ms">Hubungi</span><span lang="en">Connect</span></h4><a href="#galeri"><span lang="ms">Tempah sesi</span><span lang="en">Book a session</span></a><a href="#talk">Sadeeda Talk</a><a href="#ambassador"><span lang="ms">Jadi Ambassador</span><span lang="en">Become an Ambassador</span></a><span>WhatsApp: <span lang="ms">akan dimasukkan</span><span lang="en">to be added</span></span></div>
   <div><h4><span lang="ms">Berita Haramain ke e-mel anda</span><span lang="en">Haramain updates by email</span></h4><form class="news" id="news"><input type="email" required placeholder="e-mel@anda.com" aria-label="E-mel"><button class="btn" type="submit">→</button></form><p class="note" id="newsOk"></p></div>
@@ -662,11 +677,12 @@ function openP(i){const p=P[i];cur=p;lastF=document.activeElement;
  <div class="mb"><span class="eyebrow">${esc(T(p.dv))} · ${esc(T(TN[p.t]))} · ${esc(p.c)}</span><h2 id="mTitle">${esc(p.name)}</h2>
  <p class="lead">${esc(T(p.zone))} — ${esc(T(p.dist))}. ${esc(T(p.sc))}</p>${p.flag?`<span class="flag">${L==='ms'?'Kelayakan zon untuk pembeli asing perlu disahkan':'Zone eligibility for foreign buyers to be verified'}</span>`:''}
  <div class="facts"><div><small>${T(FL.st)}</small><b>${esc(T(f.s||'—'))}</b></div><div><small>${T(FL.la)}</small><b>${esc(T(f.l||'—'))}</b></div><div><small>${T(FL.ha)}</small><b>${esc(T(f.h||'—'))}</b></div><div><small>${T(FL.pr)}${p.prn?' · '+esc(T(p.prn)):''}</small><b>${esc(T(p.pr))}</b>${orig(T(p.pr))}</div></div>
+ <div class="curbar" style="margin:-10px 0 18px"><span lang="ms">Tukar mata wang</span><span lang="en">Change currency</span> <span class="cursel"></span></div>
  ${p.ut?`<h3>${L==='ms'?'Jenis unit':'Unit types'}</h3><table class="ut"><thead><tr><th>${L==='ms'?'Jenis':'Type'}</th><th>${L==='ms'?'Keluasan':'Area'}</th><th>${L==='ms'?'Harga':'Price'}</th></tr></thead><tbody>${p.ut.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join('')}</tbody></table>`:''}
  ${p.hl?`<h3>${L==='ms'?'Sorotan':'Highlights'}</h3><ul class="hl">${p.hl.map(h=>`<li>${esc(T(h))}</li>`).join('')}</ul>`:''}
  <p class="note srcs">${L==='ms'?'Sumber':'Sources'}: ${(p.src||[]).map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')} · ${esc(p.tr)}</p>
  <div class="pair"><a class="btn" href="#galeri" data-reg="${p.t}" data-close>${L==='ms'?'Daftar minat & tempah sesi':'Register & book a session'}</a><a class="btn line" href="#talk" data-close>Sadeeda Talk</a></div></div>`;
- $('#modal').hidden=false;document.body.style.overflow='hidden';sdGal();$('#mx').focus();
+ $('#modal').hidden=false;document.body.style.overflow='hidden';sdGal();renderSeg();$('#mx').focus();
  $('#gal').addEventListener('scroll',()=>{const g=$('#gal'),n=g.querySelectorAll('figure').length;if(n)$('#gcount').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+n},{passive:true})}
 function closeP(){$('#modal').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('#mx')||e.target.closest('[data-close]'))closeP();const g=e.target.closest('[data-g]');if(g){const el=$('#gal');el.scrollBy({left:el.clientWidth*+g.dataset.g,behavior:'smooth'})}});
@@ -677,10 +693,10 @@ function renderBud(){const s=$('#bBud'),k=s.selectedIndex;s.innerHTML=BUD.map(([
 function fxNote(){const r=CUR==='SAR'?'':` · 1 SAR = ${CUR==='IDR'?'Rp '+FX.idr.toFixed(0):SYM[CUR]+' '+FX[CUR.toLowerCase()].toFixed(4)}`;
  $$('.fxnote').forEach(n=>n.textContent=(L==='ms'?'Harga dipaparkan dalam ':'Prices shown in ')+CUR+r+(L==='ms'?' · kadar ':' · rate ')+FXD+(FXLIVE?(L==='ms'?' (terkini)':' (live)'):(L==='ms'?' (simpanan)':' (saved)'))+(L==='ms'?'. Harga asal pemaju dalam SAR; jumlah tukaran ialah anggaran.':'. Developer prices are in SAR; converted amounts are estimates.'))}
 function setCur(c,keep){CUR=c;try{localStorage.setItem('sadeedaCur',c)}catch(_){}
- $('#cur').value=c;$$('#c4 button').forEach(b=>b.classList.toggle('on',b.dataset.cur===c));['#bCountry','#tCountry'].forEach(s=>{const el=$(s);if(el&&c!=='SAR')el.value=c});
- renderLaunch();renderList();renderBud();fxNote();if(!$('#modal').hidden&&cur){const y=$('#mbox').scrollTop;openP(P.indexOf(cur));$('#mbox').scrollTop=y}}
-$('#cur').addEventListener('change',e=>setCur(e.target.value));
-$('#c4').addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(b)setCur(b.dataset.cur)});
+ ['#bCountry','#tCountry'].forEach(s=>{const el=$(s);if(el&&c!=='SAR')el.value=c});
+ renderLaunch();renderList();renderBud();fxNote();renderSeg();if(!$('#modal').hidden&&cur){const y=$('#mbox').scrollTop;openP(P.indexOf(cur));$('#mbox').scrollTop=y}}
+function renderSeg(){$$('.cursel').forEach(s=>{s.innerHTML=`<span class="curseg" role="group" aria-label="Mata wang">${['MYR','SGD','IDR','BND','SAR'].map(c=>`<button type="button" data-c2="${c}" class="${c===CUR?'on':''}" aria-pressed="${c===CUR}">${{MYR:'RM',SGD:'S$',IDR:'Rp',BND:'B$',SAR:'SAR'}[c]}</button>`).join('')}</span>`})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c2]');if(b)setCur(b.dataset.c2)});
 ['#bCountry','#tCountry'].forEach(s=>$(s).addEventListener('change',e=>setCur(e.target.value)));
 (async()=>{for(const u of ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json','https://latest.currency-api.pages.dev/v1/currencies/sar.json']){
  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();const s=d&&d.sar;if(s&&s.myr&&s.sgd&&s.idr&&s.bnd&&s.usd){FX={myr:+s.myr,sgd:+s.sgd,idr:+s.idr,bnd:+s.bnd,usd:+s.usd};FXD=d.date||FXD;FXLIVE=true;setCur(CUR);return}}catch(_){}}})();
@@ -759,8 +775,10 @@ $('#ambF').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
  else{m.textContent=L==='ms'?'Pendaftaran diterima (prototaip — sistem belum disambung).':'Registration received (prototype — system not yet connected).'}});
 $('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsOk').textContent=L==='ms'?'Terima kasih — anda dalam senarai (prototaip).':'Thank you — you are on the list (prototype).';e.target.reset()});
 /* header, lang, reveal */
-$('#mbtn').addEventListener('click',()=>{const n=$('#mainnav'),o=n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)});
-$('#mainnav').addEventListener('click',e=>{if(e.target.closest('a')){$('#mainnav').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false')}});
+const dr=$('#drawer'),sc=$('#scrim');
+function drawer(o){dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);sc.hidden=!o;$('#mbtn').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('#dx').focus();else $('#mbtn').focus()}
+$('#mbtn').addEventListener('click',()=>drawer(true));$('#dx').addEventListener('click',()=>drawer(false));sc.addEventListener('click',()=>drawer(false));
+dr.addEventListener('click',e=>{if(e.target.closest('a'))drawer(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))drawer(false)});
 const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
 function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderLaunch();renderList();renderStatic();renderDays();renderBud();fxNote()}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');
