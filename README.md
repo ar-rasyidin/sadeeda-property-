@@ -5,6 +5,7 @@
 | Website penuh | https://ar-rasyidin.github.io/sadeeda-property-/ | Semua projek, galeri, proses, Ambassador |
 | Landing page iklan | https://ar-rasyidin.github.io/sadeeda-property-/daftar/ | Iklan FB → tempah sesi galeri |
 | Pautan ambassador | …/daftar/?ref=AMB001 | Prospek direkod dengan kod ambassador |
+| Blueprint projek | https://ar-rasyidin.github.io/sadeeda-property-/blueprint/ | Semua pautan, konsep, portfolio, aliran kerja, PIC & pelan tindakan |
 | Dashboard dalaman | https://ar-rasyidin.github.io/sadeeda-property-/dashboard/ | Prospek, susulan, ambassador, aliran kerja & PIC (perlu kunci) |
 
 ## Fail
