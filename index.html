@@ -25,7 +25,7 @@ p{margin:.55em 0}a{color:inherit}img{display:block;max-width:100%}
 .eyebrow{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:14px;display:block}
 .lead{font-size:17px;color:var(--mute);max-width:62ch}
 .dark{background:var(--onyx);color:#efebe3;--mute:#a7a197;--line:#2b2925;--card:#171614}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:#0e0e0d;font:600 14px Manrope,sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;white-space:nowrap;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:#0e0e0d;font:600 14px Manrope,sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .3s,color .3s}
 .btn:hover{background:transparent;color:var(--gold)}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}.btn.line:hover{color:var(--gold);border-color:var(--gold)}
 .lk{font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
@@ -39,7 +39,7 @@ p{margin:.55em 0}a{color:inherit}img{display:block;max-width:100%}
 header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 header.solid{background:rgba(248,246,241,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
 .hd{display:flex;align-items:center;gap:26px;padding:16px max(5vw,18px);max-width:1440px;margin:0 auto}
-nav.main{display:flex;gap:26px;font-size:14px;font-weight:500}nav.main a{text-decoration:none;opacity:.9}nav.main a:hover{color:var(--gold)}
+nav.main{display:flex;gap:20px;font-size:14px;font-weight:500;white-space:nowrap}nav.main a{text-decoration:none;opacity:.9}nav.main a:hover{color:var(--gold)}
 .util{margin-left:auto;display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid currentColor;opacity:.9}.lang button{background:none;border:0;color:inherit;font:600 12px Manrope,sans-serif;padding:7px 10px;cursor:pointer;min-height:34px}.lang button.on{background:var(--gold);color:#0e0e0d}
 .hd .btn{min-height:40px;padding:0 18px}
@@ -47,7 +47,18 @@ nav.main{display:flex;gap:26px;font-size:14px;font-weight:500}nav.main a{text-de
 .orig{display:block;font:500 12px Manrope,sans-serif;color:var(--mute);margin-top:3px}
 .c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.c4 button{background:var(--ivory);border:0;text-align:left;padding:24px;cursor:pointer;color:inherit;font:inherit}.c4 button:hover,.c4 button.on{background:var(--card);box-shadow:inset 0 -3px 0 var(--gold)}.c4 b{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}.c4 span{font-size:14px;color:var(--mute)}.c4 em{display:block;font-style:normal;font-weight:600;color:var(--gold);margin-top:10px;font-size:13px}
 @media(max-width:860px){.c4{grid-template-columns:1fr 1fr}}
-@media(max-width:1020px){nav.main,.hd .btn{display:none}}
+.mbtn{display:none;background:none;border:1px solid currentColor;color:inherit;font:600 13px Manrope,sans-serif;min-height:36px;padding:0 12px;cursor:pointer}
+@media(max-width:1180px){.hd .btn{display:none}.mbtn{display:inline-block}nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--onyx);padding:8px max(5vw,18px) 16px}nav.main a{color:#fff;padding:14px 0;border-bottom:1px solid #2b2925;font-size:16px}nav.main.open{display:flex}}
+.mvv{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}@media(max-width:900px){.mvv{grid-template-columns:1fr;gap:24px}}
+.visi{font:italic 500 clamp(28px,3.4vw,42px)/1.2 "Cormorant Garamond",serif;border-left:2px solid var(--gold);padding-left:22px;margin:16px 0}
+.misi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}@media(max-width:600px){.misi{grid-template-columns:1fr}}
+.misi div{background:var(--card);padding:22px}.misi em{font:italic 500 16px "Cormorant Garamond",serif;color:var(--gold)}.misi b{display:block;font:500 24px/1.15 "Cormorant Garamond",serif;margin:4px 0 6px}.misi p{font-size:14.5px;color:var(--mute);margin:0}
+.nilai{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}@media(max-width:760px){.nilai{grid-template-columns:1fr 1fr}}
+.nilai div{border-top:1px solid var(--ink);padding-top:14px}.nilai b{font:500 26px "Cormorant Garamond",serif;display:block}.nilai div>span{font-size:14px;color:var(--mute)}
+.fam{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.fam span{border:1px solid var(--line);padding:10px 16px;font:600 13px Poppins,sans-serif;letter-spacing:-.01em}.fam span i{font-style:normal;color:var(--gold)}
+.testi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}@media(max-width:860px){.testi{grid-template-columns:1fr}}
+.testi div{border:1px dashed var(--line);padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;color:var(--mute)}.testi q{font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--line)}
+@media(max-width:1180px){.hd{position:relative}}
 /* hero */
 .hero{position:relative;height:min(100vh,940px);min-height:640px;color:#fff;overflow:hidden;background:#000}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.slide.on{opacity:1}
@@ -181,8 +192,8 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 <body>
 <header id="hdr"><div class="hd">
  <a class="wm" href="#top" aria-label="Sadeeda Property"><b>sadeeda<i></i></b><span>PROPERTY</span></a>
- <nav class="main"><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a></nav>
- <div class="util"><label class="cur"><span class="vh">Mata wang</span><select id="cur" aria-label="Mata wang / Currency"><option value="MYR">RM · MYR</option><option value="SGD">S$ · SGD</option><option value="IDR">Rp · IDR</option><option value="BND">B$ · BND</option><option value="SAR">SAR</option></select></label><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
+ <nav class="main" id="mainnav"><a href="#profil"><span lang="ms">Profil</span><span lang="en">About</span></a><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a></nav>
+ <div class="util"><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mainnav">☰ <span lang="ms">Menu</span><span lang="en">Menu</span></button><label class="cur"><span class="vh">Mata wang</span><select id="cur" aria-label="Mata wang / Currency"><option value="MYR">RM · MYR</option><option value="SGD">S$ · SGD</option><option value="IDR">Rp · IDR</option><option value="BND">B$ · BND</option><option value="SAR">SAR</option></select></label><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
  <a class="btn" href="#galeri"><span lang="ms">Tempah Sesi</span><span lang="en">Book a Session</span></a></div>
 </div></header>
 
@@ -268,6 +279,46 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
   <div><b data-n="550" data-s=" m">0</b><span lang="ms">Dyar Al Haram ke Masjidil Haram</span><span lang="en">from Dyar Al Haram to the Grand Mosque</span></div>
   <div><b data-n="304">0</b><span lang="ms">unit Fasa 1 Meshraf Almajdiah habis dijual kepada pembeli bukan Saudi</span><span lang="en">Meshraf Almajdiah Phase 1 units sold out to non-Saudi buyers</span></div>
   <div><b data-n="547" data-p="SAR " data-s="j">0</b><span lang="ms">tempahan pembeli bukan warganegara di Al Alyaa, Madinah</span><span lang="en">non-Saudi reservations at Al Alyaa, Madinah (million)</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="profil" style="background:var(--stone)"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Profil Sadeeda Property</span><span lang="en">About Sadeeda Property</span></span>
+ <div class="mvv">
+  <div>
+   <h2><span lang="ms">Kami bukan sekadar menjual hartanah. Kami membuka pintu.</span><span lang="en">We don't just sell property. We open a door.</span></h2>
+   <p class="lead"><span lang="ms">Sadeeda Property ialah pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia untuk mengenali, meneroka dan memiliki hartanah di Makkah Al-Mukarramah dan Madinah Al-Munawwarah. Kami menghimpunkan maklumat projek, membimbing proses pemilikan yang ditetapkan Kerajaan Arab Saudi, dan menghubungkan pelanggan dengan pemaju di Haramain.</span><span lang="en">Sadeeda Property is the gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia to discover, explore and own property in Makkah Al-Mukarramah and Madinah Al-Munawwarah. We gather project information, guide the ownership process set by Saudi Arabia, and connect clients with developers in the Haramain.</span></p>
+   <span class="eyebrow" style="margin-top:26px"><span lang="ms">Visi</span><span lang="en">Vision</span></span>
+   <p class="visi"><span lang="ms">Menjadi pintu gerbang paling dipercayai bagi umat Islam serantau untuk memiliki sebahagian daripada Tanah Haram — sebagai ibadah, wakaf dan legasi yang berkekalan.</span><span lang="en">To be the most trusted gateway for the region's Muslims to own a part of the Holy Land — as worship, waqf and an enduring legacy.</span></p>
+   <span class="eyebrow" style="margin-top:22px"><span lang="ms">Keluarga Sadeeda</span><span lang="en">The Sadeeda family</span></span>
+   <div class="fam"><span>sadeeda<i>.</i> ACADEMY</span><span>sadeeda<i>.</i> CENTER</span><span>sadeeda<i>.</i> FOUNDATION</span><span>sadeeda<i>.</i> PROPERTY</span></div>
+  </div>
+  <div>
+   <span class="eyebrow"><span lang="ms">Misi</span><span lang="en">Mission</span></span>
+   <div class="misi">
+    <div><em><span lang="ms">Spiritual</span><span lang="en">Spiritual</span></em><b><span lang="ms">Mendekatkan umat kepada Baitullah</span><span lang="en">Bringing the Ummah closer to Baitullah</span></b><p><span lang="ms">Menjadikan pemilikan di Haramain jalan ibadah, ziarah berulang dan keberkatan keluarga — dekat dengan Masjidil Haram dan Masjid Nabawi.</span><span lang="en">Making ownership in the Haramain a path of worship, repeated visits and family blessing — close to the Two Holy Mosques.</span></p></div>
+    <div><em><span lang="ms">Ilmu</span><span lang="en">Knowledge</span></em><b><span lang="ms">Memberi kefahaman yang betul</span><span lang="en">Building true understanding</span></b><p><span lang="ms">Menerangkan undang-undang, proses dan nilai pemilikan melalui Sadeeda Talk, podcast dan sesi galeri — supaya umat membuat keputusan dengan ilmu.</span><span lang="en">Explaining the law, process and value of ownership through Sadeeda Talk, podcasts and gallery sessions — so decisions are made with knowledge.</span></p></div>
+    <div><em><span lang="ms">Amanah</span><span lang="en">Integrity</span></em><b><span lang="ms">Menyampaikan maklumat yang tepat</span><span lang="en">Delivering accurate information</span></b><p><span lang="ms">Fakta projek, harga dan risiko dikongsi secara telus — tiada janji pulangan, tiada maklumat yang mengelirukan.</span><span lang="en">Project facts, prices and risks shared transparently — no promised returns, nothing misleading.</span></p></div>
+    <div><em><span lang="ms">Kemudahan</span><span lang="en">Ease</span></em><b><span lang="ms">Memudahkan proses memiliki</span><span lang="en">Making ownership simple</span></b><p><span lang="ms">Membimbing setiap langkah dari negara pelanggan — identiti digital, akaun Saudi, pemilihan unit, transaksi hingga hakmilik.</span><span lang="en">Guiding every step from the client's country — digital ID, Saudi account, unit selection, transaction through to title deed.</span></p></div>
+    <div><em><span lang="ms">Ekonomi</span><span lang="en">Economy</span></em><b><span lang="ms">Menguatkan ekonomi ummah</span><span lang="en">Strengthening the Ummah's economy</span></b><p><span lang="ms">Mengalirkan harta umat kepada aset yang bernilai dan berkat, serta membuka peluang pendapatan halal melalui rangkaian Ambassador.</span><span lang="en">Channelling the Ummah's wealth into valuable, blessed assets, and opening halal income through the Ambassador network.</span></p></div>
+    <div><em><span lang="ms">Wakaf & legasi</span><span lang="en">Waqf & legacy</span></em><b><span lang="ms">Menghidupkan sunnah wakaf hartanah</span><span lang="en">Reviving the sunnah of property waqf</span></b><p><span lang="ms">Mengikut jejak Telaga Rumah Saidina Uthman — dengan perancangan hibah dan faraid supaya harta tidak menjadi beku.</span><span lang="en">Following the Well of Rumah of Uthman RA — with hibah and faraid planning so no estate is left frozen.</span></p></div>
+    <div><em><span lang="ms">Perjuangan ummah</span><span lang="en">The Ummah's cause</span></em><b><span lang="ms">Menyatukan umat serantau</span><span lang="en">Uniting the region's Muslims</span></b><p><span lang="ms">Menghimpunkan Malaysia, Brunei, Singapura dan Indonesia dalam satu jaringan yang mencintai Haramain dan saling membantu.</span><span lang="en">Bringing Malaysia, Brunei, Singapore and Indonesia together in one network that loves the Haramain and supports one another.</span></p></div>
+    <div><em><span lang="ms">Khidmat</span><span lang="en">Service</span></em><b><span lang="ms">Berkhidmat hingga selepas jualan</span><span lang="en">Serving beyond the sale</span></b><p><span lang="ms">Pengurusan sewa, struktur wakaf dan sokongan keluarga — hubungan kami tidak berakhir pada hari hakmilik.</span><span lang="en">Rental management, waqf structuring and family support — our relationship doesn't end on title day.</span></p></div>
+   </div>
+  </div>
+ </div>
+ <div class="nilai">
+  <div><b>Amanah</b><span lang="ms">Setiap ringgit, setiap maklumat, dijaga seperti milik sendiri.</span><span lang="en">Every ringgit, every fact, guarded as our own.</span></div>
+  <div><b>Ihsan</b><span lang="ms">Berkhidmat seolah-olah Allah melihat setiap urusan.</span><span lang="en">Serving as if Allah sees every dealing.</span></div>
+  <div><b><span lang="ms">Telus</span><span lang="en">Transparent</span></b><span lang="ms">Fakta, kos dan risiko dinyatakan dengan jelas.</span><span lang="en">Facts, costs and risks stated clearly.</span></div>
+  <div><b><span lang="ms">Ukhuwah</span><span lang="en">Brotherhood</span></b><span lang="ms">Pelanggan, Ambassador dan pemaju sebagai satu keluarga.</span><span lang="en">Clients, Ambassadors and developers as one family.</span></div>
+ </div>
+ <span class="eyebrow" style="margin-top:56px"><span lang="ms">Testimoni</span><span lang="en">Testimonials</span></span>
+ <h3 style="font-size:clamp(28px,3vw,38px)"><span lang="ms">Kisah mereka yang telah melangkah.</span><span lang="en">Stories of those who have stepped through.</span></h3>
+ <div class="testi">
+  <div><q>…</q><span lang="ms">Ruang testimoni pelanggan — akan dikemas kini selepas pemilik pertama.</span><span lang="en">Client testimonial space — to be updated after our first owners.</span></div>
+  <div><q>…</q><span lang="ms">Ruang testimoni Ambassador — akan dikemas kini.</span><span lang="en">Ambassador testimonial space — to be updated.</span></div>
+  <div><q>…</q><span lang="ms">Ruang kata-kata wakil pemaju (Podcast Akademi Ar-Rasyidin) — akan dikemas kini.</span><span lang="en">Developer representative space (Akademi Ar-Rasyidin Podcast) — to be updated.</span></div>
  </div>
 </div></section>
 
@@ -391,7 +442,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 <footer class="band"><div class="wrap">
  <div class="cols">
   <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">pintu gerbang umat Islam di Malaysia, Brunei, Singapura dan Indonesia untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">the gateway for Muslims in Malaysia, Brunei, Singapore and Indonesia to discover, explore and own property in Makkah & Madinah.</span></p><p class="note fxnote" style="color:#8b9891"></p></div>
-  <div><h4><span lang="ms">Teroka</span><span lang="en">Explore</span></h4><a href="#pelancaran"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></a><a href="#projek"><span lang="ms">Semua projek</span><span lang="en">All projects</span></a><a href="#kawasan">Makkah & Madinah</a><a href="#proses"><span lang="ms">Proses pemilikan</span><span lang="en">Ownership process</span></a></div>
+  <div><h4><span lang="ms">Teroka</span><span lang="en">Explore</span></h4><a href="#profil"><span lang="ms">Profil, visi & misi</span><span lang="en">About, vision & mission</span></a><a href="#pelancaran"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></a><a href="#projek"><span lang="ms">Semua projek</span><span lang="en">All projects</span></a><a href="#kawasan">Makkah & Madinah</a><a href="#proses"><span lang="ms">Proses pemilikan</span><span lang="en">Ownership process</span></a></div>
   <div><h4><span lang="ms">Hubungi</span><span lang="en">Connect</span></h4><a href="#galeri"><span lang="ms">Tempah sesi</span><span lang="en">Book a session</span></a><a href="#talk">Sadeeda Talk</a><a href="#ambassador"><span lang="ms">Jadi Ambassador</span><span lang="en">Become an Ambassador</span></a><span>WhatsApp: <span lang="ms">akan dimasukkan</span><span lang="en">to be added</span></span></div>
   <div><h4><span lang="ms">Berita Haramain ke e-mel anda</span><span lang="en">Haramain updates by email</span></h4><form class="news" id="news"><input type="email" required placeholder="e-mel@anda.com" aria-label="E-mel"><button class="btn" type="submit">→</button></form><p class="note" id="newsOk"></p></div>
  </div>
@@ -708,6 +759,8 @@ $('#ambF').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
  else{m.textContent=L==='ms'?'Pendaftaran diterima (prototaip — sistem belum disambung).':'Registration received (prototype — system not yet connected).'}});
 $('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsOk').textContent=L==='ms'?'Terima kasih — anda dalam senarai (prototaip).':'Thank you — you are on the list (prototype).';e.target.reset()});
 /* header, lang, reveal */
+$('#mbtn').addEventListener('click',()=>{const n=$('#mainnav'),o=n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)});
+$('#mainnav').addEventListener('click',e=>{if(e.target.closest('a')){$('#mainnav').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false')}});
 const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
 function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderLaunch();renderList();renderStatic();renderDays();renderBud();fxNote()}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');
