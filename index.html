@@ -43,6 +43,10 @@ nav.main{display:flex;gap:26px;font-size:14px;font-weight:500}nav.main a{text-de
 .util{margin-left:auto;display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid currentColor;opacity:.9}.lang button{background:none;border:0;color:inherit;font:600 12px Manrope,sans-serif;padding:7px 10px;cursor:pointer;min-height:34px}.lang button.on{background:var(--gold);color:#0e0e0d}
 .hd .btn{min-height:40px;padding:0 18px}
+.cur select{background:transparent;color:inherit;border:1px solid currentColor;font:600 12px Manrope,sans-serif;min-height:34px;padding:0 6px;border-radius:0;width:auto;opacity:.9;cursor:pointer}.cur option{color:#111}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.orig{display:block;font:500 12px Manrope,sans-serif;color:var(--mute);margin-top:3px}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.c4 button{background:var(--ivory);border:0;text-align:left;padding:24px;cursor:pointer;color:inherit;font:inherit}.c4 button:hover,.c4 button.on{background:var(--card);box-shadow:inset 0 -3px 0 var(--gold)}.c4 b{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}.c4 span{font-size:14px;color:var(--mute)}.c4 em{display:block;font-style:normal;font-weight:600;color:var(--gold);margin-top:10px;font-size:13px}
+@media(max-width:860px){.c4{grid-template-columns:1fr 1fr}}
 @media(max-width:1020px){nav.main,.hd .btn{display:none}}
 /* hero */
 .hero{position:relative;height:min(100vh,940px);min-height:640px;color:#fff;overflow:hidden;background:#000}
@@ -178,7 +182,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 <header id="hdr"><div class="hd">
  <a class="wm" href="#top" aria-label="Sadeeda Property"><b>sadeeda<i></i></b><span>PROPERTY</span></a>
  <nav class="main"><a href="#pelancaran"><span lang="ms">Pelancaran Baharu</span><span lang="en">New Launches</span></a><a href="#projek"><span lang="ms">Semua Projek</span><span lang="en">All Projects</span></a><a href="#kawasan"><span lang="ms">Makkah & Madinah</span><span lang="en">Makkah & Madinah</span></a><a href="#proses"><span lang="ms">Proses Pemilikan</span><span lang="en">Ownership</span></a><a href="#talk">Sadeeda Talk</a></nav>
- <div class="util"><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
+ <div class="util"><label class="cur"><span class="vh">Mata wang</span><select id="cur" aria-label="Mata wang / Currency"><option value="MYR">RM · MYR</option><option value="SGD">S$ · SGD</option><option value="IDR">Rp · IDR</option><option value="BND">B$ · BND</option><option value="SAR">SAR</option></select></label><div class="lang" role="group" aria-label="Language"><button data-l="ms" class="on">BM</button><button data-l="en">EN</button></div>
  <a class="btn" href="#galeri"><span lang="ms">Tempah Sesi</span><span lang="en">Book a Session</span></a></div>
 </div></header>
 
@@ -189,7 +193,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
  <div class="hin">
   <span class="eyebrow" style="color:var(--gold2)">Sadeeda Property · The Haramain Gateway</span>
   <h1><span lang="ms">Gerbang anda ke Tanah Haram.</span><span lang="en">Your gateway to the Holy Cities.</span></h1>
-  <p class="lead"><span lang="ms">Dari Malaysia ke Makkah & Madinah — kami membuka pintu untuk anda mengenali, meneroka dan memiliki hartanah berhampiran dua Masjid Suci.</span><span lang="en">From Malaysia to Makkah & Madinah — we open the door for you to discover, explore and own property near the Two Holy Mosques.</span></p>
+  <p class="lead"><span lang="ms">Dari Malaysia, Singapura, Indonesia & Brunei ke Makkah & Madinah — kami membuka pintu untuk anda mengenali, meneroka dan memiliki hartanah berhampiran dua Masjid Suci.</span><span lang="en">From Malaysia, Singapore, Indonesia & Brunei to Makkah & Madinah — we open the door for you to discover, explore and own property near the Two Holy Mosques.</span></p>
   <div class="hnav"><button type="button" id="prev" aria-label="Sebelum">‹</button><span id="hcount">01 / 03</span><div class="bar" id="bar"><i></i></div><span id="hcap">Makkah Al-Mukarramah</span><button type="button" id="next" aria-label="Seterusnya">›</button></div>
   <form class="filter" id="filter">
    <label><span lang="ms">Kota</span><span lang="en">City</span><select id="fCity"><option value="all">Makkah & Madinah</option><option>Makkah</option><option>Madinah</option></select></label>
@@ -204,6 +208,19 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 <div class="proto"><span lang="ms">Prototaip untuk semakan dalaman — fakta projek daripada sumber awam; Sadeeda Property belum dilantik oleh mana-mana pemaju.</span><span lang="en">Prototype for internal review — project facts from public sources; Sadeeda Property is not yet appointed by any developer.</span></div>
 <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
+<section class="band" id="negara" style="padding-bottom:0"><div class="wrap">
+ <span class="eyebrow"><span lang="ms">Satu gerbang, empat negara</span><span lang="en">One gateway, four nations</span></span>
+ <h2><span lang="ms">Untuk umat di Malaysia, Singapura, Indonesia & Brunei.</span><span lang="en">For the Ummah in Malaysia, Singapore, Indonesia & Brunei.</span></h2>
+ <p class="lead"><span lang="ms">Pilih negara anda — semua harga di laman ini terus ditukar ke mata wang anda mengikut kadar terkini.</span><span lang="en">Choose your country — every price on this site converts instantly to your currency at the latest rate.</span></p>
+ <div class="c4" id="c4">
+  <button type="button" data-cur="MYR"><b>Malaysia</b><span lang="ms">Galeri HQ Sadeeda · sesi bersemuka & atas talian. Identiti digital melalui Kedutaan Saudi, Kuala Lumpur.</span><span lang="en">Sadeeda HQ Gallery · in-person & online sessions. Digital ID via the Saudi Embassy, Kuala Lumpur.</span><em>RM · MYR</em></button>
+  <button type="button" data-cur="SGD"><b>Singapura</b><span lang="ms">Sesi atas talian & lawatan ke Galeri HQ. Identiti digital melalui Kedutaan Saudi, Singapura.</span><span lang="en">Online sessions & HQ Gallery visits. Digital ID via the Saudi Embassy, Singapore.</span><em>S$ · SGD</em></button>
+  <button type="button" data-cur="IDR"><b>Indonesia</b><span lang="ms">Sesi atas talian; ramai jemaah singgah ke Malaysia. Identiti digital melalui Kedutaan Saudi, Jakarta.</span><span lang="en">Online sessions; many pilgrims transit via Malaysia. Digital ID via the Saudi Embassy, Jakarta.</span><em>Rp · IDR</em></button>
+  <button type="button" data-cur="BND"><b>Brunei</b><span lang="ms">Sesi atas talian & lawatan ke Galeri HQ. Identiti digital melalui Kedutaan Saudi, Bandar Seri Begawan.</span><span lang="en">Online sessions & HQ Gallery visits. Digital ID via the Saudi Embassy, Bandar Seri Begawan.</span><em>B$ · BND</em></button>
+ </div>
+ <p class="note fxnote" style="margin-top:14px"></p>
+</div></section>
+
 <section class="band" id="pelancaran"><div class="wrap">
  <div class="lhead"><div><span class="eyebrow"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></span><h2><span lang="ms">Peluang terkini di Tanah Haram.</span><span lang="en">The latest openings in the Holy Cities.</span></h2></div>
  <div class="ctr"><button type="button" id="lp" aria-label="Sebelum">‹</button><span id="lc">01 / 05</span><button type="button" id="ln" aria-label="Seterusnya">›</button></div></div>
@@ -214,7 +231,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
  <span class="eyebrow"><span lang="ms">Teroka semua projek</span><span lang="en">Explore all projects</span></span>
  <h2><span lang="ms">Pemaju terpilih, tiga kategori.</span><span lang="en">Selected developers, three categories.</span></h2>
  <div class="tabs" id="tabs" style="margin-top:24px"></div>
- <p class="count" id="count"></p>
+ <p class="count" id="count"></p><p class="note fxnote" style="margin-top:-6px"></p>
  <div id="list"></div>
  <p class="note" style="margin-top:20px"><span lang="ms">Gambar projek dipaparkan daripada laman pemaju apabila tersedia; jika tidak, foto sebenar kawasan berhampiran ditunjukkan. Harga "dari" ialah petunjuk dan disahkan oleh pemaju.</span><span lang="en">Project images load from developer sites where available; otherwise a real photo of the area is shown. "From" prices are indicative and confirmed by developers.</span></p>
 </div></section>
@@ -296,7 +313,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
   <div class="frm"><form id="talkF">
    <label><span lang="ms">Nama penuh</span><span lang="en">Full name</span><input required id="tName" autocomplete="name"></label>
    <div class="row2"><label>WhatsApp<input required id="tPhone" inputmode="tel" placeholder="+60 1X-XXX XXXX"></label>
-   <label><span lang="ms">Negara</span><span lang="en">Country</span><select><option>Malaysia</option><option>Brunei</option><option>Singapura</option><option>Indonesia</option><option>Lain-lain</option></select></label></div>
+   <label><span lang="ms">Negara</span><span lang="en">Country</span><select id="tCountry"><option value="MYR">Malaysia</option><option value="SGD">Singapura</option><option value="IDR">Indonesia</option><option value="BND">Brunei</option></select></label></div>
    <button class="btn" type="submit"><span lang="ms">Tonton sekarang</span><span lang="en">Watch now</span></button>
    <p class="note"><span lang="ms">Tayangan berjadual: Selasa & Sabtu, 9.00 malam (MYT).</span><span lang="en">Scheduled screenings: Tue & Sat, 9.00pm (MYT).</span></p>
   </form></div>
@@ -310,13 +327,14 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
  <div class="book">
   <div><p style="font-weight:600;margin-bottom:10px"><span lang="ms">1. Pilih tarikh</span><span lang="en">1. Choose a date</span></p><div class="days" id="days"></div>
    <p style="font-weight:600;margin:22px 0 10px"><span lang="ms">2. Pilih waktu</span><span lang="en">2. Choose a time</span></p><div class="slots" id="slots"></div>
-   <p class="note" style="margin-top:14px"><span lang="ms">Alamat galeri akan dimasukkan. Sesi atas talian tersedia untuk Brunei & luar Lembah Klang.</span><span lang="en">Gallery address to be added. Online sessions available for Brunei & outstation clients.</span></p></div>
+   <p class="note" style="margin-top:14px"><span lang="ms">Alamat galeri akan dimasukkan. Sesi atas talian tersedia untuk pelanggan Singapura, Indonesia, Brunei & luar Lembah Klang.</span><span lang="en">Gallery address to be added. Online sessions available for clients in Singapore, Indonesia, Brunei & outside the Klang Valley.</span></p></div>
   <div><form class="frm" id="bookF"><p style="font-weight:600;margin:0"><span lang="ms">3. Butiran anda</span><span lang="en">3. Your details</span></p>
    <div class="row2"><label><span lang="ms">Nama</span><span lang="en">Name</span><input required id="bName" autocomplete="name"></label><label>WhatsApp<input required id="bPhone" inputmode="tel"></label></div>
    <div class="row2"><label><span lang="ms">Kategori minat</span><span lang="en">Interested tier</span><select id="bTier"><option>Premium</option><option>Sederhana</option><option>Mampu Milik</option><option>Belum pasti</option></select></label>
-   <label><span lang="ms">Bajet (SAR)</span><span lang="en">Budget (SAR)</span><select id="bBud"><option>&lt; 800k</option><option>800k – 1.5j</option><option>1.5j – 3j</option><option>&gt; 3j</option></select></label></div>
+   <label><span lang="ms">Bajet</span><span lang="en">Budget</span><select id="bBud"></select></label></div>
+   <label><span lang="ms">Negara</span><span lang="en">Country</span><select id="bCountry"><option value="MYR">Malaysia</option><option value="SGD">Singapura</option><option value="IDR">Indonesia</option><option value="BND">Brunei</option></select></label>
    <div class="row2"><label><span lang="ms">Niat</span><span lang="en">Intention</span><select id="bNiat"><option>Diami & ibadah</option><option>Wakaf & infak</option><option>Legasi & pelaburan</option></select></label>
-   <label><span lang="ms">Mod</span><span lang="en">Mode</span><select id="bMode"><option>Bersemuka di Galeri HQ</option><option>Atas talian (Zoom)</option></select></label></div>
+   <label><span lang="ms">Mod</span><span lang="en">Mode</span><select id="bMode"><option>Bersemuka di Galeri HQ</option><option>Atas talian (Zoom) — Singapura, Indonesia, Brunei & luar KL</option></select></label></div>
    <button class="btn" type="submit"><span lang="ms">Sahkan temujanji</span><span lang="en">Confirm appointment</span></button><p class="note" id="bErr" role="alert"></p>
   </form><div class="ok" id="ok" aria-live="polite"></div></div>
  </div>
@@ -350,7 +368,7 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 
 <footer class="band"><div class="wrap">
  <div class="cols">
-  <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">gerbang anda untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">your gateway to discover, explore and own property in Makkah & Madinah.</span></p></div>
+  <div><a class="wm" href="#top" style="color:#efebe3"><b>sadeeda<i></i></b><span>PROPERTY</span></a><p style="margin-top:16px">The Haramain Gateway — <span lang="ms">gerbang umat Malaysia, Singapura, Indonesia & Brunei untuk mengenali, meneroka dan memiliki hartanah di Makkah & Madinah.</span><span lang="en">your gateway to discover, explore and own property in Makkah & Madinah.</span></p><p class="note fxnote" style="color:#8b9891"></p></div>
   <div><h4><span lang="ms">Teroka</span><span lang="en">Explore</span></h4><a href="#pelancaran"><span lang="ms">Pelancaran baharu</span><span lang="en">New launches</span></a><a href="#projek"><span lang="ms">Semua projek</span><span lang="en">All projects</span></a><a href="#kawasan">Makkah & Madinah</a><a href="#proses"><span lang="ms">Proses pemilikan</span><span lang="en">Ownership process</span></a></div>
   <div><h4><span lang="ms">Hubungi</span><span lang="en">Connect</span></h4><a href="#galeri"><span lang="ms">Tempah sesi</span><span lang="en">Book a session</span></a><a href="#talk">Sadeeda Talk</a><span>WhatsApp: <span lang="ms">akan dimasukkan</span><span lang="en">to be added</span></span></div>
   <div><h4><span lang="ms">Berita Haramain ke e-mel anda</span><span lang="en">Haramain updates by email</span></h4><form class="news" id="news"><input type="email" required placeholder="e-mel@anda.com" aria-label="E-mel"><button class="btn" type="submit">→</button></form><p class="note" id="newsOk"></p></div>
@@ -366,7 +384,19 @@ footer h4{color:#efebe3;margin:0 0 10px;font-size:13px;font-weight:600}footer a{
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L='ms';const T=o=>typeof o==='string'?o:(o[L]||o.ms);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc0=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* currency: live rates per 1 SAR, with saved fallback */
+let FX={myr:1.09869526,sgd:0.34376435,idr:4890.53470122,bnd:0.34376435,usd:0.26666667},FXD='2026-11-27',FXLIVE=false;
+let CUR='MYR';try{CUR=localStorage.getItem('sadeedaCur')||'MYR'}catch(_){}
+const SYM={MYR:'RM',SGD:'S$',IDR:'Rp',BND:'B$',SAR:'SAR'};
+const grp=n=>Math.round(n).toLocaleString('en-US');
+function fmt(sar,c){if(c==='SAR')return 'SAR '+grp(sar);const v=sar*FX[c.toLowerCase()];
+ if(c==='IDR'){if(v>=1e12)return 'Rp '+(v/1e12).toFixed(2)+' triliun';if(v>=1e9)return 'Rp '+(v/1e9).toFixed(2)+' miliar';return 'Rp '+Math.round(v/1e6)+' juta'}
+ if(v>=1e9)return SYM[c]+' '+(v/1e9).toFixed(2)+(L==='ms'?' bilion':' billion');return SYM[c]+' '+grp(Math.round(v/1000)*1000)}
+const M=(s,c)=>String(s).replace(/\{([SU]):(\d+)\}/g,(m,k,v)=>{v=+v;c=c||CUR;if(c==='ORIG')return (k==='U'?'USD ':'SAR ')+grp(v);return fmt(k==='U'?v/FX.usd:v,c)});
+const esc=s=>M(esc0(s));
+const orig=s=>(CUR!=='SAR'&&/\{[SU]:/.test(s))?`<span class="orig">${M(esc0(s),'ORIG')}</span>`:'';
+
 const IMG={"aziziyah-night": "img/aziziyah-night.jpg", "green-dome": "img/green-dome.jpg", "haram-exterior": "img/haram-exterior.jpg", "jabal-omar": "img/jabal-omar.jpg", "makkah-night": "img/makkah-night.jpg", "nabawi-umbrellas": "img/nabawi-umbrellas.jpg", "nabawi-worshippers": "img/nabawi-worshippers.jpg", "quba": "img/quba.jpg", "tawaf": "img/tawaf.jpg"};
 const CRED={
  "makkah-night": {
@@ -424,7 +454,7 @@ const B='https://images.bayut.sa/thumbnails/',R='https://storage.googleapis.com/
 const P=[
 {t:'p',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'jabal-omar',dv:'Jabal Omar Development Co.',tr:'Tadawul 4250',name:'Jabal Omar — Hotel Residences',zone:'Jabal Omar',
  dist:{ms:'Bersebelahan Masjidil Haram',en:'Adjacent to the Grand Mosque'},sc:{ms:'400 unit hotel-kediaman dijual 2026; Fasa 7 di hadapan Haram',en:'400 hotel-residential units for sale in 2026; Phase 7 on the Haram frontage'},
- pr:{ms:'2 bilik 113 m² ≈ USD 2.05j',en:'2-bed 113 m² ≈ USD 2.05m'},prn:{ms:'contoh senarai pihak ketiga',en:'third-party listing example'},
+ pr:{ms:'2 bilik 113 m² ≈ {U:2054000}',en:'2-bed 113 m² ≈ {U:2054000}'},prn:{ms:'contoh senarai pihak ketiga',en:'third-party listing example'},
  g:[JO+'2024/04/land.jpg',JO+'2023/12/Hilton-Convention.jpg',JO+'2023/11/1-1024x683.jpg',JO+'2023/11/2-1024x683.jpg',JO+'2023/11/4-1024x683.jpg'],
  f:{s:{ms:'Fasa 1–3 siap; Fasa 4 95%; Fasa 7 10% (perancangan)',en:'Phases 1–3 complete; Phase 4 95%; Phase 7 10% (planning)'},l:{ms:'Jualan 400 unit diumum 28 Jun 2026',en:'400-unit sale announced 28 Jun 2026'},h:{ms:'Unit sedia (Fasa 1–3)',en:'Ready units (Phases 1–3)'}},
  hl:[{ms:'45 menara, 11 jenama hotel antarabangsa, ~82,000 m² ruang komersial',en:'45 towers, 11 international hotel brands, ~82,000 m² of retail'},{ms:'Contoh: Jumeirah Residences Makkah — 88 kediaman dalam 4 menara',en:'e.g. Jumeirah Residences Makkah — 88 residences in 4 towers'},{ms:'Pejabat jualan: Jeddah, +966 12 601 7180',en:'Sales office: Jeddah, +966 12 601 7180'}],
@@ -440,7 +470,7 @@ const P=[
  dist:{ms:'550 m ke Masjidil Haram',en:'550 m to the Grand Mosque'},sc:{ms:'~4,000 unit sedia dimiliki; Fasa 2: 1,000 unit dalam 3 menara (daripada 13)',en:'~4,000 ready-to-own units; Phase 2: 1,000 units in 3 of 13 towers'},
  pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
  f:{s:{ms:'Fasa 1 habis dijual; Fasa 2 dalam jualan',en:'Phase 1 sold; Phase 2 on sale'},l:{ms:'Fasa 2 dilancar 18 Nov 2025 (Cityscape Global)',en:'Phase 2 launched 18 Nov 2025 (Cityscape Global)'},h:{ms:'> 400 unit diserahkan menjelang 2026',en:'400+ units delivered by 2026'}},
- hl:[{ms:'Apartmen servis, penthouse & unit keluarga',en:'Serviced apartments, penthouses & family units'},{ms:'Pembangunan SAR 10 bilion',en:'SAR 10bn development'}],
+ hl:[{ms:'Apartmen servis, penthouse & unit keluarga',en:'Serviced apartments, penthouses & family units'},{ms:'Pembangunan {S:10000000000}',en:'{S:10000000000} development'}],
  src:[['Zawya','https://www.zawya.com/en/press-release/companies-news/arabian-dyar-unveils-dyar-al-haram-phase-2-qew5e1cd'],['The National','https://www.thenationalnews.com/business/property/2025/11/18/saudi-developer-arabian-dyar-seeks-foreign-buyers-for-next-phase-of-26bn-makkah-project']]},
 {t:'p',c:'Makkah',st:'soon',ty:'hotel',d:1,fb:'makkah-night',dv:'Umm Al Qura Development & Construction',tr:'Tersenarai Tadawul',name:'Kempinski Residences Makkah',zone:'Masar Haram',
  dist:{ms:'Kawasan Masar Haram, berhampiran Masjidil Haram',en:'Masar Haram area, near the Grand Mosque'},sc:{ms:'302 kediaman servis berjenama Kempinski, pelbagai saiz',en:'302 Kempinski serviced residences, various sizes'},
@@ -449,7 +479,7 @@ const P=[
  hl:[{ms:'Lounge eksekutif, Boulevard Café, pusat kesejahteraan, concierge & valet',en:'Executive lounges, Boulevard Café, wellness centre, concierge & valet'},{ms:'Disambung ke hotel Kempinski & galeri runcit',en:'Connected to a Kempinski hotel & retail gallery'}],
  src:[['Kempinski','https://www.kempinski.com/en/press-room/kempinski-residences-at-masar-makkah-to-provide-unmatched-hospitality']]},
 {t:'p',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'tawaf',dv:'Thakher Development Co.',tr:'Lesen jualan Wafi',name:'Thakher Makkah',zone:'Thakher Makkah',
- dist:{ms:'± 1 km (projek pangsapuri mewah); Novotel Residences ~10 minit memandu',en:'± 1 km (luxury apartments); Novotel Residences ~10 min drive'},sc:{ms:'Pembangunan SAR 26 bilion, ~100 plot; Novotel Residences Makkah sudah beroperasi',en:'SAR 26bn, ~100 plots; Novotel Residences Makkah already operating'},
+ dist:{ms:'± 1 km (projek pangsapuri mewah); Novotel Residences ~10 minit memandu',en:'± 1 km (luxury apartments); Novotel Residences ~10 min drive'},sc:{ms:'Pembangunan {S:26000000000}, ~100 plot; Novotel Residences Makkah sudah beroperasi',en:'{S:26000000000}, ~100 plots; Novotel Residences Makkah already operating'},
  pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
  f:{s:{ms:'Sebahagian siap & beroperasi',en:'Partly complete & operating'},l:{ms:'Lesen off-plan Wafi diperoleh',en:'Wafi off-plan licence obtained'},h:{ms:'Unit Novotel Residences telah diserahkan',en:'Novotel Residences units handed over'}},
  ut:[['Studio','41 m²','—'],['1 bilik / 1 bed','57–70 m²','—'],['2 bilik / 2 bed','93–107 m²','—']],
@@ -458,34 +488,34 @@ const P=[
 {t:'m',c:'Madinah',st:'sale',ty:'villa',d:2,fb:'quba',dv:'Knowledge Economic City (KEC)',tr:'Tadawul 4310',name:'Al Alyaa',zone:'Knowledge Economic City',
  dist:{ms:'10 minit ke Masjid Nabawi; 8 minit ke stesen Haramain',en:'10 min to the Prophet\'s Mosque; 8 min to Haramain rail'},sc:{ms:'1,490 unit kediaman, hotel Hyatt Centric, 480 pangsapuri Hyatt House, sekolah antarabangsa',en:'1,490 homes, Hyatt Centric hotel, 480 Hyatt House apartments, international school'},
  pr:{ms:'Harga atas permintaan',en:'Price on request'},g:[],
- f:{s:{ms:'Dalam pembinaan & jualan',en:'Under construction & on sale'},l:{ms:'Jualan berterusan; tempahan bukan Saudi > SAR 547j (Jul 2026)',en:'Sales ongoing; non-Saudi reservations > SAR 547m (Jul 2026)'},h:{ms:'Hakmilik selepas serahan',en:'Title after handover'}},
+ f:{s:{ms:'Dalam pembinaan & jualan',en:'Under construction & on sale'},l:{ms:'Jualan berterusan; tempahan bukan Saudi > {S:547000000} (Jul 2026)',en:'Sales ongoing; non-Saudi reservations > {S:547000000} (Jul 2026)'},h:{ms:'Hakmilik selepas serahan',en:'Title after handover'}},
  hl:[{ms:'470 unit berlesen masih tersedia; 838 unit baki keseluruhan (Jul 2026)',en:'470 licensed units available; 838 remaining overall (Jul 2026)'},{ms:'Banyak unit menghadap Bukit Uhud',en:'Many homes face Mount Uhud'},{ms:'~70,000 m² taman & laluan pejalan kaki',en:'~70,000 m² of parks & walkways'}],
  src:[['Eye of Riyadh','https://www.eyeofriyadh.com/news/details/kec-s-al-alyaa-project-contracted-sales-exceed-sar-520-mln'],['TradeArabia','https://tradearabia.com/News/467570/'],['Zawya','https://www.zawya.com/en/press-release/companies-news/knowledge-economic-city-welcomes-eligible-international-buyers-to-own-property-in-one-of-islams-holiest-cities-k8s3x3x6']]},
 {t:'m',c:'Madinah',st:'soon',ty:'apt',d:2,fb:'nabawi-worshippers',dv:'Al Rashid Properties',tr:'Bersama KEC',name:'Multaqa Residences',zone:'Knowledge Economic City',
- dist:{ms:'Pelan induk KEC, dalam sempadan Haram Madinah',en:'KEC masterplan, within Madinah\'s Haram boundary'},sc:{ms:'Projek bercampur premium atas 149,520 m²; jangkaan hasil ~SAR 5 bilion',en:'Premium mixed-use on 149,520 m²; ~SAR 5bn expected revenue'},
+ dist:{ms:'Pelan induk KEC, dalam sempadan Haram Madinah',en:'KEC masterplan, within Madinah\'s Haram boundary'},sc:{ms:'Projek bercampur premium atas 149,520 m²; jangkaan hasil ~{S:5000000000}',en:'Premium mixed-use on 149,520 m²; ~{S:5000000000} expected revenue'},
  pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
  f:{s:{ms:'Perjanjian pembangunan ditandatangani',en:'Development agreement signed'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
  src:[['Mubasher','https://english.mubasher.info/news/4643652/Knowledge-Economic-City-rolls-out-SAR-1-3bn-development-agreement/']]},
 {t:'m',c:'Makkah',st:'soon',ty:'apt',d:2,fb:'makkah-night',dv:'OSUS Real Estate',tr:'Bersama Al Rajhi Capital',name:'Osus Abraj Bawabat Alrahmaniyah',zone:'Masar — Zon 3',
- dist:{ms:'Paling hampir kompleks komersial Masar',en:'Closest to Masar\'s commercial complex'},sc:{ms:'3 menara, ~690 unit kediaman; pelaburan ~SAR 1 bilion',en:'3 towers, ~690 homes; ~SAR 1bn investment'},
+ dist:{ms:'Paling hampir kompleks komersial Masar',en:'Closest to Masar\'s commercial complex'},sc:{ms:'3 menara, ~690 unit kediaman; pelaburan ~{S:1000000000}',en:'3 towers, ~690 homes; ~{S:1000000000} investment'},
  pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
  f:{s:{ms:'Tanah dibeli (Jun 2026)',en:'Land acquired (Jun 2026)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
  src:[['Argaam','https://www.argaam.com/en/article/articledetail/id/1914172']]},
 {t:'m',c:'Makkah',st:'soon',ty:'apt',d:2,fb:'haram-exterior',dv:'Al Khomasiah Group',tr:'Bersama BLME Capital',name:'Al Khomasiah Residential Towers',zone:'Masar — Zon 3',
- dist:{ms:'Koridor Masar, barat Masjidil Haram',en:'Masar corridor, west of the Grand Mosque'},sc:{ms:'2 menara kediaman; pelaburan > SAR 1 bilion',en:'2 residential towers; > SAR 1bn investment'},
+ dist:{ms:'Koridor Masar, barat Masjidil Haram',en:'Masar corridor, west of the Grand Mosque'},sc:{ms:'2 menara kediaman; pelaburan > {S:1000000000}',en:'2 residential towers; > {S:1000000000} investment'},
  pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
  f:{s:{ms:'Tanah ditempah (Nov 2025)',en:'Land reserved (Nov 2025)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
  src:[['Umm Al Qura','https://www.ummalqura.com.sa/en/umm-al-qura-for-development-construction-signs-land-reservation-agreement']]},
 {t:'m',c:'Makkah',st:'sale',ty:'hotel',d:1,fb:'makkah-night',dv:{ms:'Masar Destination (pemasar eksklusif)',en:'Masar Destination (exclusive marketer)'},tr:'REGA verified',name:'Masar Corner',zone:'Masar',
  dist:{ms:'Dalam Masar, laluan terus ke Masjidil Haram',en:'Inside Masar, direct routes to the Grand Mosque'},sc:{ms:'Apartmen servis gaya hotel & ruang runcit; unit sedia',en:'Hotel-style serviced apartments & retail; ready units'},
- pr:{ms:'Dari SAR 1,870,000',en:'From SAR 1,870,000'},
+ pr:{ms:'Dari {S:1870000}',en:'From {S:1870000}'},
  g:[B+'9823782-800x600.jpeg',B+'9823783-800x600.jpeg',B+'9823784-800x600.jpeg',B+'9823785-800x600.jpeg'],
  f:{s:{ms:'Sedia (siap)',en:'Ready'},l:{ms:'Iklan berlesen FAL Jul 2026',en:'FAL-licensed listing Jul 2026'},h:{ms:'Serahan segera',en:'Immediate'}},
- hl:[{ms:'Contoh unit 1 bilik disenaraikan SAR 2,540,000',en:'Sample 1-bed unit listed at SAR 2,540,000'}],
+ hl:[{ms:'Contoh unit 1 bilik disenaraikan {S:2540000}',en:'Sample 1-bed unit listed at {S:2540000}'}],
  src:[['Bayut','https://www.bayut.sa/en/property/details-88043119.html']]},
 {t:'a',c:'Makkah',st:'sale',ty:'villa',d:3,fb:'aziziyah-night',dv:'ROSHN Group (PIF)',tr:'PIF',name:'ALMANAR',zone:'Al Manar',
  dist:{ms:'Dalam sempadan Tanah Haram; 20 minit memandu ke Masjidil Haram',en:'Inside the Haram boundary; 20 min drive to the Grand Mosque'},sc:{ms:'Fasa 1: 2,704 rumah — vila, dupleks & rumah teres; komuniti 21 juta m²',en:'Phase 1: 2,704 homes — villas, duplexes & townhouses; 21m m² community'},
- pr:{ms:'Dari SAR 1,168,000',en:'From SAR 1,168,000'},
+ pr:{ms:'Dari {S:1168000}',en:'From {S:1168000}'},
  g:[R+'almanar_ph1_img_bfc99875d0/almanar_ph1_img_bfc99875d0.png',R+'ALMANAR_View_01_NCC_f2c9727829/ALMANAR_View_01_NCC_f2c9727829.jpg',R+'ALMANAR_View_02_Mosque_46131877b8/ALMANAR_View_02_Mosque_46131877b8.jpg',R+'ALMANAR_View_03_Terrace_cfdaa9ceef/ALMANAR_View_03_Terrace_cfdaa9ceef.jpg',R+'ALMANAR_View_05_Playground_e07db90ecd/ALMANAR_View_05_Playground_e07db90ecd.jpg',R+'ALMANAR_C10_4d953fbdd8/ALMANAR_C10_4d953fbdd8.jpg',R+'ALMANAR_VD_1_cc1e4f83cc/ALMANAR_VD_1_cc1e4f83cc.jpg',R+'ALMANAR_TH_1_8029397e89/ALMANAR_TH_1_8029397e89.jpg',R+'alamanar_overall_masterplan_a9d96b6aad/alamanar_overall_masterplan_a9d96b6aad.jpg'],
  f:{s:{ms:'Jualan dilancar; pembinaan sejak Dis 2024',en:'Sales launched; groundbreaking Dec 2024'},l:{ms:'Jualan Fasa 1 dibuka 18 Feb 2025',en:'Phase 1 sales opened 18 Feb 2025'},h:{ms:'Belum diumum',en:'Not announced'}},
  ut:[['Vila C10 · 5 bilik','407 m²','—'],['Vila VL4 · 4 bilik','319 m²','—'],['Vila VD1 · 3 bilik','233 m²','—'],['Dupleks DP3 · 4 bilik','258 m²','—'],['Dupleks DT1 · 3 bilik','191 m²','—'],['Teres TH1 · 3 bilik','191 m²','—']],
@@ -493,34 +523,34 @@ const P=[
  src:[['ROSHN','https://roshn.sa/communities/almanar/almanar-first-phase'],['ROSHN (harga)','https://roshn.sa/almanar-campaign-disabled-tbc']]},
 {t:'a',c:'Madinah',st:'sale',ty:'villa',d:3,fb:'quba',dv:'Dar Al Majed (Almajdiah)',tr:'Tadawul 4326',name:'Meshraf Almajdiah',zone:'Mishraf (Al Hadra)',
  dist:{ms:'Daerah Al Hadra, Madinah',en:'Al Hadra district, Madinah'},sc:{ms:'Fasa 1: 304 unit habis dijual kepada pembeli bukan Saudi; Zon 1: 66 vila + 230 apartmen; Zon 2: 1,159 unit',en:'Phase 1: 304 units sold out to non-Saudi buyers; Zone 1: 66 villas + 230 apts; Zone 2: 1,159 units'},
- pr:{ms:'≈ SAR 761k seunit',en:'≈ SAR 761k per unit'},prn:{ms:'purata Fasa 1, dikira',en:'Phase 1 average, computed'},g:[],
- f:{s:{ms:'Fasa 1 habis dijual (SAR 231.5j)',en:'Phase 1 sold out (SAR 231.5m)'},l:{ms:'Zon 2 ditandatangani 15 Nov 2026',en:'Zone 2 signed 15 Nov 2026'},h:{ms:'Zon 1: 24 bulan; Zon 2: 30 bulan',en:'Zone 1: 24 months; Zone 2: 30 months'}},
+ pr:{ms:'≈ {S:761000} seunit',en:'≈ {S:761000} per unit'},prn:{ms:'purata Fasa 1, dikira',en:'Phase 1 average, computed'},g:[],
+ f:{s:{ms:'Fasa 1 habis dijual ({S:231466000})',en:'Phase 1 sold out ({S:231466000})'},l:{ms:'Zon 2 ditandatangani 15 Nov 2026',en:'Zone 2 signed 15 Nov 2026'},h:{ms:'Zon 1: 24 bulan; Zon 2: 30 bulan',en:'Zone 1: 24 months; Zone 2: 30 months'}},
  src:[['Saudi Gazette','https://saudigazette.com.sa/article/664969/business/almajdiah-successfully-closes-phase-1-sales-for-meshraf-almajdiah-project-exceeding-sar-231-million'],['TradeArabia','https://tradearabia.com/News/489838/Al-Majdiah-in-deal-to-develop-1-159-residential-units-in-Madinah']]},
 {t:'a',c:'Makkah',st:'soon',ty:'villa',d:3,fb:'aziziyah-night',dv:'Sumou Holding / Sumou Real Estate',tr:'Tadawul',name:'Sumou Suburb',zone:'Sumou Suburb',
- dist:{ms:'Pinggir barat Makkah',en:'Western suburb of Makkah'},sc:{ms:'Dana SAR 4 bilion untuk pembangunan; kediaman keluarga & vila',en:'SAR 4bn build-out fund; family homes & villas'},
+ dist:{ms:'Pinggir barat Makkah',en:'Western suburb of Makkah'},sc:{ms:'Dana {S:4000000000} untuk pembangunan; kediaman keluarga & vila',en:'{S:4000000000} build-out fund; family homes & villas'},
  pr:{ms:'Akan diumumkan',en:'To be announced'},g:[],
  f:{s:{ms:'MoU dana ditandatangani (Mac 2025)',en:'Fund MoU signed (Mar 2025)'},l:{ms:'Akan diumumkan',en:'To be announced'},h:{ms:'Akan diumumkan',en:'To be announced'}},
  src:[['Argaam','https://www.argaam.com/en/bf/sumou/article/id/1798371/albalad-alameen-sumou-holding-ink-2-mous']]},
 {t:'a',c:'Madinah',st:'sale',ty:'apt',d:3,fb:'quba',flag:1,dv:'SAK Real Estate',tr:'Off-plan',name:'Mashref Al Madinah',zone:'Mudhainib',
  dist:{ms:'20 minit ke Masjid Nabawi, 10 minit ke Masjid Quba',en:'20 min to the Prophet\'s Mosque, 10 min to Quba Mosque'},sc:{ms:'72 apartmen, kejiranan keluarga di tenggara Madinah',en:'72 apartments in a family district, south-east Madinah'},
- pr:{ms:'Dari SAR 443,000',en:'From SAR 443,000'},
+ pr:{ms:'Dari {S:443000}',en:'From {S:443000}'},
  g:[B+'9949082-800x600.jpeg',B+'9949083-800x600.jpeg',B+'9949084-800x600.jpeg',B+'9949085-800x600.jpeg',B+'9949086-800x600.jpeg',B+'9949087-800x600.jpeg',B+'9949088-800x600.jpeg'],
- f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran SAR 443k',en:'Launch price SAR 443k'},h:{ms:'Disember 2026',en:'December 2026'}},
- ut:[['2 bilik · Bangunan 1','95–105 m²','SAR 487k–548k'],['2 bilik · Bangunan 8','93–129 m²','SAR 443k–581k'],['3 bilik · Bangunan 2–4','150–160 m²','SAR 603k–659k']],
+ f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran {S:443000}',en:'Launch price {S:443000}'},h:{ms:'Disember 2026',en:'December 2026'}},
+ ut:[['2 bilik · Bangunan 1','95–105 m²','{S:487000} – {S:548000}'],['2 bilik · Bangunan 8','93–129 m²','{S:443000} – {S:581000}'],['3 bilik · Bangunan 2–4','150–160 m²','{S:603000} – {S:659000}']],
  src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/madina/mudhainib/mashrif-al-madinah/']]},
 {t:'a',c:'Makkah',st:'sale',ty:'apt',d:3,fb:'aziziyah-night',flag:1,dv:'Mazen Al Suwaih Real Estate',tr:'Off-plan',name:'Al Yaqoot 108',zone:'Batha Quraysh',
  dist:{ms:'Batha Quraysh — beberapa minit memandu ke Masjidil Haram',en:'Batha Quraysh — a few minutes\' drive to the Grand Mosque'},sc:{ms:'Apartmen 2–3 bilik, gim persendirian, menghadap taman pejalan kaki',en:'2–3 bed apartments, private gym, overlooking a walking park'},
- pr:{ms:'Dari SAR 420,000',en:'From SAR 420,000'},
+ pr:{ms:'Dari {S:420000}',en:'From {S:420000}'},
  g:[B+'10371377-800x600.jpeg',B+'10371384-800x600.jpeg',B+'10371385-800x600.jpeg',B+'10371386-800x600.jpeg',B+'10371387-800x600.jpeg',B+'10371388-800x600.jpeg',B+'10376425-800x600.jpeg'],
- f:{s:{ms:'Dalam pembinaan · 30% siap',en:'Under construction · 30% complete'},l:{ms:'Harga pelancaran SAR 420k',en:'Launch price SAR 420k'},h:{ms:'Suku ke-3 2027',en:'Q3 2027'}},
- ut:[['2 bilik · Model-4','100 m²','SAR 420k'],['3 bilik · Model-1','104 m²','SAR 450k'],['3 bilik · Model-2','105 m²','SAR 430k'],['3 bilik · Model-3','103 m²','SAR 450k']],
+ f:{s:{ms:'Dalam pembinaan · 30% siap',en:'Under construction · 30% complete'},l:{ms:'Harga pelancaran {S:420000}',en:'Launch price {S:420000}'},h:{ms:'Suku ke-3 2027',en:'Q3 2027'}},
+ ut:[['2 bilik · Model-4','100 m²','{S:420000}'],['3 bilik · Model-1','104 m²','{S:450000}'],['3 bilik · Model-2','105 m²','{S:430000}'],['3 bilik · Model-3','103 m²','{S:450000}']],
  src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/makkah/batha-quraysh/al-yaqoot-108/']]},
 {t:'a',c:'Makkah',st:'sale',ty:'apt',d:3,fb:'aziziyah-night',flag:1,dv:'Madain Real Estate',tr:'Off-plan',name:'Halam 105',zone:'Batha Quraysh',
  dist:{ms:'Kejiranan Batha Quraysh, Makkah',en:'Batha Quraysh, Makkah'},sc:{ms:'20 apartmen 2–4 bilik termasuk 2 unit bumbung; rumah pintar, parkir berbumbung',en:'20 apartments, 2–4 bed incl. 2 rooftop units; smart home, covered parking'},
- pr:{ms:'Dari SAR 318,000',en:'From SAR 318,000'},
+ pr:{ms:'Dari {S:318000}',en:'From {S:318000}'},
  g:[B+'8037799-800x600.jpeg',B+'8037800-800x600.jpeg',B+'8037802-800x600.jpeg',B+'8037803-800x600.jpeg',B+'9145919-800x600.jpeg',B+'10159022-800x600.jpeg'],
- f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran SAR 318k',en:'Launch price SAR 318k'},h:{ms:'Belum dinyatakan',en:'Not stated'}},
- ut:[['Tingkat 1','98–146 m²','SAR 392k–584k'],['Tingkat 2–4','79–127 m²','SAR 318k–508k'],['Bumbung','231–264 m²','SAR 924k–1.05j']],
+ f:{s:{ms:'Dalam pembinaan',en:'Under construction'},l:{ms:'Harga pelancaran {S:318000}',en:'Launch price {S:318000}'},h:{ms:'Belum dinyatakan',en:'Not stated'}},
+ ut:[['Tingkat 1','98–146 m²','{S:392000} – {S:584000}'],['Tingkat 2–4','79–127 m²','{S:318000} – {S:508000}'],['Bumbung','231–264 m²','{S:924000} – {S:1050000}']],
  src:[['Bayut','https://www.bayut.sa/en/for-sale/properties/makkah/batha-quraysh/-halam-105/']]}];
 
 const TN={p:{ms:'Premium',en:'Premium'},m:{ms:'Sederhana',en:'Mid'},a:{ms:'Mampu Milik',en:'Entry'}};
@@ -531,7 +561,7 @@ function srcText(){$$('.src').forEach(s=>s.textContent=s.dataset.k==='d'?(L==='m
 function renderLaunch(){
  $('#slider').innerHTML=LAUNCH.map(i=>{const p=P[i];return `<article class="launch"><div class="im">${pic(p)}<span class="chip">${esc(T(TN[p.t]))} · ${esc(p.c)}</span>${srcLbl(p)}</div>
  <div class="tx"><span class="eyebrow" style="margin:0">${esc(T(p.dv))}</span><h3>${esc(p.name)}</h3><p class="spec">${esc(T(p.zone))} &nbsp;/&nbsp; ${esc(T(p.dist))}</p><p>${esc(T(p.sc))}</p>
- <div class="from">${p.prn?esc(T(p.prn)):(L==='ms'?'Harga':'Price')}<b>${esc(T(p.pr))}</b></div>
+ <div class="from">${p.prn?esc(T(p.prn)):(L==='ms'?'Harga':'Price')}<b>${esc(T(p.pr))}</b>${orig(T(p.pr))}</div>
  <div class="pair"><button class="btn line" type="button" data-open="${i}">${L==='ms'?'Lihat butiran & galeri':'Details & gallery'}</button><a class="btn" href="#galeri" data-reg="${p.t}">${L==='ms'?'Daftar minat':'Register interest'}</a></div></div></article>`}).join('');srcText()}
 function renderList(){
  $('#tabs').innerHTML=[['all',{ms:'Semua',en:'All'}],['p',TN.p],['m',TN.m],['a',TN.a]].map(([k,v])=>`<button class="tab${F.t===k?' on':''}" data-tab="${k}">${esc(T(v))}</button>`).join('')+[['all',{ms:'Dua kota',en:'Both cities'}],['Makkah','Makkah'],['Madinah','Madinah']].map(([k,v])=>`<button class="tab${F.c===k?' on':''}" data-ct="${k}" style="margin-left:${k==='all'?'14px':'0'}">${esc(T(v))}</button>`).join('');
@@ -539,7 +569,7 @@ function renderList(){
  $('#count').textContent=(L==='ms'?'Menunjukkan ':'Showing ')+list.length+(L==='ms'?' projek':' projects');
  $('#list').innerHTML=list.map(p=>`<div class="row"><div class="im" data-open="${P.indexOf(p)}" style="cursor:pointer">${pic(p)}${srcLbl(p)}</div>
  <div><span class="dv">${esc(T(p.dv))} · ${esc(T(TN[p.t]))} · ${esc(p.c)}</span><h3>${esc(p.name)}</h3><div class="meta">${esc(T(p.zone))} — ${esc(T(p.dist))}<br>${esc(T(p.sc))}</div>${p.flag?`<span class="flag">${L==='ms'?'Kelayakan zon untuk pembeli asing perlu disahkan':'Zone eligibility for foreign buyers to be verified'}</span>`:''}</div>
- <div class="pr">${p.prn?esc(T(p.prn)):esc(p.tr)}<b>${esc(T(p.pr))}</b><button class="lk" type="button" data-open="${P.indexOf(p)}" style="background:none;border:0;border-bottom:1px solid var(--gold);cursor:pointer;font:600 14px Manrope,sans-serif;color:inherit;padding:0 0 2px">${L==='ms'?'Butiran & galeri':'Details & gallery'} →</button></div></div>`).join('')||`<p class="note">${L==='ms'?'Tiada projek untuk tapisan ini.':'No projects for this filter.'}</p>`;srcText()}
+ <div class="pr">${p.prn?esc(T(p.prn)):esc(p.tr)}<b>${esc(T(p.pr))}</b>${orig(T(p.pr))}<button class="lk" type="button" data-open="${P.indexOf(p)}" style="background:none;border:0;border-bottom:1px solid var(--gold);cursor:pointer;font:600 14px Manrope,sans-serif;color:inherit;padding:0 0 2px">${L==='ms'?'Butiran & galeri':'Details & gallery'} →</button></div></div>`).join('')||`<p class="note">${L==='ms'?'Tiada projek untuk tapisan ini.':'No projects for this filter.'}</p>`;srcText()}
 function slideTo(i){const n=$$('#slider .launch').length;li=(i+n)%n;$('#slider').scrollTo({left:$('#slider').clientWidth*li+24*li,behavior:'smooth'});$('#lc').textContent=String(li+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 let li=0;$('#lp').onclick=()=>slideTo(li-1);$('#ln').onclick=()=>slideTo(li+1);
 $('#slider').addEventListener('scroll',()=>{const w=$('#slider').clientWidth+24;const i=Math.round($('#slider').scrollLeft/w);if(i!==li){li=i;$('#lc').textContent=String(li+1).padStart(2,'0')+' / '+String(LAUNCH.length).padStart(2,'0')}},{passive:true});
@@ -557,7 +587,7 @@ function openP(i){const p=P[i];cur=p;lastF=document.activeElement;
  <div class="gwrap"><div class="gal" id="gal">${imgs}</div><div class="gnav"><button type="button" data-g="-1" aria-label="Sebelum">‹</button><span id="gcount"></span><button type="button" data-g="1" aria-label="Seterusnya">›</button></div></div>
  <div class="mb"><span class="eyebrow">${esc(T(p.dv))} · ${esc(T(TN[p.t]))} · ${esc(p.c)}</span><h2 id="mTitle">${esc(p.name)}</h2>
  <p class="lead">${esc(T(p.zone))} — ${esc(T(p.dist))}. ${esc(T(p.sc))}</p>${p.flag?`<span class="flag">${L==='ms'?'Kelayakan zon untuk pembeli asing perlu disahkan':'Zone eligibility for foreign buyers to be verified'}</span>`:''}
- <div class="facts"><div><small>${T(FL.st)}</small><b>${esc(T(f.s||'—'))}</b></div><div><small>${T(FL.la)}</small><b>${esc(T(f.l||'—'))}</b></div><div><small>${T(FL.ha)}</small><b>${esc(T(f.h||'—'))}</b></div><div><small>${T(FL.pr)}${p.prn?' · '+esc(T(p.prn)):''}</small><b>${esc(T(p.pr))}</b></div></div>
+ <div class="facts"><div><small>${T(FL.st)}</small><b>${esc(T(f.s||'—'))}</b></div><div><small>${T(FL.la)}</small><b>${esc(T(f.l||'—'))}</b></div><div><small>${T(FL.ha)}</small><b>${esc(T(f.h||'—'))}</b></div><div><small>${T(FL.pr)}${p.prn?' · '+esc(T(p.prn)):''}</small><b>${esc(T(p.pr))}</b>${orig(T(p.pr))}</div></div>
  ${p.ut?`<h3>${L==='ms'?'Jenis unit':'Unit types'}</h3><table class="ut"><thead><tr><th>${L==='ms'?'Jenis':'Type'}</th><th>${L==='ms'?'Keluasan':'Area'}</th><th>${L==='ms'?'Harga':'Price'}</th></tr></thead><tbody>${p.ut.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join('')}</tbody></table>`:''}
  ${p.hl?`<h3>${L==='ms'?'Sorotan':'Highlights'}</h3><ul class="hl">${p.hl.map(h=>`<li>${esc(T(h))}</li>`).join('')}</ul>`:''}
  <p class="note srcs">${L==='ms'?'Sumber':'Sources'}: ${(p.src||[]).map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')} · ${esc(p.tr)}</p>
@@ -567,6 +597,19 @@ function openP(i){const p=P[i];cur=p;lastF=document.activeElement;
 function closeP(){$('#modal').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('#mx')||e.target.closest('[data-close]'))closeP();const g=e.target.closest('[data-g]');if(g){const el=$('#gal');el.scrollBy({left:el.clientWidth*+g.dataset.g,behavior:'smooth'})}});
 addEventListener('keydown',e=>{if($('#modal').hidden)return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const el=$('#gal');el.scrollBy({left:el.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}});
+/* currency switching */
+const BUD=[[0,800000],[800000,1500000],[1500000,3000000],[3000000,0]];
+function renderBud(){const s=$('#bBud'),k=s.selectedIndex;s.innerHTML=BUD.map(([a,b])=>`<option>${!a?(L==='ms'?'Bawah ':'Under ')+fmt(b,CUR):!b?(L==='ms'?'Melebihi ':'Over ')+fmt(a,CUR):fmt(a,CUR)+' – '+fmt(b,CUR)}</option>`).join('');s.selectedIndex=Math.max(0,k)}
+function fxNote(){const r=CUR==='SAR'?'':` · 1 SAR = ${CUR==='IDR'?'Rp '+FX.idr.toFixed(0):SYM[CUR]+' '+FX[CUR.toLowerCase()].toFixed(4)}`;
+ $$('.fxnote').forEach(n=>n.textContent=(L==='ms'?'Harga dipaparkan dalam ':'Prices shown in ')+CUR+r+(L==='ms'?' · kadar ':' · rate ')+FXD+(FXLIVE?(L==='ms'?' (terkini)':' (live)'):(L==='ms'?' (simpanan)':' (saved)'))+(L==='ms'?'. Harga asal pemaju dalam SAR; jumlah tukaran ialah anggaran.':'. Developer prices are in SAR; converted amounts are estimates.'))}
+function setCur(c,keep){CUR=c;try{localStorage.setItem('sadeedaCur',c)}catch(_){}
+ $('#cur').value=c;$$('#c4 button').forEach(b=>b.classList.toggle('on',b.dataset.cur===c));['#bCountry','#tCountry'].forEach(s=>{const el=$(s);if(el&&c!=='SAR')el.value=c});
+ renderLaunch();renderList();renderBud();fxNote();if(!$('#modal').hidden&&cur){const y=$('#mbox').scrollTop;openP(P.indexOf(cur));$('#mbox').scrollTop=y}}
+$('#cur').addEventListener('change',e=>setCur(e.target.value));
+$('#c4').addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(b)setCur(b.dataset.cur)});
+['#bCountry','#tCountry'].forEach(s=>$(s).addEventListener('change',e=>setCur(e.target.value)));
+(async()=>{for(const u of ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json','https://latest.currency-api.pages.dev/v1/currencies/sar.json']){
+ try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();const s=d&&d.sar;if(s&&s.myr&&s.sgd&&s.idr&&s.bnd&&s.usd){FX={myr:+s.myr,sgd:+s.sgd,idr:+s.idr,bnd:+s.bnd,usd:+s.usd};FXD=d.date||FXD;FXLIVE=true;setCur(CUR);return}}catch(_){}}})();
 /* hero slideshow */
 const CAP=['Makkah Al-Mukarramah','Madinah Al-Munawwarah','Masjidil Haram'];let hi=0,ht;
 function hero(i){const s=$$('.slide');hi=(i+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===hi));$('#hcount').textContent='0'+(hi+1)+' / 0'+s.length;$('#hcap').textContent=CAP[hi];
@@ -596,7 +639,7 @@ const V=[
 {h:{ms:'Legasi untuk zuriat',en:'A legacy for your children'},ar:'رَبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي عِندَ بَيْتِكَ الْمُحَرَّمِ',t:{ms:'Doa Nabi Ibrahim AS ketika menempatkan zuriatnya di sisi Baitullah. Sebuah rumah di sana boleh menjadi titik pulang keluarga anda untuk generasi.',en:'Ibrahim\'s prayer as he settled his offspring beside the Sacred House. A home there can be your family\'s point of return for generations.'},s:'Ibrāhīm 14:37'}];
 const S=[
 {b:{ms:'Semak kelayakan',en:'Check eligibility'},p:{ms:'Individu Muslim; hartanah dalam zon diluluskan di Makkah atau Madinah.',en:'A Muslim individual; property in an approved zone of Makkah or Madinah.'}},
-{b:{ms:'Identiti digital Saudi',en:'Saudi digital identity'},p:{ms:'Bukan pemastautin memohon melalui perwakilan Saudi di luar negara (Kedutaan Saudi di Kuala Lumpur / Bandar Seri Begawan).',en:'Non-residents apply through a Saudi mission abroad (Kuala Lumpur / Bandar Seri Begawan).'}},
+{b:{ms:'Identiti digital Saudi',en:'Saudi digital identity'},p:{ms:'Bukan pemastautin memohon melalui perwakilan Saudi di negara masing-masing — Kuala Lumpur, Singapura, Jakarta atau Bandar Seri Begawan.',en:'Non-residents apply through the Saudi mission in their country — Kuala Lumpur, Singapore, Jakarta or Bandar Seri Begawan.'}},
 {b:{ms:'Akaun bank & nombor telefon Saudi',en:'Saudi bank account & mobile'},p:{ms:'Akaun atas nama sendiri dan nombor Saudi yang dikaitkan dengan identiti digital.',en:'An account in your own name and a Saudi number linked to your digital identity.'}},
 {b:{ms:'Pilih unit & tempah',en:'Choose & reserve'},p:{ms:'Projek off-plan mesti berlesen Wafi. Konsultan Sadeeda membantu perbandingan & jadual bayaran.',en:'Off-plan projects must hold a Wafi licence. Your Sadeeda consultant compares options & payment plans.'}},
 {b:{ms:'Mohon di Saudi Properties',en:'Apply on Saudi Properties'},p:{ms:'Portal kerajaan REGA — satu-satunya saluran permohonan pemilikan bukan warganegara.',en:'REGA\'s government portal — the sole channel for non-Saudi ownership applications.'}},
@@ -634,10 +677,10 @@ $('#talkF').addEventListener('submit',e=>{e.preventDefault();$('#lock').innerHTM
 $('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsOk').textContent=L==='ms'?'Terima kasih — anda dalam senarai (prototaip).':'Thank you — you are on the list (prototype).';e.target.reset()});
 /* header, lang, reveal */
 const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
-function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderLaunch();renderList();renderStatic();renderDays()}
+function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderLaunch();renderList();renderStatic();renderDays();renderBud();fxNote()}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');
  x.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,p=b.dataset.p||'',s=b.dataset.s||'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);b.textContent=p+Math.round(n*(1-Math.pow(1-k,3))).toLocaleString()+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(x.target)}),{threshold:.15});
-setLang('ms');hero(0);$$('.reveal').forEach(el=>io.observe(el));
+setLang('ms');setCur(CUR);hero(0);$$('.reveal').forEach(el=>io.observe(el));
 }
 </script>
 </body>
