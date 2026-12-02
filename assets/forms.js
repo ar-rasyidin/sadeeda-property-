@@ -20,7 +20,17 @@
     var src = saved.utm_source || (saved.fbclid ? 'facebook' : (saved.ref ? 'ambassador' : 'website'));
     d = Object.assign({ sumber: src, kempen: saved.utm_campaign || '', ref: saved.ref || '', halaman: location.pathname }, d);
     if (window.fbq && d.jenis !== 'ambassador') { try { fbq('track', 'Lead'); } catch (e) {} }
-    if (!C.endpoint) return Promise.resolve({ ok: false, offline: true, wa: waLink(d) });
+    if (!C.endpoint) {
+      // MOD PROTOTAIP: simpan dalam peranti ini supaya muncul dalam dashboard demo
+      var amb = d.jenis === 'ambassador', list = [];
+      try { list = JSON.parse(localStorage.getItem('sadeedaProto') || '[]'); } catch (e) {}
+      var id = (amb ? 'AMB-' : 'SDP-') + 'PROTO-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var rec = Object.assign({ id: id, tarikh: new Date().toISOString(), peringkat: amb ? 'Daftar' : 'Prospek Baharu', proto: true }, d);
+      if (amb) rec.kod_rujukan = 'AMB' + String(900 + list.filter(function (x) { return x.jenis === 'ambassador'; }).length + 1);
+      list.push(rec);
+      try { localStorage.setItem('sadeedaProto', JSON.stringify(list.slice(-200))); } catch (e) {}
+      return Promise.resolve({ ok: true, proto: true, id: id, kod_rujukan: rec.kod_rujukan || '', wa: waLink(d) });
+    }
     return fetch(C.endpoint, { method: 'POST', body: JSON.stringify(d) })
       .then(function (r) { return r.json(); })
       .then(function (j) { j.wa = waLink(d); return j; })

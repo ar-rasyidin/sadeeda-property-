@@ -90,9 +90,11 @@ function demo(){const N=['Ahmad Fauzi','Siti Aminah','Muhammad Hafiz','Nur Izzat
  S.amb=[{id:'AMB-1',tarikh:new Date(now-20*864e5).toISOString(),nama:'Ustaz Hakim',whatsapp:'60120000001',negara:'Malaysia',kerjaya:'Asatizah / pendakwah',rangkaian:'Jemaah masjid / surau',kod_rujukan:'AMB001',peringkat:'Aktif',pic:'',susulan:'',catatan:''},
   {id:'AMB-2',tarikh:new Date(now-9*864e5).toISOString(),nama:'Pn. Salmah',whatsapp:'60120000002',negara:'Malaysia',kerjaya:'Perunding takaful / kewangan',rangkaian:'Pelanggan sedia ada',kod_rujukan:'AMB002',peringkat:'Taklimat',pic:'',susulan:'',catatan:''},
   {id:'AMB-3',tarikh:new Date(now-3*864e5).toISOString(),nama:'Hj. Rosli (Brunei)',whatsapp:'6730000003',negara:'Brunei',kerjaya:'Ejen pelancongan umrah & haji',rangkaian:'Jemaah umrah & haji',kod_rujukan:'AMB003',peringkat:'Daftar',pic:'',susulan:'',catatan:''}];
- const w=[0,0,0,0,1,1,1,2,2,3,3,3,4,5,5,6,8,9,10,11];
+ const w=[0,0,0,0,1,1,1,2,2,3,3,3,4,5,5,6,8,9,10,11];let P=[];try{P=JSON.parse(localStorage.getItem('sadeedaProto')||'[]')}catch(_){}
  S.leads=N.map((n,i)=>{const s=src[i%6],d=new Date(now-(i*1.3)*864e5);const st=STAGES[w[i]].n;const fu=new Date(now+((i%5)-2)*864e5);
-  return{id:'SDP-DEMO-'+(i+1),tarikh:d.toISOString(),jenis:i%4?'landing':'tempahan',nama:n,whatsapp:'60'+(1e9+i*7919),negara:ctry[i%6],kategori:['Premium — berjalan kaki ke Haram','Sederhana — komuniti bandar','Mampu Milik — rumah pertama','Belum pasti'][i%4],bajet:'',niat:['Diami & ibadah','Wakaf & infak','Legasi & pelaburan'][i%3],tarikh_sesi:new Date(now+(i%7)*864e5).toISOString().slice(0,10),waktu_sesi:['10:00','15:00','21:00'][i%3],mod:i%3?'Bersemuka di Galeri HQ':'Atas talian (Zoom)',sumber:s,kempen:s==='facebook'?'FB-Haramain-Des':'',ref:s==='ambassador'?['AMB001','AMB002'][i%2]:'',peringkat:st,pic:'',susulan:fu.toISOString().slice(0,10),catatan:''}});S.demo=true;render()}
+  return{id:'SDP-DEMO-'+(i+1),tarikh:d.toISOString(),jenis:i%4?'landing':'tempahan',nama:n,whatsapp:'60'+(1e9+i*7919),negara:ctry[i%6],kategori:['Premium — berjalan kaki ke Haram','Sederhana — komuniti bandar','Mampu Milik — rumah pertama','Belum pasti'][i%4],bajet:'',niat:['Diami & ibadah','Wakaf & infak','Legasi & pelaburan'][i%3],tarikh_sesi:new Date(now+(i%7)*864e5).toISOString().slice(0,10),waktu_sesi:['10:00','15:00','21:00'][i%3],mod:i%3?'Bersemuka di Galeri HQ':'Atas talian (Zoom)',sumber:s,kempen:s==='facebook'?'FB-Haramain-Des':'',ref:s==='ambassador'?['AMB001','AMB002'][i%2]:'',peringkat:st,pic:'',susulan:fu.toISOString().slice(0,10),catatan:''}});
+ P.filter(x=>x.jenis==='ambassador').forEach(x=>S.amb.unshift(Object.assign({pic:'',susulan:'',catatan:''},x)));
+ P.filter(x=>x.jenis!=='ambassador').forEach(x=>S.leads.unshift(Object.assign({pic:'',susulan:'',catatan:''},x)));S.protoN=P.length;S.demo=true;render()}
 
 /* ---------- views ---------- */
 const cnt=(a,f)=>a.reduce((m,x)=>{const k=f(x)||'—';m[k]=(m[k]||0)+1;return m},{});
@@ -104,7 +106,7 @@ function vRingkasan(){const L=S.leads,wk=Date.now()-7*864e5,idx=n=>STAGES.findIn
  const appt=atLeast(2),came=atLeast(3),book=atLeast(5),owned=atLeast(9);
  const lateL=L.filter(late).sort((a,b)=>String(a.susulan).localeCompare(String(b.susulan)));
  const byRef=cnt(L.filter(x=>x.ref),x=>x.ref);
- return `<h1>Ringkasan Sadeeda</h1>${S.demo?'<div class="demo">MOD DEMO — data contoh, bukan prospek sebenar.</div>':''}
+ return `<h1>Ringkasan Sadeeda</h1>${S.demo?`<div class="demo">PROTOTAIP — data contoh${S.protoN?` + ${S.protoN} borang yang diisi pada peranti ini (ID bertanda PROTO)`:''}. Sambungan Google Sheet akan dipasang kemudian.</div>`:''}
  <div class="kpis"><div><b>${L.length}</b><span>Jumlah prospek</span></div><div><b>${L.filter(x=>new Date(x.tarikh)>wk).length}</b><span>Prospek 7 hari</span></div><div><b>${appt}</b><span>Temujanji disahkan</span></div><div><b>${came}</b><span>Hadir sesi galeri</span></div><div><b>${book}</b><span>Tempahan unit</span></div><div><b>${L.length?Math.round(book/L.length*100):0}%</b><span>Prospek → tempahan</span></div></div>
  <div class="grid2"><div class="panel"><h2>Corong jualan</h2>${bars(cnt(L,x=>x.peringkat),STAGES.map(s=>s.n))}</div>
  <div><div class="panel"><h2>Sumber</h2>${bars(cnt(L,x=>x.sumber))}</div><div class="panel"><h2>Negara</h2>${bars(cnt(L,x=>x.negara),['Malaysia','Singapura','Indonesia','Brunei'])}</div></div></div>
@@ -153,7 +155,7 @@ function login(msg){$('#main').innerHTML=`<form class="login" id="lf"><h1>Dashbo
 /* ---------- events ---------- */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&(S.demo||S.key)){S.view=b.dataset.v;render()}});
 $('#reload').onclick=()=>S.demo?render():load();
-$('#out').onclick=()=>{try{localStorage.removeItem('sdKey');sessionStorage.removeItem('sdKey')}catch(_){}S.key='';S.demo=false;S.leads=[];S.amb=[];login()};
+$('#out').onclick=()=>{if(!C.endpoint){demo();return}try{localStorage.removeItem('sdKey');sessionStorage.removeItem('sdKey')}catch(_){}S.key='';S.demo=false;S.leads=[];S.amb=[];login()};
 $('#main').addEventListener('change',e=>{const el=e.target;
  if(el.dataset.role!==undefined){team[el.dataset.role]=el.value.trim();try{localStorage.setItem('sdTeam',JSON.stringify(team))}catch(_){}return}
  const f={fq:'q',fst:'st',fc:'c',fsrc:'src',fpic:'pic'}[el.id];if(f){S.f[f]=el.value;render();return}
@@ -164,7 +166,7 @@ $('#main').addEventListener('click',e=>{
   const csv=[H.join(','),...S.leads.map(x=>H.map(h=>'"'+String(x[h]??'').replace(/"/g,'""')+'"').join(','))].join('\n');navigator.clipboard.writeText(csv).then(()=>$('#sync').textContent='CSV disalin',()=>$('#sync').textContent='Tidak dapat salin');return}
  const nb=e.target.closest('[data-note]');if(nb){const tr=nb.closest('tr[data-id]'),sheet=tr.dataset.sheet||'prospek',L=sheet==='ambassador'?S.amb:S.leads,o=L.find(x=>x.id===tr.dataset.id);
   $('#dlgT').textContent='Catatan — '+o.nama;$('#dlgTx').value=o.catatan||'';const d=$('#dlg');d.showModal();d.onclose=()=>{if(d.returnValue==='ok')save(sheet,o.id,{catatan:$('#dlgTx').value})}}});
-if(S.key&&S.ep)load();else login();
+if(S.key&&S.ep)load();else if(!C.endpoint)demo();else login();
 }
 </script>
 </body>
