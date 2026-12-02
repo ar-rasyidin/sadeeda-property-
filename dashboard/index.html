@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard Sadeeda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Poppins:wght@300;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<style>
+/* VOICE: a calm operations desk. IDEA: a sales-floor ledger. PICTURE: the pipeline funnel itself.
+   COLOUR and TYPE: onyx header, ivory ground, gold accent; Manrope text, Cormorant figures. LAYOUT: KPIs + funnel first, then leads, ambassadors, workflow. */
+:root{--onyx:#0e0e0d;--ivory:#f8f6f1;--stone:#ece7dd;--line:#ddd5c6;--mute:#6d675e;--gold:#b8975a;--ink:#171615;--red:#9b2c2c;--green:#2f6b4f}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--onyx);color:#efebe3;padding:12px max(4vw,14px);display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.wm{display:inline-flex;flex-direction:column;align-items:center;line-height:1}.wm b{position:relative;font:600 21px/1 Poppins,sans-serif;letter-spacing:-.035em}.wm b i{position:absolute;right:-.3em;bottom:.12em;width:.19em;height:.19em;background:var(--gold);transform:rotate(45deg)}.wm span{font:300 7px Poppins,sans-serif;letter-spacing:.6em;margin-top:3px;padding-left:.6em}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:#cfc8bb;font:600 13px Manrope,sans-serif;padding:10px 12px;cursor:pointer;min-height:40px}nav button.on{color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.st{margin-left:auto;font-size:12px;color:#a7a197;display:flex;gap:10px;align-items:center}
+.st button{background:none;border:1px solid #444;color:#efebe3;font:600 12px Manrope;min-height:34px;padding:0 10px;cursor:pointer}
+main{padding:22px max(4vw,14px) 60px;max-width:1360px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0 0 10px}h1{font-size:clamp(30px,3.4vw,42px)}h2{font-size:26px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0 24px}
+.kpis div{background:#fff;padding:16px}.kpis b{display:block;font:500 38px/1 "Cormorant Garamond",serif}.kpis span{font-size:12.5px;color:var(--mute)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);padding:18px;margin-bottom:22px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar i{display:block;height:18px;background:var(--gold);min-width:2px}.bar em{font-style:normal;text-align:right;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea{font:15px Manrope,sans-serif;min-height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 10px;border-radius:0}
+textarea{padding:8px;min-height:70px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}td select,td input{min-height:36px;font-size:13px;width:100%}
+.late{color:var(--red);font-weight:700}.tag{display:inline-block;font-size:11.5px;padding:2px 7px;background:var(--stone)}
+a{color:inherit}.btn{min-height:40px;padding:0 16px;border:1px solid var(--gold);background:var(--gold);color:#0e0e0d;font:700 13px Manrope,sans-serif;cursor:pointer}
+.btn.l{background:#fff}.note{font-size:12.5px;color:var(--mute)}
+.login{max-width:440px;margin:8vh auto;background:#fff;border:1px solid var(--line);padding:28px;display:grid;gap:12px}.login input{width:100%}
+.demo{background:#f3e7cf;color:#6b4d14;padding:8px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.flow{counter-reset:f}.fl{display:grid;grid-template-columns:44px 1.1fr 1fr 1fr 1.4fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.fl::before{counter-increment:f;content:counter(f,decimal-leading-zero);font:500 26px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.fl b{display:block;font-size:15px}.fh{font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink)}.fl.fh::before{content:"";counter-increment:none}
+@media(max-width:820px){.fl{grid-template-columns:40px 1fr}.fl>*:nth-child(n+2){grid-column:2}.fh{display:none}}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.roles label{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}
+dialog{border:1px solid var(--line);padding:20px;max-width:520px;width:92vw}dialog::backdrop{background:rgba(0,0,0,.5)}
+@media(max-width:700px){table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;display:block;position:relative;padding:4px 0 4px 100px}table.stack td::before{content:attr(data-l);position:absolute;left:0;top:6px;width:92px;font-size:11.5px;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header><span class="wm"><b>sadeeda<i></i></b><span>PROPERTY</span></span>
+ <nav id="nav"><button data-v="ringkasan" class="on">Ringkasan</button><button data-v="prospek">Prospek</button><button data-v="ambassador">Ambassador</button><button data-v="aliran">Aliran kerja & PIC</button></nav>
+ <div class="st"><span id="sync"></span><button id="reload" type="button">Muat semula</button><button id="out" type="button">Log keluar</button></div></header>
+<main id="main"></main>
+<dialog id="dlg"><form method="dialog" id="dlgF"><h2 id="dlgT">Catatan</h2><textarea id="dlgTx" rows="6"></textarea><p style="display:flex;gap:8px;justify-content:flex-end"><button class="btn l" value="cancel">Batal</button><button class="btn" value="ok" id="dlgOk">Simpan</button></p></form></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.SADEEDA||{};
+const STAGES=[
+ {n:'Prospek Baharu',pic:'Admin Prospek & CRM',sla:'Hubungi dalam 1 jam (waktu pejabat), maksimum 24 jam',act:'WhatsApp salam, perkenal diri, sahkan tarikh & mod sesi',out:'Prospek membalas / sesi disahkan'},
+ {n:'Dihubungi',pic:'Admin Prospek & CRM',sla:'Dalam 24 jam selepas hubungan pertama',act:'Semak kelayakan asas: Muslim, negara, bajet, niat (diami / wakaf / legasi); hantar pautan Sadeeda Talk',out:'Temujanji galeri ditetapkan'},
+ {n:'Temujanji Disahkan',pic:'Admin Galeri',sla:'Peringatan H-1 dan pagi H',act:'Hantar lokasi galeri / pautan Zoom; sediakan fail projek ikut minat',out:'Prospek hadir / tidak hadir'},
+ {n:'Hadir Sesi Galeri',pic:'Konsultan Hartanah',sla:'Ringkasan & cadangan dihantar dalam 24 jam',act:'Sesi 60 minit: cadang 2–3 projek, anggaran kos penuh dalam mata wang pelanggan, pelan niat',out:'Pelanggan pilih unit / perlu masa'},
+ {n:'Tidak Hadir',pic:'Admin Prospek & CRM',sla:'Jadual semula dalam 48 jam',act:'Hubungi semula, tawar sesi atas talian',out:'Temujanji baharu / tutup'},
+ {n:'Pilih Unit & Tempahan',pic:'Konsultan Hartanah + Penyelaras Pemaju & Transaksi',sla:'Ikut tempoh tempahan pemaju',act:'Sahkan ketersediaan unit, borang tempahan pemaju, bayaran tempahan',out:'Tempahan disahkan pemaju'},
+ {n:'Dokumen & Kelayakan Saudi',pic:'Pegawai Dokumentasi & Pematuhan',sla:'Semak status setiap minggu',act:'Bimbing identiti digital (kedutaan Saudi di negara pelanggan), akaun bank Saudi, nombor telefon Saudi; semak zon',out:'Semua dokumen lengkap'},
+ {n:'Ziarah Tapak (pilihan)',pic:'Penyelaras Ziarah',sla:'Ikut jadual umrah',act:'Pakej umrah + lawatan tapak & galeri jualan pemaju',out:'Lawatan selesai'},
+ {n:'Bayaran & Saudi Properties',pic:'Penyelaras Pemaju & Transaksi',sla:'Ikut jadual bayaran pemaju',act:'Permohonan di portal Saudi Properties, bayaran melalui kaedah diluluskan SAMA, yuran transaksi & RETT; selaras dengan pihak berlesen di Saudi',out:'Transaksi diluluskan'},
+ {n:'Hakmilik & Serahan',pic:'Penyelaras Pemaju & Transaksi',sla:'Ikut tarikh serahan projek',act:'Pastikan hakmilik didaftar; serahan kunci / pengurusan',out:'Hakmilik diterima'},
+ {n:'Selepas Jualan',pic:'Unit Legasi (ARC) + Kewangan',sla:'Dalam 30 hari selepas hakmilik',act:'Pengurusan sewa, struktur wakaf, hibah & faraid; bayar insentif ambassador',out:'Pelanggan aktif / rujukan baharu'},
+ {n:'Tutup',pic:'Pengurus Jualan',sla:'—',act:'Rekod sebab ditutup (tidak layak, bajet, masa, tiada respons)',out:'—'}];
+const ASTAGES=['Daftar','Taklimat','Perjanjian Ditandatangani','Aktif','Tidak Aktif'];
+const ROLES=['Ketua Projek','Pengurus Jualan','Admin Prospek & CRM','Admin Galeri','Konsultan Hartanah','Penyelaras Pemaju & Transaksi','Pegawai Dokumentasi & Pematuhan','Penyelaras Ziarah','Pemasaran (FB Ads & Podcast)','Pengurus Ambassador','Kewangan','Unit Legasi (ARC)'];
+const RDESC={'Ketua Projek':'Keputusan strategik, MOU pemaju, kelulusan harga & insentif','Pengurus Jualan':'Sasaran jualan, agih prospek, semak dashboard setiap hari','Admin Prospek & CRM':'Hubungi prospek baharu, kemas kini peringkat & susulan','Admin Galeri':'Jadual sesi, peringatan, sambut di galeri / Zoom','Konsultan Hartanah':'Sesi 60 minit, cadangan projek, tempahan','Penyelaras Pemaju & Transaksi':'Hubungan pemaju, ketersediaan unit, bayaran, hakmilik','Pegawai Dokumentasi & Pematuhan':'ID digital, akaun Saudi, semakan zon & dokumen','Penyelaras Ziarah':'Umrah + lawatan tapak','Pemasaran (FB Ads & Podcast)':'Iklan, landing page, Podcast Akademi Ar-Rasyidin','Pengurus Ambassador':'Rekrut, taklimat & sokong ambassador','Kewangan':'Kutipan, insentif ambassador, laporan','Unit Legasi (ARC)':'Wakaf, hibah, faraid, pengurusan sewa'};
+let team={};try{team=JSON.parse(localStorage.getItem('sdTeam')||'{}')}catch(_){}
+const picOpts=()=>['',...ROLES.map(r=>team[r]?team[r]+' ('+r+')':r)];
+let S={key:'',ep:C.endpoint||'',demo:false,leads:[],amb:[],view:'ringkasan',f:{q:'',st:'',c:'',src:'',pic:''}};
+try{S.key=localStorage.getItem('sdKey')||sessionStorage.getItem('sdKey')||'';S.ep=localStorage.getItem('sdEp')||S.ep}catch(_){}
+
+/* ---------- data ---------- */
+async function api(body){const r=await fetch(S.ep,{method:'POST',body:JSON.stringify(Object.assign({key:S.key},body))});return r.json()}
+async function load(){if(S.demo){render();return}$('#sync').textContent='Memuat…';
+ try{const j=await api({action:'list'});if(!j.ok)throw new Error(j.error||'gagal');S.leads=j.prospek||[];S.amb=j.ambassador||[];$('#sync').textContent='Dikemas kini '+new Date().toLocaleTimeString('ms-MY');render()}
+ catch(e){$('#sync').textContent='';login(e.message==='unauthorized'?'Kunci salah.':'Tidak dapat sambung: '+e.message)}}
+async function save(sheet,id,fields){const L=sheet==='ambassador'?S.amb:S.leads;const o=L.find(x=>x.id===id);Object.assign(o,fields,{dikemaskini:new Date().toISOString()});render();
+ if(S.demo)return;$('#sync').textContent='Menyimpan…';try{const j=await api({action:'update',sheet,id,fields});$('#sync').textContent=j.ok?'Disimpan':'Gagal simpan'}catch(_){$('#sync').textContent='Gagal simpan'}}
+function demo(){const N=['Ahmad Fauzi','Siti Aminah','Muhammad Hafiz','Nur Izzati','Abdul Rahman','Fatimah Zahra','Hj. Kamal','Dr. Aisyah','Rizal Hakim','Haslinda','Ustaz Firdaus','Zulkifli','Nadia Safiya','Imran Haziq','Puan Rokiah','Bambang S.','Dewi Lestari','Awang Hj. Ali','Faridah Hj.','Syed Amir'];
+ const ctry=['Malaysia','Malaysia','Malaysia','Singapura','Indonesia','Brunei'],src=['facebook','facebook','facebook','ambassador','website','podcast'],now=Date.now();
+ S.amb=[{id:'AMB-1',tarikh:new Date(now-20*864e5).toISOString(),nama:'Ustaz Hakim',whatsapp:'60120000001',negara:'Malaysia',kerjaya:'Asatizah / pendakwah',rangkaian:'Jemaah masjid / surau',kod_rujukan:'AMB001',peringkat:'Aktif',pic:'',susulan:'',catatan:''},
+  {id:'AMB-2',tarikh:new Date(now-9*864e5).toISOString(),nama:'Pn. Salmah',whatsapp:'60120000002',negara:'Malaysia',kerjaya:'Perunding takaful / kewangan',rangkaian:'Pelanggan sedia ada',kod_rujukan:'AMB002',peringkat:'Taklimat',pic:'',susulan:'',catatan:''},
+  {id:'AMB-3',tarikh:new Date(now-3*864e5).toISOString(),nama:'Hj. Rosli (Brunei)',whatsapp:'6730000003',negara:'Brunei',kerjaya:'Ejen pelancongan umrah & haji',rangkaian:'Jemaah umrah & haji',kod_rujukan:'AMB003',peringkat:'Daftar',pic:'',susulan:'',catatan:''}];
+ const w=[0,0,0,0,1,1,1,2,2,3,3,3,4,5,5,6,8,9,10,11];
+ S.leads=N.map((n,i)=>{const s=src[i%6],d=new Date(now-(i*1.3)*864e5);const st=STAGES[w[i]].n;const fu=new Date(now+((i%5)-2)*864e5);
+  return{id:'SDP-DEMO-'+(i+1),tarikh:d.toISOString(),jenis:i%4?'landing':'tempahan',nama:n,whatsapp:'60'+(1e9+i*7919),negara:ctry[i%6],kategori:['Premium — berjalan kaki ke Haram','Sederhana — komuniti bandar','Mampu Milik — rumah pertama','Belum pasti'][i%4],bajet:'',niat:['Diami & ibadah','Wakaf & infak','Legasi & pelaburan'][i%3],tarikh_sesi:new Date(now+(i%7)*864e5).toISOString().slice(0,10),waktu_sesi:['10:00','15:00','21:00'][i%3],mod:i%3?'Bersemuka di Galeri HQ':'Atas talian (Zoom)',sumber:s,kempen:s==='facebook'?'FB-Haramain-Des':'',ref:s==='ambassador'?['AMB001','AMB002'][i%2]:'',peringkat:st,pic:'',susulan:fu.toISOString().slice(0,10),catatan:''}});S.demo=true;render()}
+
+/* ---------- views ---------- */
+const cnt=(a,f)=>a.reduce((m,x)=>{const k=f(x)||'—';m[k]=(m[k]||0)+1;return m},{});
+const bars=(o,order)=>{const ks=order||Object.keys(o).sort((a,b)=>o[b]-o[a]);const mx=Math.max(1,...ks.map(k=>o[k]||0));return ks.map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${(o[k]||0)/mx*100}%"></i><em>${o[k]||0}</em></div>`).join('')};
+const today=()=>new Date().toISOString().slice(0,10);
+const late=x=>x.susulan&&String(x.susulan).slice(0,10)<today()&&!['Tutup','Selepas Jualan'].includes(x.peringkat);
+function vRingkasan(){const L=S.leads,wk=Date.now()-7*864e5,idx=n=>STAGES.findIndex(s=>s.n===n);
+ const atLeast=i=>L.filter(x=>idx(x.peringkat)>=i&&x.peringkat!=='Tidak Hadir'&&x.peringkat!=='Tutup').length;
+ const appt=atLeast(2),came=atLeast(3),book=atLeast(5),owned=atLeast(9);
+ const lateL=L.filter(late).sort((a,b)=>String(a.susulan).localeCompare(String(b.susulan)));
+ const byRef=cnt(L.filter(x=>x.ref),x=>x.ref);
+ return `<h1>Ringkasan Sadeeda</h1>${S.demo?'<div class="demo">MOD DEMO — data contoh, bukan prospek sebenar.</div>':''}
+ <div class="kpis"><div><b>${L.length}</b><span>Jumlah prospek</span></div><div><b>${L.filter(x=>new Date(x.tarikh)>wk).length}</b><span>Prospek 7 hari</span></div><div><b>${appt}</b><span>Temujanji disahkan</span></div><div><b>${came}</b><span>Hadir sesi galeri</span></div><div><b>${book}</b><span>Tempahan unit</span></div><div><b>${L.length?Math.round(book/L.length*100):0}%</b><span>Prospek → tempahan</span></div></div>
+ <div class="grid2"><div class="panel"><h2>Corong jualan</h2>${bars(cnt(L,x=>x.peringkat),STAGES.map(s=>s.n))}</div>
+ <div><div class="panel"><h2>Sumber</h2>${bars(cnt(L,x=>x.sumber))}</div><div class="panel"><h2>Negara</h2>${bars(cnt(L,x=>x.negara),['Malaysia','Singapura','Indonesia','Brunei'])}</div></div></div>
+ <div class="grid2"><div class="panel"><h2>Susulan lewat (${lateL.length})</h2>${lateL.length?`<table><tr><th>Nama</th><th>Peringkat</th><th>Susulan</th><th>PIC</th></tr>${lateL.slice(0,12).map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.peringkat)}</td><td class="late">${esc(String(x.susulan).slice(0,10))}</td><td>${esc(x.pic||'—')}</td></tr>`).join('')}</table>`:'<p class="note">Tiada susulan lewat.</p>'}</div>
+ <div class="panel"><h2>Rujukan ambassador</h2>${Object.keys(byRef).length?bars(byRef):'<p class="note">Belum ada prospek melalui ambassador.</p>'}<p class="note">Ambassador berdaftar: ${S.amb.length} · Aktif: ${S.amb.filter(a=>a.peringkat==='Aktif').length}</p></div></div>
+ <p class="note">Hadir sesi & tempahan dikira daripada peringkat semasa setiap prospek (prospek di peringkat lebih jauh dikira telah melepasi peringkat sebelumnya).</p>`}
+function vProspek(){const f=S.f,q=f.q.toLowerCase();
+ const L=S.leads.filter(x=>(!q||(x.nama+x.whatsapp+x.id).toLowerCase().includes(q))&&(!f.st||x.peringkat===f.st)&&(!f.c||x.negara===f.c)&&(!f.src||x.sumber===f.src)&&(!f.pic||x.pic===f.pic)).sort((a,b)=>String(b.tarikh).localeCompare(String(a.tarikh)));
+ const opt=(a,v,ph)=>a.map(o=>`<option${o===v?' selected':''} value="${esc(o)}">${esc(o||ph||'Semua')}</option>`).join('');
+ return `<h1>Prospek</h1>${S.demo?'<div class="demo">MOD DEMO — perubahan tidak disimpan.</div>':''}
+ <div class="tools"><input id="fq" placeholder="Cari nama / WhatsApp / ID" value="${esc(f.q)}"><select id="fst" aria-label="Peringkat">${opt(['',...STAGES.map(s=>s.n)],f.st,'Semua peringkat')}</select><select id="fc" aria-label="Negara">${opt(['','Malaysia','Singapura','Indonesia','Brunei'],f.c,'Semua negara')}</select><select id="fsrc" aria-label="Sumber">${opt(['',...new Set(S.leads.map(x=>x.sumber).filter(Boolean))],f.src,'Semua sumber')}</select><select id="fpic" aria-label="PIC">${opt(picOpts(),f.pic,'Semua PIC')}</select><button class="btn l" id="csv" type="button">Salin CSV</button></div>
+ <p class="note">${L.length} prospek</p>
+ <table class="stack"><thead><tr><th>Prospek</th><th>Sesi</th><th>Minat</th><th>Sumber</th><th>Peringkat</th><th>PIC</th><th>Susulan</th><th>Catatan</th></tr></thead><tbody>
+ ${L.map(x=>`<tr data-id="${esc(x.id)}"><td data-l="Prospek"><b>${esc(x.nama)}</b><br><a href="https://wa.me/${esc(String(x.whatsapp).replace(/\D/g,''))}">${esc(x.whatsapp)}</a> · ${esc(x.negara)}<br><span class="note">${esc(x.id)} · ${esc(String(x.tarikh).slice(0,10))}</span></td>
+ <td data-l="Sesi">${esc(String(x.tarikh_sesi||'').slice(0,10))} ${esc(x.waktu_sesi||'')}<br><span class="note">${esc(x.mod||'')}</span></td>
+ <td data-l="Minat">${esc(x.kategori||'')}<br><span class="note">${esc(x.niat||'')} ${esc(x.bajet||'')}</span></td>
+ <td data-l="Sumber"><span class="tag">${esc(x.sumber||'—')}</span>${x.ref?` <span class="tag">${esc(x.ref)}</span>`:''}${x.kempen?`<br><span class="note">${esc(x.kempen)}</span>`:''}</td>
+ <td data-l="Peringkat"><select data-k="peringkat">${opt(STAGES.map(s=>s.n),x.peringkat)}</select></td>
+ <td data-l="PIC"><select data-k="pic">${picOpts().map(o=>`<option${o===x.pic?' selected':''} value="${esc(o)}">${esc(o||'— pilih —')}</option>`).join('')}</select></td>
+ <td data-l="Susulan"><input type="date" data-k="susulan" value="${esc(String(x.susulan||'').slice(0,10))}" class="${late(x)?'late':''}"></td>
+ <td data-l="Catatan"><button class="btn l" data-note type="button">${x.catatan?'Lihat / ubah':'Tambah'}</button>${x.catatan?`<br><span class="note">${esc(String(x.catatan).slice(0,60))}</span>`:''}</td></tr>`).join('')}</tbody></table>`}
+function vAmb(){const refs=cnt(S.leads.filter(x=>x.ref),x=>x.ref),buys=cnt(S.leads.filter(x=>x.ref&&STAGES.findIndex(s=>s.n===x.peringkat)>=5&&x.peringkat!=='Tutup'),x=>x.ref);
+ const base=location.href.split('dashboard')[0];
+ return `<h1>Ambassador</h1>${S.demo?'<div class="demo">MOD DEMO</div>':''}<p class="note">Pautan rujukan: ${esc(base)}daftar/?ref=KOD — setiap prospek melalui pautan ini direkod dengan kod ambassador.</p>
+ <table class="stack"><thead><tr><th>Ambassador</th><th>Kod</th><th>Kerjaya & rangkaian</th><th>Prospek</th><th>Tempahan</th><th>Peringkat</th><th>Susulan</th><th>Catatan</th></tr></thead><tbody>
+ ${S.amb.map(a=>`<tr data-id="${esc(a.id)}" data-sheet="ambassador"><td data-l="Ambassador"><b>${esc(a.nama)}</b><br><a href="https://wa.me/${esc(String(a.whatsapp).replace(/\D/g,''))}">${esc(a.whatsapp)}</a> · ${esc(a.negara)}</td><td data-l="Kod"><b>${esc(a.kod_rujukan)}</b></td><td data-l="Kerjaya">${esc(a.kerjaya)}<br><span class="note">${esc(a.rangkaian)}</span></td><td data-l="Prospek">${refs[a.kod_rujukan]||0}</td><td data-l="Tempahan">${buys[a.kod_rujukan]||0}</td>
+ <td data-l="Peringkat"><select data-k="peringkat">${ASTAGES.map(o=>`<option${o===a.peringkat?' selected':''}>${esc(o)}</option>`).join('')}</select></td>
+ <td data-l="Susulan"><input type="date" data-k="susulan" value="${esc(String(a.susulan||'').slice(0,10))}"></td><td data-l="Catatan"><button class="btn l" data-note type="button">${a.catatan?'Lihat / ubah':'Tambah'}</button></td></tr>`).join('')||'<tr><td colspan="8" class="note">Belum ada ambassador.</td></tr>'}</tbody></table>
+ <div class="panel" style="margin-top:22px"><h2>Aliran ambassador</h2><p>Daftar (borang website) → Taklimat Ambassador (Pengurus Ambassador, dalam 7 hari) → Perjanjian Ambassador ditandatangani → Aktif (kod rujukan dikongsi) → Insentif dibayar oleh Kewangan selepas transaksi pembelian rujukan selesai.</p><p class="note">Kadar insentif & syarat ditetapkan dalam Perjanjian Ambassador. Dapatkan nasihat undang-undang tentang peraturan ejen hartanah di Malaysia dan pelesenan broker (FAL) di Arab Saudi sebelum melancarkan skim.</p></div>`}
+function vAliran(){return `<h1>Aliran kerja & PIC</h1><p class="note">Dari borang diisi hingga pelanggan memiliki hartanah. Peringkat di bawah sama dengan pilihan "Peringkat" dalam tab Prospek.</p>
+ <div class="panel flow"><div class="fl fh"><span>Peringkat</span><span>PIC</span><span>SLA</span><span>Tindakan & keluar</span></div>
+ ${STAGES.map(s=>`<div class="fl"><b>${esc(s.n)}</b><span>${esc(s.pic)}</span><span>${esc(s.sla)}</span><span>${esc(s.act)}<br><span class="note">Keluar: ${esc(s.out)}</span></span></div>`).join('')}</div>
+ <div class="panel"><h2>Pasukan & PIC</h2><p class="note">Isi nama PIC untuk setiap peranan. Nama ini muncul dalam pilihan PIC (disimpan dalam peranti ini).</p>
+ <div class="roles">${ROLES.map(r=>`<label><b style="color:var(--ink)">${esc(r)}</b>${esc(RDESC[r])}<input data-role="${esc(r)}" value="${esc(team[r]||(r==='Ketua Projek'?'Haji Mohd Ridhuan Yahya':''))}" placeholder="Nama PIC"></label>`).join('')}</div></div>`}
+function render(){$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+ $('#main').innerHTML={ringkasan:vRingkasan,prospek:vProspek,ambassador:vAmb,aliran:vAliran}[S.view]()}
+function login(msg){$('#main').innerHTML=`<form class="login" id="lf"><h1>Dashboard Sadeeda</h1><p class="note">Akses dalaman sahaja.</p>
+ <label class="note">URL backend (Apps Script)<input id="lep" value="${esc(S.ep)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+ <label class="note">Kunci dashboard<input id="lkey" type="password" autocomplete="current-password"></label>
+ <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lrem" style="min-height:auto"> Ingat di peranti ini</label>
+ <button class="btn" type="submit">Masuk</button><button class="btn l" type="button" id="ldemo">Lihat mod demo</button><p class="note" style="color:var(--red)">${esc(msg||'')}</p>
+ <p class="note">Belum pasang backend? Lihat apps-script/SETUP.md dalam repo.</p></form>`;
+ $('#lf').addEventListener('submit',e=>{e.preventDefault();S.ep=$('#lep').value.trim();S.key=$('#lkey').value;S.demo=false;try{(($('#lrem').checked)?localStorage:sessionStorage).setItem('sdKey',S.key);localStorage.setItem('sdEp',S.ep)}catch(_){}load()});
+ $('#ldemo').addEventListener('click',demo)}
+
+/* ---------- events ---------- */
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&(S.demo||S.key)){S.view=b.dataset.v;render()}});
+$('#reload').onclick=()=>S.demo?render():load();
+$('#out').onclick=()=>{try{localStorage.removeItem('sdKey');sessionStorage.removeItem('sdKey')}catch(_){}S.key='';S.demo=false;S.leads=[];S.amb=[];login()};
+$('#main').addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.role!==undefined){team[el.dataset.role]=el.value.trim();try{localStorage.setItem('sdTeam',JSON.stringify(team))}catch(_){}return}
+ const f={fq:'q',fst:'st',fc:'c',fsrc:'src',fpic:'pic'}[el.id];if(f){S.f[f]=el.value;render();return}
+ const tr=el.closest('tr[data-id]');if(tr&&el.dataset.k)save(tr.dataset.sheet||'prospek',tr.dataset.id,{[el.dataset.k]:el.value})});
+$('#main').addEventListener('input',e=>{if(e.target.id==='fq'){S.f.q=e.target.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=$('#fq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)}});
+$('#main').addEventListener('click',e=>{
+ if(e.target.closest('#csv')){const H=['id','tarikh','nama','whatsapp','negara','kategori','niat','tarikh_sesi','waktu_sesi','mod','sumber','kempen','ref','peringkat','pic','susulan','catatan'];
+  const csv=[H.join(','),...S.leads.map(x=>H.map(h=>'"'+String(x[h]??'').replace(/"/g,'""')+'"').join(','))].join('\n');navigator.clipboard.writeText(csv).then(()=>$('#sync').textContent='CSV disalin',()=>$('#sync').textContent='Tidak dapat salin');return}
+ const nb=e.target.closest('[data-note]');if(nb){const tr=nb.closest('tr[data-id]'),sheet=tr.dataset.sheet||'prospek',L=sheet==='ambassador'?S.amb:S.leads,o=L.find(x=>x.id===tr.dataset.id);
+  $('#dlgT').textContent='Catatan — '+o.nama;$('#dlgTx').value=o.catatan||'';const d=$('#dlg');d.showModal();d.onclose=()=>{if(d.returnValue==='ok')save(sheet,o.id,{catatan:$('#dlgTx').value})}}});
+if(S.key&&S.ep)load();else login();
+}
+</script>
+</body>
+</html>
