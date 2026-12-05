@@ -20,6 +20,9 @@
     var src = saved.utm_source || (saved.fbclid ? 'facebook' : (saved.ref ? 'ambassador' : 'website'));
     d = Object.assign({ sumber: src, kempen: saved.utm_campaign || '', ref: saved.ref || '', halaman: location.pathname }, d);
     if (window.fbq && d.jenis !== 'ambassador') { try { fbq('track', 'Lead'); } catch (e) {} }
+    // HQ Induk (Supabase): semua prospek & ambassador masuk ke dashboard pusat
+    if (window.HQ) { try { HQ.hantar('sp', d.jenis || 'prospek', { nama: d.nama, tel: d.whatsapp || d.telefon || d.tel || '', emel: d.emel || null, pdpa: true,
+      sumber: [d.sumber, d.kempen, d.ref ? 'ref ' + d.ref : '', d.halaman].filter(Boolean).join(' · '), data: d }); } catch (e) {} }
     if (!C.endpoint) {
       // MOD PROTOTAIP: simpan dalam peranti ini supaya muncul dalam dashboard demo
       var amb = d.jenis === 'ambassador', list = [];
